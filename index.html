@@ -199,13 +199,46 @@ async function loadAdminChatClasses(){
   }catch(e){$("adminMessages").textContent=e.message;}
 }
 async function loadAdminMessages(){
-await room.connect(d.url,d.token);$("livePanel").classList.remove("hidden");$("liveTitle").textContent="Live class #"+id;$("liveState").textContent="Connected as "+me.name;
-  $("cameraBtn").disabled=false;$("micBtn").disabled=false;
-  await room.localParticipant.setCameraEnabled(true);await room.localParticipant.setMicrophoneEnabled(true);
-  localCamera=true;localMic=true;updateMediaButtons();
-  room.localParticipant.videoTrackPublications.forEach(p=>{if(p.track)attachTrack(p.track,room.localParticipant);});
-  startChat();$("livePanel").scrollIntoView({behavior:"smooth",block:"start"});
- }catch(e){if(room){try{await room.disconnect();}catch{}room=null;}notify("Could not join live session: "+e.message);}
+  const classId=Number($("adminChatClass").value);
+  if(!classId){$("adminMessages").textContent="Select a class first.";return;}
+  try{
+    const d=await api(`/api/admin/messages?classId=${classId}`);
+    const root=$("adminMessages");root.innerHTML="";
+    if(!d.messages.length){root.textContent="No messages in this class yet.";return;}
+    d.messages.forEach(m=>{
+      const el=document.createElement("div");el.className="msg";
+      const small=document.createElement("small");small.textContent=(m.name||"User")+" · "+new Date(String(m.createdAt).replace(" ","T")+"Z").toLocaleString();
+      const body=document.createElement("div");body.textContent=m.message;el.append(small,body);root.append(el);
+    });
+    root.scrollTop=root.scrollHeight;
+  }catch(e){$("adminMessages").textContent=e.message;}
+}
+async function clearAdminMessages(){
+  const classId=Number($("adminChatClass").value);if(!classId){notify("Select a class first.");return;}
+  if(!confirm("Clear all chat history for this class?"))return;
+  try{await api(`/api/admin/classes/${classId}/messages`,{method:"DELETE"});notify("Chat history cleared.");await loadAdminMessages();}
+  catch(e){notify(e.message);}
+}
+async function adminJoin(id){return joinLive(id);}
+async function studentJoin(id){return joinLive(id);}
+async function joinLive(id){
+  if(!window.LivekitClient){notify("LiveKit library could not load. Refresh the page and try again.");return;}
+  try{
+    await leaveLive();
+    const d=await api("/api/live/token",{method:"POST",body:JSON.stringify({classId:id})});
+    room=new LivekitClient.Room({adaptiveStream:true,dynacast:true});
+    room.on(LivekitClient.RoomEvent.TrackSubscribed,(track,publication,participant)=>attachTrack(track,participant));
+    room.on(LivekitClient.RoomEvent.TrackUnsubscribed,(track)=>removeTrack(track));
+    room.on(LivekitClient.RoomEvent.ParticipantDisconnected,p=>removeParticipant(p));
+    activeClass=id;
+    await room.connect(d.url,d.token);
+    $("livePanel").classList.remove("hidden");$("liveTitle").textContent="Live class #"+id;$("liveState").textContent="Connected as "+me.name;
+    $("cameraBtn").disabled=false;$("micBtn").disabled=false;
+    await room.localParticipant.setCameraEnabled(true);await room.localParticipant.setMicrophoneEnabled(true);
+    localCamera=true;localMic=true;updateMediaButtons();
+    room.localParticipant.videoTrackPublications.forEach(p=>{if(p.track)attachTrack(p.track,room.localParticipant);});
+    startChat();$("livePanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){if(room){try{await room.disconnect();}catch{}room=null;}activeClass=null;notify("Could not join live session: "+e.message);}
 }
 function attachTrack(track,participant){
  const id="tile-"+String(participant.identity).replace(/[^a-z0-9_-]/gi,"");let tile=document.getElementById(id);
