@@ -1042,6 +1042,7 @@ app.post(
   }
 );
 
+
 // ===============================
 // ADMIN OVERVIEW
 // ===============================
@@ -1062,4 +1063,98 @@ app.get(
         .prepare(
           "SELECT COUNT(*) n FROM courses"
         )
-  
+        .get().n,
+
+      enrollments: db
+        .prepare(
+          "SELECT COUNT(*) n FROM enrollments"
+        )
+        .get().n,
+
+      messages: db
+        .prepare(
+          "SELECT COUNT(*) n FROM contacts"
+        )
+        .get().n,
+    };
+
+    const messages = db
+      .prepare(
+        `SELECT
+          id,
+          name,
+          email,
+          message,
+          created_at AS createdAt
+         FROM contacts
+         ORDER BY id DESC
+         LIMIT 50`
+      )
+      .all();
+
+    res.json({
+      stats,
+      messages,
+    });
+  }
+);
+
+// ===============================
+// FRONTEND
+// ===============================
+
+app.get("/", (_req, res) => {
+  res.sendFile(
+    path.join(__dirname, "index.html")
+  );
+});
+
+// ===============================
+// 404 HANDLER
+// ===============================
+
+app.use((req, res) => {
+  if (req.path.startsWith("/api/")) {
+    return res.status(404).json({
+      error: "API endpoint not found."
+    });
+  }
+
+  res.sendFile(
+    path.join(__dirname, "index.html")
+  );
+});
+
+// ===============================
+// ERROR HANDLER
+// ===============================
+
+app.use((error, _req, res, _next) => {
+  console.error("Server Error:", error);
+
+  if (res.headersSent) return;
+
+  res.status(500).json({
+    error: "Unexpected server error."
+  });
+});
+
+// ===============================
+// START SERVER
+// ===============================
+
+const server = app.listen(PORT, "0.0.0.0", () => {
+  console.log("================================");
+  console.log("CreativeNest 2 Started");
+  console.log("Port:", PORT);
+  console.log("Admin configured:", Boolean(ADMIN_EMAIL));
+  console.log("Payments: Disabled");
+  console.log("LiveKit:", liveEnabled ? "Enabled" : "Disabled");
+  console.log("================================");
+});
+
+server.on("error", (error) => {
+  console.error("Server startup failed:", error);
+  process.exit(1);
+});
+
