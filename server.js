@@ -687,6 +687,43 @@ app.post(
 );
 
 // =====================================
+// ADMIN VIDEO DELETE
+// =====================================
+
+app.delete("/api/courses/:id/video", auth, adminOnly, (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return fail(res, 400, "Invalid course ID.");
+  }
+
+  const course = db.prepare(
+    "SELECT video_file FROM courses WHERE id=?"
+  ).get(id);
+
+  if (!course) {
+    return fail(res, 404, "Course not found.");
+  }
+
+  if (!course.video_file) {
+    return fail(res, 404, "This course has no uploaded video.");
+  }
+
+  try {
+    db.prepare("UPDATE courses SET video_file=NULL WHERE id=?").run(id);
+  } catch (error) {
+    console.error(error);
+    return fail(res, 500, "Could not remove video information.");
+  }
+
+  const videoPath = path.join(UPLOAD_DIR, path.basename(course.video_file));
+  fs.promises.unlink(videoPath).catch(error => {
+    if (error.code !== "ENOENT") console.error("Video file cleanup failed:", error);
+  });
+
+  return res.json({ ok: true, message: "Course video deleted." });
+});
+
+// =====================================
 // ACCESS COURSE VIDEO
 // =====================================
 
@@ -870,95 +907,4 @@ app.get(
   (_req, res) => {
     const stats = {
       students: db.prepare(
-        "SELECT COUNT(*) n FROM users WHERE role='student'"
-      ).get().n,
-
-      courses: db.prepare(
-        "SELECT COUNT(*) n FROM courses"
-      ).get().n,
-
-      enrollments: db.prepare(
-        "SELECT COUNT(*) n FROM enrollments"
-      ).get().n,
-
-      messages: db.prepare(
-        "SELECT COUNT(*) n FROM contacts"
-      ).get().n
-    };
-
-    const messages = db.prepare(`
-      SELECT
-        id,
-        name,
-        email,
-        message,
-        created_at AS createdAt
-      FROM contacts
-      ORDER BY id DESC
-      LIMIT 50
-    `).all();
-
-    res.json({
-      stats,
-      messages
-    });
-  }
-);
-
-// =====================================
-// FRONTEND
-// =====================================
-
-app.get("/", (_req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
-});
-
-
-
-/* =====================================
-   404 HANDLER
-===================================== */
-
-app.use((req, res) => {
-  if (req.path.startsWith("/api/")) {
-    return res.status(404).json({
-      error: "API endpoint not found."
-    });
-  }
-
-  return res.status(404).send("Page not found.");
-});
-
-
-/* =====================================
-   GLOBAL ERROR HANDLER
-===================================== */
-
-app.use((error, req, res, next) => {
-  console.error("Server error:", error);
-
-  if (res.headersSent) {
-    return next(error);
-  }
-
-  return res.status(500).json({
-    error: "Internal server error."
-  });
-});
-
-
-/* =====================================
-   START SERVER
-===================================== */
-
-app.listen(PORT, "0.0.0.0", () => {
-  console.log("=================================");
-  console.log("CreativeNest 2 is running");
-  console.log("Port:", PORT);
-  console.log("Payments: Disabled");
-  console.log(
-    "LiveKit:",
-    liveEnabled ? "Enabled" : "Disabled"
-  );
-  console.log("=================================");
-});
+        "SELECT COUNT(*) n FROM use
