@@ -1,291 +1,190 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CreativeNest 2 — Learn Live</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b18"><meta name="description" content="CreativeNest 2 — learn, create and grow together.">
+<title>CreativeNest 2 — Learn Beyond Limits</title>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07111f;--panel:#101f33;--panel2:#142842;--text:#edf5ff;--muted:#9eb1c9;--line:#263b55;--blue:#6aa8ff;--green:#35d49a;--red:#ff7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#142d4d 0,#07111f 45%);color:var(--text);font:15px system-ui,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#07111f;font-weight:750}button.secondary{background:#263c57;color:var(--text)}button.danger{background:#713342;color:white}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1150px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0 24px}.brand{font-size:23px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--blue)}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:linear-gradient(150deg,#142842,#0d1a2b);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 12px 35px #0002}.card h2,.card h3{margin:0 0 12px}.hidden{display:none!important}.field{display:grid;gap:6px;margin:10px 0}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#081626;color:white;padding:12px;outline:none}.field textarea{min-height:80px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#203956;color:#cfe2ff;font-size:12px}.class{display:flex;flex-direction:column;gap:10px}.class p{color:var(--muted);margin:0}.status{font-weight:700;color:var(--green)}.status.pending{color:#ffd37a}.status.rejected{color:var(--red)}.list{display:grid;gap:9px}.item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b192a}.item .row{justify-content:space-between}.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.video-tile{min-height:180px;background:#03080f;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}.video-tile video{width:100%;height:100%;min-height:180px;object-fit:cover}.video-label{position:absolute;bottom:8px;left:8px;background:#0009;padding:5px 8px;border-radius:7px;font-size:12px}.chatlog{height:210px;overflow:auto;background:#081626;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}.msg{padding:8px 10px;background:#162b43;border-radius:10px;max-width:90%;align-self:flex-start}.msg.mine{align-self:flex-end;background:#1d4770}.msg small{display:block;color:#b5c9df;font-size:11px;margin-bottom:3px}.note{font-size:13px;color:var(--muted);line-height:1.5}.auth{max-width:440px;margin:6vh auto}.error{color:#ff9aaa;min-height:20px}.success{color:var(--green);min-height:20px}footer{padding:30px 0;color:var(--muted);text-align:center;font-size:12px}@media(max-width:600px){.wrap{padding:14px}.top{align-items:flex-start}.video-tile,.video-tile video{min-height:220px}}
+:root{--bg:#070b18;--panel:rgba(17,26,49,.78);--panel2:#121d36;--text:#f3f6ff;--muted:#9aa8c5;--line:rgba(150,177,255,.16);--blue:#7c9cff;--cyan:#6be7ed;--purple:#a78bfa;--green:#4de0ad;--red:#ff718b;--shadow:0 24px 80px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px 'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 0%,#182754 0,transparent 42%),radial-gradient(ellipse at 90% 18%,#252052 0,transparent 36%),#070b18;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(#9db8ff0b 1px,transparent 1px),linear-gradient(90deg,#9db8ff0b 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 78%);z-index:-1}
+*{scrollbar-color:#34456e #0a1020}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px;color:#07101e;background:linear-gradient(110deg,#91aaff,#6be7ed);font-weight:800;box-shadow:0 8px 25px #6b9cff26;transition:.22s transform,.22s box-shadow,.22s filter}button:hover{transform:translateY(-2px);box-shadow:0 12px 32px #6b9cff45;filter:brightness(1.08)}button:active{transform:translateY(0)}button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}button.secondary{background:#202d4b;color:#eaf0ff;border:1px solid var(--line);box-shadow:none}button.danger{background:#54283d;color:#fff;box-shadow:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff0b}.brand{display:flex;align-items:center;gap:11px;font:700 23px 'Space Grotesk';letter-spacing:-1px}.brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#91aaff,#a78bfa 55%,#6be7ed);color:#08101d;font-weight:900;box-shadow:0 0 32px #829eff55}.brand span{color:#8eafff}.muted{color:var(--muted)}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.card{background:linear-gradient(145deg,rgba(22,34,63,.88),rgba(12,19,38,.9));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:17px}.auth{max-width:470px;margin:45px auto 70px;position:relative;overflow:hidden}.auth:before{content:"";position:absolute;width:220px;height:220px;right:-120px;top:-130px;border-radius:50%;background:#7c9cff44;filter:blur(20px)}.auth h2{font:700 30px 'Space Grotesk';margin:0 0 7px}.field{display:grid;gap:7px;margin:15px 0;position:relative}.field label{font-size:13px;color:#bdc9e3;font-weight:700}.field input,.field textarea,.chat-input{width:100%;border:1px solid #354466;border-radius:12px;background:#080f20;color:#fff;padding:14px;outline:none;transition:.2s}.field input:focus,.field textarea:focus,.chat-input:focus{border-color:#8daaff;box-shadow:0 0 0 3px #8daaff20}.field textarea{min-height:85px;resize:vertical}.error{color:#ff9aaa;min-height:22px;font-size:13px}.success{color:var(--green);min-height:22px;font-size:13px}.note{font-size:12px;color:var(--muted);line-height:1.6}.auth-link{color:#a9bdff;text-decoration:none;font-weight:700}.auth-link:hover{text-decoration:underline}.hero{position:relative;min-height:430px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;padding:46px 0 55px;overflow:hidden}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #8daaff38;border-radius:99px;background:#718cff12;color:#c8d6ff;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#61e6bd;box-shadow:0 0 12px #61e6bd}.hero h1{font:700 clamp(42px,6vw,72px)/1.02 'Space Grotesk';letter-spacing:-3px;margin:22px 0}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#a8bbff,#b7a2ff,#73e8e9);background-clip:text;color:transparent}.hero p{max-width:570px;color:#aab8d3;font-size:17px;line-height:1.7}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.scene{height:340px;position:relative;display:grid;place-items:center;perspective:900px}.orb{width:235px;height:235px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 25%,#f2f6ff 0,#a9c3ff 7%,#6579d8 26%,#4b3a9d 52%,#141a43 75%);box-shadow:inset -24px -30px 50px #080b26, inset 12px 12px 34px #ffffff70,0 0 70px #7776ff66,0 0 150px #5c7dff30;animation:float 6s ease-in-out infinite;transform-style:preserve-3d}.orb:before,.orb:after{content:"";position:absolute;inset:-35px;border:1px solid #9fb5ff6b;border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);box-shadow:0 0 22px #849bff2a}.orb:after{inset:-65px;transform:rotateX(68deg) rotateZ(45deg);border-color:#7de8ed54}.orbit-dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#7ce9e5;box-shadow:0 0 25px #7ce9e5;top:30px;right:60px;animation:float 4s ease-in-out infinite reverse}.float-card{position:absolute;padding:12px 15px;border-radius:14px;background:#111c36dd;border:1px solid #a7bbff36;backdrop-filter:blur(12px);box-shadow:0 15px 45px #0006;font-size:12px;font-weight:800;animation:float 5s ease-in-out infinite}.float-card.one{left:0;top:55px}.float-card.two{right:0;bottom:55px;animation-delay:-2s}.float-card b{display:block;color:#9fb7ff;font-size:17px;margin-top:3px}@keyframes float{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-15px) rotateY(8deg)}}.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 35px}.feature{padding:18px;border:1px solid var(--line);border-radius:17px;background:#111b31a8}.feature strong{display:block;font:700 17px 'Space Grotesk';margin:7px 0}.feature span{color:var(--muted);font-size:12px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 15px}.section-head h2{font:700 27px 'Space Grotesk';margin:0}.section-head p{margin:5px 0 0;color:var(--muted)}.dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:32px 0 20px}.dashboard-head h1{font:700 31px 'Space Grotesk';margin:0}.pill{display:inline-flex;padding:6px 10px;border-radius:99px;background:#29375a;color:#cbd9ff;font-size:11px;font-weight:800;letter-spacing:.5px}.status{font-weight:800;color:var(--green)}.status.pending{color:#ffd37a}.status.rejected{color:var(--red)}.class-card{position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column;gap:12px}.class-card:after{content:"";position:absolute;width:150px;height:150px;right:-80px;top:-80px;border-radius:50%;background:#8e9fff1c;filter:blur(4px)}.class-card h3{font:700 20px 'Space Grotesk';margin:3px 0}.class-card p{color:var(--muted);line-height:1.55;margin:0;flex:1}.class-card .row{margin-top:8px}.admin-panel{margin:22px 0}.admin-panel h2,.card h3{font-family:'Space Grotesk'}.list{display:grid;gap:9px}.item{padding:13px;border:1px solid var(--line);border-radius:14px;background:#0c1529}.item .row{justify-content:space-between}.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:15px}.video-tile{min-height:180px;background:#03070e;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}.video-tile video{width:100%;height:100%;min-height:180px;object-fit:cover}.video-label{position:absolute;bottom:8px;left:8px;background:#000b;padding:6px 9px;border-radius:8px;font-size:12px}.chatlog{height:210px;overflow:auto;background:#080f20;border:1px solid var(--line);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:8px}.msg{padding:9px 11px;background:#1b2c4d;border-radius:11px;max-width:90%;align-self:flex-start}.msg.mine{align-self:flex-end;background:#284a79}.msg small{display:block;color:#b7c8e7;font-size:11px;margin-bottom:3px}footer{padding:35px 0;text-align:center;color:#7383a5;font-size:12px;border-top:1px solid #ffffff0b;margin-top:55px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:50;background:#172747;border:1px solid #8daaff66;border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);max-width:90%;font-size:13px}.reveal{animation:reveal .7s both}@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.loader{width:17px;height:17px;border:2px solid #0b1730;border-top-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:35px}.hero h1{letter-spacing:-2px}.scene{height:260px;order:-1}.orb{width:175px;height:175px}.float-card.one{left:4%;top:25px}.float-card.two{right:4%;bottom:25px}.feature-strip{grid-template-columns:1fr}.top{height:70px}.dashboard-head{align-items:flex-start;flex-direction:column}.wrap{width:min(100% - 26px,1180px)}.auth{margin:25px auto 50px;padding:20px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand">Creative<span>Nest</span> 2</div>
+  <div class="brand"><div class="brand-mark">C</div><div>Creative<span>Nest</span> 2</div></div>
   <div class="row"><span id="who" class="muted"></span><button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button></div>
 </header>
 
-<section id="authView" class="auth card">
-  <h2 id="authTitle">Welcome back</h2>
-  <p class="muted">Sign in to your learning space.</p>
-  <div id="nameField" class="field hidden"><label>Your name</label><input id="name" autocomplete="name" placeholder="Full name"></div>
-  <div class="field"><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
-  <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
-  <div id="authError" class="error"></div>
-  <button id="authSubmit" onclick="submitAuth()">Login</button>
-  <p class="note"><span id="switchText">New here?</span> <a href="#" onclick="toggleAuth();return false" style="color:#8bbaff"> <span id="switchLink">Create an account</span></a></p>
-  <p class="note">Admin account is the email configured in Render as ADMIN_EMAIL.</p>
+<section id="authView">
+  <div class="hero">
+    <div class="reveal">
+      <div class="eyebrow"><i class="dot"></i> Your next chapter starts here</div>
+      <h1>Learn beyond<br><em>limits.</em></h1>
+      <p>A smarter space to explore new skills, join live classrooms and grow with a community that learns together.</p>
+      <div class="hero-actions"><button onclick="focusAuth()">Start learning <span aria-hidden="true">↗</span></button><button class="secondary" onclick="toggleAuth(true)">Create free account</button></div>
+    </div>
+    <div class="scene" aria-hidden="true"><div class="orb"></div><div class="orbit-dot"></div><div class="float-card one">LIVE LEARNING<b>Real-time classes</b></div><div class="float-card two">YOUR PROGRESS<b>One step at a time</b></div></div>
+  </div>
+  <div class="feature-strip reveal">
+    <div class="feature">✦<strong>Learn together</strong><span>Join instructor-led online sessions.</span></div>
+    <div class="feature">◈<strong>Ask and connect</strong><span>Chat with your class during a session.</span></div>
+    <div class="feature">⌁<strong>Grow at your pace</strong><span>Access your learning space anytime.</span></div>
+  </div>
+  <section id="authCard" class="auth card reveal">
+    <h2 id="authTitle">Welcome back</h2><p class="muted" id="authSubtitle">Sign in to continue your learning journey.</p>
+    <div id="nameField" class="field hidden"><label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Your full name"></div>
+    <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+    <div id="authError" class="error" role="alert"></div>
+    <button id="authSubmit" onclick="submitAuth()">Login to account</button>
+    <p class="note"><span id="switchText">New to CreativeNest?</span> <a href="#" class="auth-link" onclick="toggleAuth();return false"><span id="switchLink">Create an account</span></a></p>
+    <p class="note">Admin access is assigned to the email configured as <b>ADMIN_EMAIL</b> in Render.</p>
+  </section>
 </section>
 
 <main id="appView" class="hidden">
-  <div class="row" style="justify-content:space-between;margin:8px 0 18px">
-    <div><h1 style="margin:0;font-size:27px">Learning dashboard</h1><div class="muted">Your courses, live classes and messages.</div></div>
-    <span id="roleBadge" class="pill"></span>
-  </div>
-
-  <section id="adminPanel" class="card hidden" style="margin-bottom:16px">
-    <h2>Admin Studio</h2>
+  <div class="dashboard-head"><div><div class="eyebrow"><i class="dot"></i> Learning space</div><h1>Welcome, <span id="welcomeName">learner</span></h1><div class="muted">Your courses, live classes and messages in one place.</div></div><span id="roleBadge" class="pill"></span></div>
+  <section id="adminPanel" class="card admin-panel hidden">
+    <div class="section-head"><div><h2>Admin Studio</h2><p>Manage live learning sessions and student requests.</p></div><span class="pill">CONTROL CENTER</span></div>
     <div class="grid">
-      <div>
-        <h3>Create live class</h3>
-        <div class="field"><label>Class title</label><input id="classTitle" placeholder="Example: Mathematics — Live Doubt Class"></div>
-        <div class="field"><label>Description</label><textarea id="classDescription" placeholder="What will students learn?"></textarea></div>
-        <button onclick="createClass()">Create class</button><div id="createMessage" class="success"></div>
-      </div>
-      <div>
-        <h3>Admin overview</h3>
-        <div id="overview" class="muted">Loading…</div>
-        <p class="note">Approve a student's request before they can enter the LiveKit room.</p>
-      </div>
+      <div><h3>Create a live class</h3><div class="field"><label>Class title</label><input id="classTitle" placeholder="Example: Mathematics — Live Doubt Class"></div><div class="field"><label>Description</label><textarea id="classDescription" placeholder="What will students learn?"></textarea></div><button onclick="createClass()">Create class</button><div id="createMessage" class="success"></div></div>
+      <div><h3>Platform overview</h3><div id="overview" class="muted">Loading overview…</div><p class="note">Students must enroll and receive approval before joining a live room.</p></div>
     </div>
-    <h3 style="margin-top:20px">Pending join requests</h3>
-    <div id="requests" class="list"><div class="muted">No requests loaded.</div></div>
+    <h3 style="margin-top:25px">Pending join requests</h3><div id="requests" class="list"><div class="muted">No requests loaded.</div></div>
   </section>
-
-  <section>
-    <div class="row" style="justify-content:space-between;margin:18px 0 10px">
-      <h2 style="margin:0">Live classes</h2><button class="secondary" onclick="loadAll()">Refresh</button>
-    </div>
-    <div id="classes" class="grid"><div class="muted">Loading classes…</div></div>
-  </section>
-
-  <section id="livePanel" class="card hidden" style="margin-top:18px">
-    <div class="row" style="justify-content:space-between">
-      <div><h2 id="liveTitle">Live session</h2><div id="liveState" class="muted">Not connected</div></div>
-      <button class="danger" onclick="leaveLive()">Leave session</button>
-    </div>
-    <p class="note">Camera and microphone start only after you press Join and grant browser permission. You can turn them off at any time.</p>
-    <div class="row">
-      <button id="cameraBtn" class="secondary" onclick="toggleCamera()" disabled>Camera off</button>
-      <button id="micBtn" class="secondary" onclick="toggleMic()" disabled>Microphone off</button>
-    </div>
+  <div class="section-head"><div><h2>Live classrooms</h2><p>Choose a class and continue learning.</p></div><button class="secondary" onclick="loadAll()">↻ Refresh</button></div>
+  <div id="classes" class="grid"><div class="muted">Loading classes…</div></div>
+  <section id="livePanel" class="card hidden" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><div><h2 id="liveTitle">Live session</h2><div id="liveState" class="muted">Not connected</div></div><button class="danger" onclick="leaveLive()">Leave session</button></div>
+    <p class="note">Your camera and microphone start after you join and grant browser permission. You can switch them off anytime.</p>
+    <div class="row"><button id="cameraBtn" class="secondary" onclick="toggleCamera()" disabled>Camera off</button><button id="micBtn" class="secondary" onclick="toggleMic()" disabled>Microphone off</button></div>
     <div id="videos" class="video-grid"></div>
-    <div style="margin-top:18px">
-      <h3>Class chat</h3>
-      <div id="chatLog" class="chatlog"></div>
-      <div class="row" style="margin-top:8px">
-        <input id="chatInput" placeholder="Write a message…" style="flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;background:#081626;color:white;padding:12px" maxlength="1000">
-        <button onclick="sendMessage()">Send</button>
-      </div>
-      <div class="note">Messages are visible to enrolled students and the admin of this class.</div>
-    </div>
+    <div style="margin-top:20px"><h3>Class chat</h3><div id="chatLog" class="chatlog"></div><div class="row" style="margin-top:9px"><input id="chatInput" class="chat-input" placeholder="Write a message…" style="flex:1;min-width:150px" maxlength="1000"><button onclick="sendMessage()">Send</button></div><div class="note">Messages are visible to enrolled students and the class admin.</div></div>
   </section>
 </main>
-<footer>CreativeNest 2 · Learn together, live together</footer>
+<footer>CreativeNest 2 · Learn together, build your future.</footer>
 </div>
-
+<div id="toast" class="toast hidden" role="status"></div>
 <script>
-const API = "";
-let token = localStorage.getItem("cn_token") || "";
-let me = null, signupMode = false, activeClass = null, room = null;
-let chatAfter = 0, chatTimer = null, statusTimer = null, localCamera = false, localMic = false;
-const $ = id => document.getElementById(id);
-const headers = () => ({ "Content-Type":"application/json", ...(token ? {Authorization:"Bearer "+token} : {}) });
-
-async function api(url, options={}) {
-  const response = await fetch(API + url, { ...options, headers:{...headers(), ...(options.headers||{})} });
-  let data;
-  try { data = await response.json(); } catch { throw new Error("Server returned an invalid response."); }
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+const API="";
+let token=localStorage.getItem("cn_token")||"",me=null,signupMode=false,activeClass=null,room=null,chatAfter=0,chatTimer=null,localCamera=false,localMic=false;
+const $=id=>document.getElementById(id);
+const headers=()=>({"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})});
+async function api(url,options={}){
+  let response;
+  try{response=await fetch(API+url,{...options,headers:{...headers(),...(options.headers||{})}});}
+  catch(e){throw new Error("Server se connection nahi ho pa raha. Website refresh karke try karein.");}
+  let data;try{data=await response.json();}catch{throw new Error("Server ne invalid response diya. Render logs check karein.");}
+  if(!response.ok)throw new Error(data.error||`Request failed (${response.status}).`);
   return data;
 }
-function message(id, text, type="error"){ $(id).textContent=text; $(id).className=type; }
-function toggleAuth(){
-  signupMode=!signupMode;
+function notify(text){const t=$("toast");t.textContent=text;t.classList.remove("hidden");clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.add("hidden"),3200);}
+function message(id,text,type="error"){$(id).textContent=text;$(id).className=type;}
+function focusAuth(){$("authCard").scrollIntoView({behavior:"smooth",block:"center"});$("email").focus({preventScroll:true});}
+function toggleAuth(forceSignup){
+  signupMode=typeof forceSignup==="boolean"?forceSignup:!signupMode;
   $("authTitle").textContent=signupMode?"Create your account":"Welcome back";
+  $("authSubtitle").textContent=signupMode?"Join CreativeNest for free.":"Sign in to continue your learning journey.";
   $("nameField").classList.toggle("hidden",!signupMode);
-  $("authSubmit").textContent=signupMode?"Sign up":"Login";
-  $("switchText").textContent=signupMode?"Already registered?":"New here?";
-  $("switchLink").textContent=signupMode?"Login":"Create an account";
+  $("authSubmit").textContent=signupMode?"Create free account":"Login to account";
+  $("switchText").textContent=signupMode?"Already registered?":"New to CreativeNest?";
+  $("switchLink").textContent=signupMode?"Login here":"Create an account";
   $("password").autocomplete=signupMode?"new-password":"current-password";
   message("authError","");
 }
 async function submitAuth(){
-  message("authError","");
-  const body={email:$("email").value.trim(),password:$("password").value};
-  if(signupMode) body.name=$("name").value.trim();
+  const btn=$("authSubmit");message("authError","");
+  const email=$("email").value.trim(),password=$("password").value;
+  const body={email,password};if(signupMode)body.name=$("name").value.trim();
+  if(!email||!password){message("authError","Email aur password dono fill karein.");return;}
+  if(signupMode&&body.name.length<2){message("authError","Apna full name enter karein.");return;}
+  if(signupMode&&password.length<8){message("authError","Password kam se kam 8 characters ka hona chahiye.");return;}
+  btn.disabled=true;btn.innerHTML='<span class="loader"></span> Please wait…';
   try{
     const data=await api(signupMode?"/api/auth/signup":"/api/auth/login",{method:"POST",body:JSON.stringify(body)});
-    token=data.token; localStorage.setItem("cn_token",token); me=data.user; showApp();
+    if(!data.token||!data.user)throw new Error("Server response incomplete. Please contact admin.");
+    token=data.token;localStorage.setItem("cn_token",token);me=data.user;showApp();notify("Welcome to CreativeNest, "+me.name+"!");
   }catch(e){message("authError",e.message);}
+  finally{btn.disabled=false;btn.textContent=signupMode?"Create free account":"Login to account";}
 }
-function logout(){
-  leaveLive(); token="";me=null;localStorage.removeItem("cn_token");
-  $("appView").classList.add("hidden");$("authView").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("who").textContent="";
-}
-async function boot(){
-  if(!token)return;
-  try{const d=await api("/api/me");me=d.user;showApp();}catch{logout();}
-}
+function logout(){leaveLive();token="";me=null;localStorage.removeItem("cn_token");$("appView").classList.add("hidden");$("authView").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("who").textContent="";notify("You have been logged out.");window.scrollTo({top:0,behavior:"smooth"});}
+async function boot(){if(!token)return;try{const d=await api("/api/me");me=d.user;showApp();}catch{token="";localStorage.removeItem("cn_token");}}
 function showApp(){
   $("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");
-  $("who").textContent=me.name;$("roleBadge").textContent=me.role.toUpperCase();
-  $("adminPanel").classList.toggle("hidden",me.role!=="admin");
-  loadAll();
+  $("who").textContent=me.name;$("welcomeName").textContent=me.name.split(" ")[0];$("roleBadge").textContent=me.role.toUpperCase();
+  $("adminPanel").classList.toggle("hidden",me.role!=="admin");loadAll();window.scrollTo({top:0,behavior:"smooth"});
 }
 async function loadAll(){
   try{
-    const d=await api("/api/classes");
-    const root=$("classes");root.innerHTML="";
-    if(!d.classes.length){root.innerHTML='<div class="card muted">No classes have been created yet.</div>';}
+    const d=await api("/api/classes"),root=$("classes");root.innerHTML="";
+    if(!Array.isArray(d.classes))throw new Error("Classes data format invalid.");
+    if(!d.classes.length){root.innerHTML='<div class="card muted">No live classes yet. Please check again later.</div>';}
     d.classes.forEach(c=>{
-      const card=document.createElement("article");card.className="card class";
-      const status=c.status==="live"?"LIVE":c.status.toUpperCase();
-      let action="";
-      if(me.role==="admin"){
-        action=`<button onclick="adminJoin(${c.id})">Join as admin</button>
-          <button class="secondary" onclick="setClassStatus(${c.id},'live')">Set live</button>
-          <button class="secondary" onclick="setClassStatus(${c.id},'ended')">End class</button>`;
-      }else if(!c.enrolled){
-        action=`<button onclick="enroll(${c.id})">Enroll free</button>`;
-      }else if(c.myRequest==="approved"){
-        action=`<button onclick="studentJoin(${c.id})">Join live session</button>`;
-      }else if(c.myRequest==="pending"){
-        action=`<span class="status pending">Approval pending</span><button class="secondary" onclick="checkRequest(${c.id})">Check status</button>`;
-      }else{
-        action=`<button onclick="requestJoin(${c.id})">Request to join live</button>`;
-      }
-      card.innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${status}</span><span class="muted">Class #${c.id}</span></div><h3></h3><p></p><div class="row actions">${action}</div>`;
-      card.querySelector("h3").textContent=c.title;
-      card.querySelector("p").textContent=c.description||"Live online learning session.";
-      root.appendChild(card);
+      const card=document.createElement("article");card.className="card class-card reveal";
+      const status=c.status==="live"?"LIVE":String(c.status||"scheduled").toUpperCase();let action="";
+      if(me.role==="admin")action=`<button onclick="adminJoin(${Number(c.id)})">Join as admin</button><button class="secondary" onclick="setClassStatus(${Number(c.id)},'live')">Go live</button><button class="secondary" onclick="setClassStatus(${Number(c.id)},'ended')">End class</button>`;
+      else if(!c.enrolled)action=`<button onclick="enroll(${Number(c.id)})">Enroll free</button>`;
+      else if(c.myRequest==="approved")action=`<button onclick="studentJoin(${Number(c.id)})">Join live session ↗</button>`;
+      else if(c.myRequest==="pending")action=`<span class="status pending">Approval pending</span><button class="secondary" onclick="checkRequest(${Number(c.id)})">Check status</button>`;
+      else action=`<button onclick="requestJoin(${Number(c.id)})">Request to join</button>`;
+      card.innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${status}</span><span class="muted">CLASS #${Number(c.id)}</span></div><h3></h3><p></p><div class="row actions">${action}</div>`;
+      card.querySelector("h3").textContent=c.title;card.querySelector("p").textContent=c.description||"Join this live online learning session.";root.appendChild(card);
     });
     if(me.role==="admin"){await loadRequests();await loadOverview();}
   }catch(e){$("classes").textContent=e.message;}
 }
-async function enroll(id){try{await api(`/api/classes/${id}/enroll`,{method:"POST",body:"{}"});loadAll();}catch(e){alert(e.message);}}
-async function requestJoin(id){
-  try{const d=await api(`/api/classes/${id}/request-join`,{method:"POST",body:"{}"});alert(d.status==="approved"?"Already approved.":"Join request sent. Wait for admin approval.");loadAll();}
-  catch(e){alert(e.message);}
-}
-async function checkRequest(id){
-  try{const d=await api(`/api/classes/${id}/request-status`);alert("Request status: "+d.status);loadAll();}
-  catch(e){alert(e.message);}
-}
-async function createClass(){
-  message("createMessage","");
-  try{await api("/api/admin/classes",{method:"POST",body:JSON.stringify({title:$("classTitle").value,description:$("classDescription").value})});
-    $("classTitle").value="";$("classDescription").value="";message("createMessage","Live class created.","success");loadAll();}
-  catch(e){message("createMessage",e.message);}
-}
-async function setClassStatus(id,status){try{await api(`/api/admin/classes/${id}/status`,{method:"POST",body:JSON.stringify({status})});loadAll();}catch(e){alert(e.message);}}
-async function loadRequests(){
-  try{
-    const d=await api("/api/admin/requests");const root=$("requests");root.innerHTML="";
-    if(!d.requests.length){root.innerHTML='<div class="muted">No pending requests.</div>';return;}
-    d.requests.forEach(r=>{
-      const el=document.createElement("div");el.className="item";
-      el.innerHTML=`<div class="row"><div><strong></strong><div class="muted"></div><small class="muted"></small></div><div class="row"><button onclick="decide(${r.id},'approved')">Approve</button><button class="danger" onclick="decide(${r.id},'rejected')">Reject</button></div></div>`;
-      el.querySelector("strong").textContent=r.studentName+" · "+r.classTitle;
-      el.querySelector(".muted").textContent=r.studentEmail;
-      el.querySelector("small").textContent="Request #"+r.id;
-      root.appendChild(el);
-    });
-  }catch(e){$("requests").textContent=e.message;}
-}
-async function decide(id,decision){try{await api(`/api/admin/requests/${id}/decision`,{method:"POST",body:JSON.stringify({decision})});loadAll();}catch(e){alert(e.message);}}
-async function loadOverview(){
-  try{const d=await api("/api/admin/overview");$("overview").textContent=`Students: ${d.students} · Classes: ${d.classes} · Pending requests: ${d.pending}`;}
-  catch(e){$("overview").textContent=e.message;}
-}
-async function adminJoin(id){await joinLive(id);}
-async function studentJoin(id){await joinLive(id);}
+async function enroll(id){try{await api(`/api/classes/${id}/enroll`,{method:"POST",body:"{}"});notify("Enrollment successful.");loadAll();}catch(e){notify(e.message);}}
+async function requestJoin(id){try{const d=await api(`/api/classes/${id}/request-join`,{method:"POST",body:"{}"});notify(d.status==="approved"?"Already approved.":"Join request sent. Wait for admin approval.");loadAll();}catch(e){notify(e.message);}}
+async function checkRequest(id){try{const d=await api(`/api/classes/${id}/request-status`);notify("Request status: "+d.status);loadAll();}catch(e){notify(e.message);}}
+async function createClass(){message("createMessage","");try{await api("/api/admin/classes",{method:"POST",body:JSON.stringify({title:$("classTitle").value,description:$("classDescription").value})});$("classTitle").value="";$("classDescription").value="";message("createMessage","Live class created.","success");loadAll();}catch(e){message("createMessage",e.message);}}
+async function setClassStatus(id,status){try{await api(`/api/admin/classes/${id}/status`,{method:"POST",body:JSON.stringify({status})});notify("Class status updated.");loadAll();}catch(e){notify(e.message);}}
+async function loadRequests(){try{const d=await api("/api/admin/requests"),root=$("requests");root.innerHTML="";if(!d.requests.length){root.innerHTML='<div class="muted">No pending requests.</div>';return;}d.requests.forEach(r=>{const el=document.createElement("div");el.className="item";el.innerHTML='<div class="row"><div><strong></strong><div class="muted"></div><small class="muted"></small></div><div class="row"><button>Approve</button><button class="danger">Reject</button></div></div>';el.querySelector("strong").textContent=r.studentName+" · "+r.classTitle;el.querySelector(".muted").textContent=r.studentEmail;el.querySelector("small").textContent="Request #"+r.id;const buttons=el.querySelectorAll("button");buttons[0].onclick=()=>decide(r.id,"approved");buttons[1].onclick=()=>decide(r.id,"rejected");root.appendChild(el);});}catch(e){$("requests").textContent=e.message;}}
+async function decide(id,decision){try{await api(`/api/admin/requests/${id}/decision`,{method:"POST",body:JSON.stringify({decision})});notify("Request "+decision+".");loadAll();}catch(e){notify(e.message);}}
+async function loadOverview(){try{const d=await api("/api/admin/overview");$("overview").textContent=`Students: ${d.students} · Classes: ${d.classes} · Pending requests: ${d.pending}`;}catch(e){$("overview").textContent=e.message;}}
+async function adminJoin(id){joinLive(id)}async function studentJoin(id){joinLive(id)}
 async function joinLive(id){
-  if(room){alert("Leave the current session first.");return;}
-  try{
-    const d=await api("/api/live/token",{method:"POST",body:JSON.stringify({classId:id})});
-    if(!window.LivekitClient)throw new Error("Live video library did not load. Refresh the page.");
-    activeClass=id;chatAfter=0;
-    room=new LivekitClient.Room({adaptiveStream:true,dynacast:true});
-    room.on(LivekitClient.RoomEvent.TrackSubscribed,(track,publication,participant)=>attachTrack(track,participant));
-    room.on(LivekitClient.RoomEvent.TrackUnsubscribed,(track)=>removeTrack(track));
-    room.on(LivekitClient.RoomEvent.ParticipantDisconnected,(participant)=>removeParticipant(participant));
-    room.on(LivekitClient.RoomEvent.Disconnected,()=>{$("liveState").textContent="Disconnected";});
-    await room.connect(d.url,d.token);
-    $("livePanel").classList.remove("hidden");$("liveTitle").textContent="Live class #"+id;
-    $("liveState").textContent="Connected as "+me.name;
-    $("cameraBtn").disabled=false;$("micBtn").disabled=false;
-    await room.localParticipant.setCameraEnabled(true);
-    await room.localParticipant.setMicrophoneEnabled(true);
-    localCamera=true;localMic=true;updateMediaButtons();
-    room.localParticipant.videoTrackPublications.forEach(p=>{if(p.track)attachTrack(p.track,room.localParticipant);});
-    room.localParticipant.audioTrackPublications.forEach(p=>{if(p.track)attachTrack(p.track,room.localParticipant);});
-    startChat();
-  }catch(e){
-    if(room){try{await room.disconnect();}catch{}room=null;}
-    alert("Could not join live session: "+e.message);
-  }
+ if(room){notify("Pehle current session leave karein.");return;}
+ try{
+  const d=await api("/api/live/token",{method:"POST",body:JSON.stringify({classId:id})});
+  if(!window.LivekitClient)throw new Error("LiveKit library load nahi hui. Page refresh karein.");
+  activeClass=id;chatAfter=0;room=new LivekitClient.Room({adaptiveStream:true,dynacast:true});
+  room.on(LivekitClient.RoomEvent.TrackSubscribed,(track,publication,participant)=>attachTrack(track,participant));
+  room.on(LivekitClient.RoomEvent.TrackUnsubscribed,track=>removeTrack(track));
+  room.on(LivekitClient.RoomEvent.ParticipantDisconnected,p=>removeParticipant(p));
+  room.on(LivekitClient.RoomEvent.Disconnected,()=>{$("liveState").textContent="Disconnected";});
+  await room.connect(d.url,d.token);$("livePanel").classList.remove("hidden");$("liveTitle").textContent="Live class #"+id;$("liveState").textContent="Connected as "+me.name;
+  $("cameraBtn").disabled=false;$("micBtn").disabled=false;
+  await room.localParticipant.setCameraEnabled(true);await room.localParticipant.setMicrophoneEnabled(true);
+  localCamera=true;localMic=true;updateMediaButtons();
+  room.localParticipant.videoTrackPublications.forEach(p=>{if(p.track)attachTrack(p.track,room.localParticipant);});
+  startChat();$("livePanel").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(e){if(room){try{await room.disconnect();}catch{}room=null;}notify("Could not join live session: "+e.message);}
 }
 function attachTrack(track,participant){
-  const id="tile-"+participant.identity.replace(/[^a-z0-9_-]/gi,"");
-  let tile=document.getElementById(id);
-  if(!tile){tile=document.createElement("div");tile.className="video-tile";tile.id=id;$("videos").appendChild(tile);}
-  if(track.kind==="video"){
-    const el=track.attach();el.autoplay=true;el.playsInline=true;tile.querySelector("video")?.remove();tile.appendChild(el);
-  }else if(track.kind==="audio"){
-    const el=track.attach();el.autoplay=true;el.style.display="none";tile.appendChild(el);
-  }
-  let label=tile.querySelector(".video-label");
-  if(!label){label=document.createElement("div");label.className="video-label";tile.appendChild(label);}
-  label.textContent=participant.name||participant.identity;
+ const id="tile-"+String(participant.identity).replace(/[^a-z0-9_-]/gi,"");let tile=document.getElementById(id);
+ if(!tile){tile=document.createElement("div");tile.className="video-tile";tile.id=id;$("videos").appendChild(tile);}
+ if(track.kind==="video"){const el=track.attach();el.autoplay=true;el.playsInline=true;tile.querySelector("video")?.remove();tile.appendChild(el);}
+ else if(track.kind==="audio"){const el=track.attach();el.autoplay=true;el.style.display="none";tile.appendChild(el);}
+ let label=tile.querySelector(".video-label");if(!label){label=document.createElement("div");label.className="video-label";tile.appendChild(label);}label.textContent=participant.name||participant.identity;
 }
 function removeTrack(track){track.detach().forEach(el=>el.remove());}
-function removeParticipant(p){const el=document.getElementById("tile-"+p.identity.replace(/[^a-z0-9_-]/gi,""));el?.remove();}
-async function toggleCamera(){
-  if(!room)return;
-  try{localCamera=!localCamera;await room.localParticipant.setCameraEnabled(localCamera);updateMediaButtons();}
-  catch(e){localCamera=!localCamera;alert("Camera: "+e.message);}
-}
-async function toggleMic(){
-  if(!room)return;
-  try{localMic=!localMic;await room.localParticipant.setMicrophoneEnabled(localMic);updateMediaButtons();}
-  catch(e){localMic=!localMic;alert("Microphone: "+e.message);}
-}
-function updateMediaButtons(){
-  $("cameraBtn").textContent=localCamera?"Camera on":"Camera off";
-  $("micBtn").textContent=localMic?"Microphone on":"Microphone off";
-}
-async function leaveLive(){
-  if(chatTimer)clearInterval(chatTimer);chatTimer=null;
-  if(room){try{await room.disconnect();}catch{}room=null;}
-  $("videos").innerHTML="";$("livePanel").classList.add("hidden");
-  $("cameraBtn").disabled=true;$("micBtn").disabled=true;localCamera=false;localMic=false;
-}
-function addChatMessage(m){
-  const el=document.createElement("div");el.className="msg"+(m.userId===me.id?" mine":"");
-  const small=document.createElement("small");small.textContent=(m.name||"User")+" · "+new Date(m.createdAt+"Z").toLocaleTimeString();
-  const body=document.createElement("div");body.textContent=m.message;
-  el.append(small,body);$("chatLog").appendChild(el);$("chatLog").scrollTop=$("chatLog").scrollHeight;
-}
-async function pollChat(){
-  if(!activeClass)return;
-  try{const d=await api(`/api/classes/${activeClass}/messages?after=${chatAfter}`);
-    d.messages.forEach(m=>{addChatMessage(m);chatAfter=Math.max(chatAfter,m.id);});
-  }catch(e){console.warn("Chat refresh:",e.message);}
-}
-function startChat(){
-  $("chatLog").innerHTML="";chatAfter=0;pollChat();chatTimer=setInterval(pollChat,2500);
-}
-async function sendMessage(){
-  const value=$("chatInput").value.trim();if(!value||!activeClass)return;
-  $("chatInput").value="";
-  try{const d=await api(`/api/classes/${activeClass}/messages`,{method:"POST",body:JSON.stringify({message:value})});addChatMessage(d.message);chatAfter=Math.max(chatAfter,d.message.id);}
-  catch(e){alert(e.message);}
-}
+function removeParticipant(p){document.getElementById("tile-"+String(p.identity).replace(/[^a-z0-9_-]/gi,""))?.remove();}
+async function toggleCamera(){if(!room)return;try{localCamera=!localCamera;await room.localParticipant.setCameraEnabled(localCamera);updateMediaButtons();}catch(e){localCamera=!localCamera;notify("Camera: "+e.message);}}
+async function toggleMic(){if(!room)return;try{localMic=!localMic;await room.localParticipant.setMicrophoneEnabled(localMic);updateMediaButtons();}catch(e){localMic=!localMic;notify("Microphone: "+e.message);}}
+function updateMediaButtons(){$("cameraBtn").textContent=localCamera?"Camera on":"Camera off";$("micBtn").textContent=localMic?"Microphone on":"Microphone off";}
+async function leaveLive(){if(chatTimer)clearInterval(chatTimer);chatTimer=null;if(room){try{await room.disconnect();}catch{}room=null;}activeClass=null;$("videos").innerHTML="";$("livePanel").classList.add("hidden");$("cameraBtn").disabled=true;$("micBtn").disabled=true;localCamera=false;localMic=false;}
+function addChatMessage(m){const el=document.createElement("div");el.className="msg"+(m.userId===me.id?" mine":"");const small=document.createElement("small");small.textContent=(m.name||"User")+" · "+new Date(String(m.createdAt).replace(" ","T")+"Z").toLocaleTimeString();const body=document.createElement("div");body.textContent=m.message;el.append(small,body);$("chatLog").appendChild(el);$("chatLog").scrollTop=$("chatLog").scrollHeight;}
+async function pollChat(){if(!activeClass)return;try{const d=await api(`/api/classes/${activeClass}/messages?after=${chatAfter}`);d.messages.forEach(m=>{addChatMessage(m);chatAfter=Math.max(chatAfter,m.id);});}catch(e){console.warn("Chat refresh:",e.message);}}
+function startChat(){$("chatLog").innerHTML="";chatAfter=0;pollChat();chatTimer=setInterval(pollChat,2500);}
+async function sendMessage(){const value=$("chatInput").value.trim();if(!value||!activeClass)return;$("chatInput").value="";try{const d=await api(`/api/classes/${activeClass}/messages`,{method:"POST",body:JSON.stringify({message:value})});addChatMessage(d.message);chatAfter=Math.max(chatAfter,d.message.id);}catch(e){notify(e.message);}}
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")submitAuth();});
+$("email").addEventListener("keydown",e=>{if(e.key==="Enter")$("password").focus();});
 boot();
 </script>
-</body>
-</html>
+</body></html>
