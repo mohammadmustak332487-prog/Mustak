@@ -913,6 +913,7 @@ app.get("/", (_req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
+
 // =====================================
 // 404 HANDLER
 // =====================================
@@ -924,5 +925,34 @@ app.use((req, res) => {
     });
   }
 
-  res.sendFile(
-    path.join(__dirname,
+  return res.status(404).send("Page not found.");
+});
+
+// =====================================
+// GLOBAL ERROR HANDLER
+// =====================================
+
+app.use((error, req, res, next) => {
+  console.error("Server error:", error);
+
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  return res.status(500).json({
+    error: "Internal server error."
+  });
+});
+
+// =====================================
+// START SERVER
+// =====================================
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log("=================================");
+  console.log("CreativeNest 2 is running");
+  console.log("Port:", PORT);
+  console.log("Payments: Disabled");
+  console.log("LiveKit:", liveEnabled ? "Enabled" : "Disabled");
+  console.log("=================================");
+});
