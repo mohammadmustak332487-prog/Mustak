@@ -91,7 +91,7 @@ function classAccess(req, res, next) {
   const id = Number(req.params.id || req.body.classId);
   if (!Number.isInteger(id) || id < 1) return fail(res, 400, "Invalid class ID.");
   const cls = db.prepare("SELECT * FROM classes WHERE id=?").get(id);
-  if(cls.status!=="live") return fail(res,409,"Host has not started this live class yet. Please wait for the host.");
+  
   if (req.user.role !== "admin" && !db.prepare("SELECT 1 FROM enrollments WHERE user_id=? AND class_id=?").get(req.user.id,id))
     return fail(res, 403, "Enroll in this class first.");
   req.classInfo = cls; next();
@@ -184,6 +184,7 @@ app.post("/api/live/token",auth,async(req,res)=>{
   if(!LIVEKIT_READY) return fail(res,503,"LiveKit is not configured. Add LIVEKIT_URL, LIVEKIT_API_KEY and LIVEKIT_API_SECRET.");
   const id=Number(req.body.classId),cls=db.prepare("SELECT * FROM classes WHERE id=?").get(id);
   if(!cls) return fail(res,404,"Class not found.");
+  if(cls.status!=="live") return fail(res,409,"Host has not started this live class yet. Please wait for the host.");
   if(req.user.role!=="admin"){
     if(!db.prepare("SELECT 1 FROM enrollments WHERE user_id=? AND class_id=?").get(req.user.id,id)) return fail(res,403,"Enroll in this class first.");
     if(!db.prepare("SELECT 1 FROM join_requests WHERE user_id=? AND class_id=? AND status='approved'").get(req.user.id,id)) return fail(res,403,"Admin approval is required before joining.");
