@@ -80,7 +80,7 @@ const safeUser = u => ({ id: u.id, name: u.name, email: u.email, role: u.role })
 const signToken = u => jwt.sign({ sub: u.id }, JWT_SECRET, { expiresIn: "7d", issuer: "creativenest2" });
 
 function auth(req, res, next) {
-  const token = clean(req.headers.authorization).replace(/^Bearer\\s+/i, "");
+  const token = clean(req.headers.authorization).replace(/^Bearer\s+/i, "");
   if (!token) return fail(res, 401, "Please log in.");
   try {
     const p = jwt.verify(token, JWT_SECRET, { issuer: "creativenest2" });
