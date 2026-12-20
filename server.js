@@ -573,4 +573,20 @@ app.post("/api/contact",
       res.status(201).json({ ok: true, message: "Message sent. Thank you!" });
     } catch (error) {
       console.error(error);
-      fail(res, 500, "Could not send message");
+      fail(res, 500, "Could not send message.");
+        }
+});
+
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.use((err, req, res, next) => {
+  console.error("Server error:", err);
+  if (res.headersSent) return next(err);
+  res.status(500).json({ error: "Internal server error." });
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`CreativeNest 2 running on port ${PORT}`);
+});
