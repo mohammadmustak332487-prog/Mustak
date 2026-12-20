@@ -1,15 +1,11 @@
 {
   "name": "creativenest2",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
-  "description": "CreativeNest 2 online learning and approved LiveKit classrooms",
+  "description": "CreativeNest 2 learning platform with approved LiveKit classrooms",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "engines": {
-    "node": ">=20"
-  },
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "better-sqlite3": "^11.8.1",
