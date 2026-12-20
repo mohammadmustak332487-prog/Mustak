@@ -1,303 +1,291 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
-<title>CreativeNest 2 — Learn for Free</title>
+<title>CreativeNest 2 — Learn Live</title>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
 <style>
-:root{--bg:#07111f;--panel:#101d30;--panel2:#172840;--line:#263b56;--txt:#f1f6ff;--muted:#9aabc2;--mint:#55d6be;--purple:#8b7cff;--red:#ff7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#1d2b50,transparent 38%),var(--bg);color:var(--txt);font:15px/1.55 system-ui,Arial}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-.wrap{width:min(1080px,92%);margin:auto}.nav{position:sticky;top:0;z-index:5;background:#07111fee;border-bottom:1px solid var(--line)}
-.navin,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.navin{min-height:64px}
-.brand{font-size:21px;font-weight:850}.brand b{color:var(--mint)}.links{display:flex;gap:17px}.links a{color:var(--muted);text-decoration:none}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 14px;border-radius:11px;font-weight:700}
-.btn.primary{background:linear-gradient(120deg,var(--purple),#6656d9);border:0}.btn.green{background:var(--mint);color:#06201d;border:0}.btn.danger{border-color:#703849;color:#ff9aaa}
-.btn:disabled{opacity:.5}.hero{padding:60px 0 45px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--mint)}
-.muted,.lead{color:var(--muted)}.lead{font-size:17px}.art,.panel,.course{background:linear-gradient(145deg,#14233a,#0e192b);border:1px solid var(--line);border-radius:18px;padding:20px}
-.art{min-height:230px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#384b80,#111d32 65%)}
-.art strong{font-size:30px;display:block}.section{padding:28px 0 42px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}
-h2{margin:4px 0;font-size:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}
-.course{display:flex;flex-direction:column;gap:9px}.course h3{margin:0;font-size:19px}.course p{margin:0;color:var(--muted);flex:1}
-.tag,.pill{font-size:11px;color:var(--mint);font-weight:800;letter-spacing:1px}.coursefoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.price{font-weight:800;color:var(--mint)}.hidden{display:none!important}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
-label{font-size:13px;color:var(--muted)}input,textarea,select{width:100%;padding:11px 12px;background:#091526;border:1px solid var(--line);border-radius:10px;color:var(--txt)}
-textarea{min-height:90px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}
-.stat{padding:13px;background:#0a1729;border:1px solid var(--line);border-radius:12px}.stat strong{display:block;font-size:23px}.stat span{color:var(--muted);font-size:12px}
-.message{padding:12px 0;border-bottom:1px solid var(--line)}.video{width:100%;max-height:430px;background:#000;border-radius:12px;margin-top:12px}
-.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:90;background:#203454;padding:12px 18px;border-radius:12px;max-width:90%;box-shadow:0 10px 40px #0008}
-.modal{position:fixed;inset:0;background:#020817dd;z-index:20;display:grid;place-items:center;padding:16px}.modal .panel{width:min(430px,100%)}
-.live-overlay{position:fixed;inset:0;background:#020817f5;z-index:60;display:flex;align-items:center;justify-content:center;padding:10px}
-.live-window{width:min(1000px,100%);height:95vh;overflow:auto;background:#101d30;border:1px solid #354866;border-radius:18px;padding:14px}
-.live-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.live-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-.live-tile{background:#050b14;border:1px solid #354866;border-radius:12px;padding:8px;min-width:0}
-.live-tile video{width:100%;height:220px;object-fit:cover;background:#000;border-radius:9px}
-.live-tile audio{position:absolute;width:1px;height:1px;opacity:.01}
-.live-chat{height:190px;overflow:auto;background:#081426;border:1px solid #354866;border-radius:10px;padding:10px;margin:10px 0}
-.live-chat p{margin:5px 0;padding:6px;border-bottom:1px solid #263b56;overflow-wrap:anywhere}
-.live-controls{display:flex;gap:8px;flex-wrap:wrap}.live-status{color:var(--mint);font-weight:700}
-.chat-form{display:flex;gap:8px}.chat-form input{flex:1;min-width:0}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:38px}.links{display:none}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead{align-items:start;flex-direction:column}.hero h1{letter-spacing:-1.5px}}
-@media(max-width:550px){.live-videos{grid-template-columns:1fr}.live-tile video{height:190px}.live-window{height:97vh;padding:10px}}
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142842;--text:#edf5ff;--muted:#9eb1c9;--line:#263b55;--blue:#6aa8ff;--green:#35d49a;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#142d4d 0,#07111f 45%);color:var(--text);font:15px system-ui,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#07111f;font-weight:750}button.secondary{background:#263c57;color:var(--text)}button.danger{background:#713342;color:white}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1150px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0 24px}.brand{font-size:23px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--blue)}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:linear-gradient(150deg,#142842,#0d1a2b);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 12px 35px #0002}.card h2,.card h3{margin:0 0 12px}.hidden{display:none!important}.field{display:grid;gap:6px;margin:10px 0}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#081626;color:white;padding:12px;outline:none}.field textarea{min-height:80px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#203956;color:#cfe2ff;font-size:12px}.class{display:flex;flex-direction:column;gap:10px}.class p{color:var(--muted);margin:0}.status{font-weight:700;color:var(--green)}.status.pending{color:#ffd37a}.status.rejected{color:var(--red)}.list{display:grid;gap:9px}.item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b192a}.item .row{justify-content:space-between}.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.video-tile{min-height:180px;background:#03080f;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}.video-tile video{width:100%;height:100%;min-height:180px;object-fit:cover}.video-label{position:absolute;bottom:8px;left:8px;background:#0009;padding:5px 8px;border-radius:7px;font-size:12px}.chatlog{height:210px;overflow:auto;background:#081626;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}.msg{padding:8px 10px;background:#162b43;border-radius:10px;max-width:90%;align-self:flex-start}.msg.mine{align-self:flex-end;background:#1d4770}.msg small{display:block;color:#b5c9df;font-size:11px;margin-bottom:3px}.note{font-size:13px;color:var(--muted);line-height:1.5}.auth{max-width:440px;margin:6vh auto}.error{color:#ff9aaa;min-height:20px}.success{color:var(--green);min-height:20px}footer{padding:30px 0;color:var(--muted);text-align:center;font-size:12px}@media(max-width:600px){.wrap{padding:14px}.top{align-items:flex-start}.video-tile,.video-tile video{min-height:220px}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap navin">
-<div class="brand">Creative<b>Nest</b> 2</div>
-<nav class="links"><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<div class="actions">
-<button class="btn" id="loginNav">Login</button>
-<button class="btn primary" id="signupNav">Sign up</button>
-<button class="btn hidden" id="logoutBtn">Logout</button>
-</div></div></header>
+<div class="wrap">
+<header class="top">
+  <div class="brand">Creative<span>Nest</span> 2</div>
+  <div class="row"><span id="who" class="muted"></span><button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button></div>
+</header>
 
-<main>
-<section class="wrap hero">
-<div><div class="eyebrow">Free online learning</div>
-<h1>Learn skills.<br><span>Build your future.</span></h1>
-<p class="lead">Explore practical courses, learn at your own pace and grow with CreativeNest. Every course is free.</p>
-<div class="actions"><button class="btn primary" id="heroJoin">Get started free</button><a class="btn" href="#courses" style="text-decoration:none">Explore courses</a></div></div>
-<div class="art"><div><div class="eyebrow">Learn · Create · Grow</div><strong>YOUR NEXT<br>CHAPTER STARTS HERE</strong><p class="muted">Knowledge should be accessible to everyone.</p></div></div>
+<section id="authView" class="auth card">
+  <h2 id="authTitle">Welcome back</h2>
+  <p class="muted">Sign in to your learning space.</p>
+  <div id="nameField" class="field hidden"><label>Your name</label><input id="name" autocomplete="name" placeholder="Full name"></div>
+  <div class="field"><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+  <div id="authError" class="error"></div>
+  <button id="authSubmit" onclick="submitAuth()">Login</button>
+  <p class="note"><span id="switchText">New here?</span> <a href="#" onclick="toggleAuth();return false" style="color:#8bbaff"> <span id="switchLink">Create an account</span></a></p>
+  <p class="note">Admin account is the email configured in Render as ADMIN_EMAIL.</p>
 </section>
 
-<section class="section wrap" id="courses">
-<div class="sectionhead"><div><div class="eyebrow">Start learning</div><h2>Featured courses</h2><div class="muted">All courses are completely free.</div></div><button class="btn" id="refreshCourses">Refresh</button></div>
-<div id="coursesGrid" class="grid"><div class="panel">Loading courses…</div></div>
-</section>
+<main id="appView" class="hidden">
+  <div class="row" style="justify-content:space-between;margin:8px 0 18px">
+    <div><h1 style="margin:0;font-size:27px">Learning dashboard</h1><div class="muted">Your courses, live classes and messages.</div></div>
+    <span id="roleBadge" class="pill"></span>
+  </div>
 
-<section class="section wrap hidden" id="accountSection">
-<div class="sectionhead"><div><div class="eyebrow">Your space</div><h2 id="accountTitle">Dashboard</h2><div class="muted" id="welcome"></div></div><span class="pill" id="rolePill"></span></div>
-<div id="studentPanel" class="panel"><h3>My learning</h3><div id="myCourses" class="grid"></div></div>
-<div id="adminPanel" class="panel hidden">
-<h3>Admin studio</h3><div class="stats" id="adminStats"></div>
-<h3>Create a free course</h3>
-<form id="courseForm" class="formgrid">
-<div class="field"><label>Course title</label><input name="title" required minlength="3" maxlength="120"></div>
-<div class="field"><label>Course access</label><input value="Free — no payment" disabled></div>
-<div class="field full"><label>Description</label><textarea name="description" maxlength="4000"></textarea></div>
-<div class="field"><label>Live room name (optional)</label><input name="liveRoom" placeholder="course-live"></div>
-<div class="field" style="align-self:end"><button class="btn primary">Publish free course</button></div>
-</form>
-<h3>Upload lesson video</h3>
-<form id="uploadForm" class="formgrid">
-<div class="field"><label>Course</label><select name="courseId" id="uploadCourse" required></select></div>
-<div class="field"><label>Video file (MP4 / WebM / MOV)</label><input name="video" type="file" accept="video/mp4,video/webm,video/quicktime" required></div>
-<div class="field full actions"><button class="btn green" type="submit">Upload video</button><button class="btn" id="deleteVideoBtn" type="button">Delete selected course video</button><small class="muted">Video storage requires writable storage. Render temporary storage may be cleared.</small></div>
-</form>
-<h3>Recent contact messages</h3><div id="adminMessages" class="muted">Loading…</div>
-</div></section>
+  <section id="adminPanel" class="card hidden" style="margin-bottom:16px">
+    <h2>Admin Studio</h2>
+    <div class="grid">
+      <div>
+        <h3>Create live class</h3>
+        <div class="field"><label>Class title</label><input id="classTitle" placeholder="Example: Mathematics — Live Doubt Class"></div>
+        <div class="field"><label>Description</label><textarea id="classDescription" placeholder="What will students learn?"></textarea></div>
+        <button onclick="createClass()">Create class</button><div id="createMessage" class="success"></div>
+      </div>
+      <div>
+        <h3>Admin overview</h3>
+        <div id="overview" class="muted">Loading…</div>
+        <p class="note">Approve a student's request before they can enter the LiveKit room.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:20px">Pending join requests</h3>
+    <div id="requests" class="list"><div class="muted">No requests loaded.</div></div>
+  </section>
 
-<section class="section wrap" id="about"><div class="eyebrow">Why CreativeNest</div><h2>Learning without barriers</h2>
-<div class="grid"><article class="course"><h3>100% free</h3><p>No payment gateway, checkout or hidden course fees.</p></article><article class="course"><h3>Learn at your pace</h3><p>Access your enrolled lessons from your dashboard.</p></article><article class="course"><h3>Live learning</h3><p>Join live classes when a course has a configured live room.</p></article></div>
-</section>
+  <section>
+    <div class="row" style="justify-content:space-between;margin:18px 0 10px">
+      <h2 style="margin:0">Live classes</h2><button class="secondary" onclick="loadAll()">Refresh</button>
+    </div>
+    <div id="classes" class="grid"><div class="muted">Loading classes…</div></div>
+  </section>
 
-<section class="section wrap" id="contact"><div class="eyebrow">Get in touch</div><h2>Contact CreativeNest</h2><p class="muted">Questions or feedback? Send us a message.</p>
-<form id="contactForm" class="panel formgrid">
-<div class="field"><label>Your name</label><input name="name" required minlength="2" maxlength="80"></div>
-<div class="field"><label>Email</label><input name="email" type="email" required></div>
-<div class="field full"><label>Message</label><textarea name="message" required minlength="10" maxlength="3000"></textarea></div>
-<div><button class="btn primary">Send message</button></div>
-</form></section>
+  <section id="livePanel" class="card hidden" style="margin-top:18px">
+    <div class="row" style="justify-content:space-between">
+      <div><h2 id="liveTitle">Live session</h2><div id="liveState" class="muted">Not connected</div></div>
+      <button class="danger" onclick="leaveLive()">Leave session</button>
+    </div>
+    <p class="note">Camera and microphone start only after you press Join and grant browser permission. You can turn them off at any time.</p>
+    <div class="row">
+      <button id="cameraBtn" class="secondary" onclick="toggleCamera()" disabled>Camera off</button>
+      <button id="micBtn" class="secondary" onclick="toggleMic()" disabled>Microphone off</button>
+    </div>
+    <div id="videos" class="video-grid"></div>
+    <div style="margin-top:18px">
+      <h3>Class chat</h3>
+      <div id="chatLog" class="chatlog"></div>
+      <div class="row" style="margin-top:8px">
+        <input id="chatInput" placeholder="Write a message…" style="flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;background:#081626;color:white;padding:12px" maxlength="1000">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+      <div class="note">Messages are visible to enrolled students and the admin of this class.</div>
+    </div>
+  </section>
 </main>
-
-<footer class="footer"><div class="wrap row"><span>© <span id="year"></span> CreativeNest 2</span><span>Free learning for everyone.</span></div></footer>
-<div id="toast" class="toast hidden" role="status"></div>
-
-<div id="authModal" class="modal hidden"><div class="panel">
-<div class="row"><h2 id="authTitle">Welcome back</h2><button class="btn" id="closeAuth">✕</button></div>
-<p class="muted" id="authSubtitle">Log in to continue.</p>
-<form id="authForm" class="formgrid">
-<div class="field full hidden" id="nameField"><label>Your name</label><input name="name" minlength="2" maxlength="80"></div>
-<div class="field full"><label>Email</label><input name="email" type="email" required autocomplete="email"></div>
-<div class="field full"><label>Password (minimum 8 characters)</label><input name="password" type="password" required minlength="8"></div>
-<div class="field full"><button class="btn primary" style="width:100%">Continue</button></div>
-</form>
-<button class="btn" id="switchAuth" style="width:100%">Create account</button>
-<div id="authError" style="color:var(--red);margin-top:8px"></div>
-</div></div>
+<footer>CreativeNest 2 · Learn together, live together</footer>
+</div>
 
 <script>
-(()=>{
-"use strict";
-const $=s=>document.querySelector(s);
-const state={token:localStorage.getItem("cn_token")||"",user:null,courses:[],authMode:"login",liveRoom:null};
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const toast=(m,bad=false)=>{const e=$("#toast");e.textContent=m;e.style.background=bad?"#512536":"#203454";e.classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.add("hidden"),3500)};
+const API = "";
+let token = localStorage.getItem("cn_token") || "";
+let me = null, signupMode = false, activeClass = null, room = null;
+let chatAfter = 0, chatTimer = null, statusTimer = null, localCamera = false, localMic = false;
+const $ = id => document.getElementById(id);
+const headers = () => ({ "Content-Type":"application/json", ...(token ? {Authorization:"Bearer "+token} : {}) });
 
-async function api(url,opt={}){
- const h={...(opt.headers||{})};
- if(state.token)h.Authorization="Bearer "+state.token;
- if(opt.body&&!(opt.body instanceof FormData))h["Content-Type"]="application/json";
- const r=await fetch(url,{...opt,headers:h});
- const d=await r.json().catch(()=>({}));
- if(!r.ok)throw Error(d.error||`Request failed (${r.status})`);
- return d;
+async function api(url, options={}) {
+  const response = await fetch(API + url, { ...options, headers:{...headers(), ...(options.headers||{})} });
+  let data;
+  try { data = await response.json(); } catch { throw new Error("Server returned an invalid response."); }
+  if (!response.ok) throw new Error(data.error || "Request failed.");
+  return data;
 }
-
-function openAuth(mode="login"){
- state.authMode=mode;
- $("#authTitle").textContent=mode==="login"?"Welcome back":"Create your account";
- $("#authSubtitle").textContent=mode==="login"?"Log in to continue learning.":"Join CreativeNest for free.";
- $("#nameField").classList.toggle("hidden",mode==="login");
- $("#nameField input").required=mode==="signup";
- $("#switchAuth").textContent=mode==="login"?"Create an account instead":"I already have an account";
- $("#authError").textContent="";
- $("#authModal").classList.remove("hidden");
+function message(id, text, type="error"){ $(id).textContent=text; $(id).className=type; }
+function toggleAuth(){
+  signupMode=!signupMode;
+  $("authTitle").textContent=signupMode?"Create your account":"Welcome back";
+  $("nameField").classList.toggle("hidden",!signupMode);
+  $("authSubmit").textContent=signupMode?"Sign up":"Login";
+  $("switchText").textContent=signupMode?"Already registered?":"New here?";
+  $("switchLink").textContent=signupMode?"Login":"Create an account";
+  $("password").autocomplete=signupMode?"new-password":"current-password";
+  message("authError","");
 }
-function closeAuth(){$("#authModal").classList.add("hidden")}
-
-function courseCard(c,enrolled=false){
- const action=enrolled?`<button class="btn primary" data-watch="${c.id}">Open lessons</button>`:`<button class="btn primary" data-free="${c.id}">Enroll free</button>`;
- const live=c.liveRoom?`<button class="btn" data-live="${c.id}">Join live</button>`:"";
- const del=state.user?.role==="admin"?`<button class="btn danger" data-delete="${c.id}">Delete</button>`:"";
- return `<article class="course"><span class="tag">FREE COURSE</span><h3>${esc(c.title)}</h3><p>${esc(c.description||"A practical learning experience.")}</p><div class="coursefoot"><span class="price">FREE</span><div class="row">${live}${action}${del}</div></div>${enrolled?`<div id="lesson-${c.id}"></div>`:""}</article>`;
+async function submitAuth(){
+  message("authError","");
+  const body={email:$("email").value.trim(),password:$("password").value};
+  if(signupMode) body.name=$("name").value.trim();
+  try{
+    const data=await api(signupMode?"/api/auth/signup":"/api/auth/login",{method:"POST",body:JSON.stringify(body)});
+    token=data.token; localStorage.setItem("cn_token",token); me=data.user; showApp();
+  }catch(e){message("authError",e.message);}
 }
-function renderCourses(){
- $("#coursesGrid").innerHTML=state.courses.length?state.courses.map(c=>courseCard(c)).join(""):'<div class="panel">No courses published yet. Please check again soon.</div>';
+function logout(){
+  leaveLive(); token="";me=null;localStorage.removeItem("cn_token");
+  $("appView").classList.add("hidden");$("authView").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("who").textContent="";
 }
-function fillUploadSelect(){
- $("#uploadCourse").innerHTML=state.courses.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("");
+async function boot(){
+  if(!token)return;
+  try{const d=await api("/api/me");me=d.user;showApp();}catch{logout();}
 }
-async function loadCourses(){
- try{const d=await api("/api/courses");state.courses=d.courses||[];renderCourses();fillUploadSelect();}
- catch(e){$("#coursesGrid").textContent="Unable to load courses: "+e.message;}
+function showApp(){
+  $("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");
+  $("who").textContent=me.name;$("roleBadge").textContent=me.role.toUpperCase();
+  $("adminPanel").classList.toggle("hidden",me.role!=="admin");
+  loadAll();
 }
-async function loadMyCourses(){
- if(!state.user)return;
- try{const d=await api("/api/my-courses");$("#myCourses").innerHTML=d.courses.length?d.courses.map(c=>courseCard(c,true)).join(""):'<p class="muted">You have not enrolled in any course yet.</p>';}
- catch(e){$("#myCourses").textContent=e.message;}
+async function loadAll(){
+  try{
+    const d=await api("/api/classes");
+    const root=$("classes");root.innerHTML="";
+    if(!d.classes.length){root.innerHTML='<div class="card muted">No classes have been created yet.</div>';}
+    d.classes.forEach(c=>{
+      const card=document.createElement("article");card.className="card class";
+      const status=c.status==="live"?"LIVE":c.status.toUpperCase();
+      let action="";
+      if(me.role==="admin"){
+        action=`<button onclick="adminJoin(${c.id})">Join as admin</button>
+          <button class="secondary" onclick="setClassStatus(${c.id},'live')">Set live</button>
+          <button class="secondary" onclick="setClassStatus(${c.id},'ended')">End class</button>`;
+      }else if(!c.enrolled){
+        action=`<button onclick="enroll(${c.id})">Enroll free</button>`;
+      }else if(c.myRequest==="approved"){
+        action=`<button onclick="studentJoin(${c.id})">Join live session</button>`;
+      }else if(c.myRequest==="pending"){
+        action=`<span class="status pending">Approval pending</span><button class="secondary" onclick="checkRequest(${c.id})">Check status</button>`;
+      }else{
+        action=`<button onclick="requestJoin(${c.id})">Request to join live</button>`;
+      }
+      card.innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${status}</span><span class="muted">Class #${c.id}</span></div><h3></h3><p></p><div class="row actions">${action}</div>`;
+      card.querySelector("h3").textContent=c.title;
+      card.querySelector("p").textContent=c.description||"Live online learning session.";
+      root.appendChild(card);
+    });
+    if(me.role==="admin"){await loadRequests();await loadOverview();}
+  }catch(e){$("classes").textContent=e.message;}
 }
-async function loadAdmin(){
- if(state.user?.role!=="admin")return;
- try{
-  const d=await api("/api/admin/overview");
-  $("#adminStats").innerHTML=Object.entries(d.stats).map(([k,v])=>`<div class="stat"><strong>${v}</strong><span>${esc(k)}</span></div>`).join("");
-  $("#adminMessages").innerHTML=d.messages.length?d.messages.map(m=>`<div class="message"><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.email)} · ${esc(m.createdAt)}</span><div>${esc(m.message)}</div></div>`).join(""):"No messages yet.";
- }catch(e){$("#adminMessages").textContent=e.message;}
+async function enroll(id){try{await api(`/api/classes/${id}/enroll`,{method:"POST",body:"{}"});loadAll();}catch(e){alert(e.message);}}
+async function requestJoin(id){
+  try{const d=await api(`/api/classes/${id}/request-join`,{method:"POST",body:"{}"});alert(d.status==="approved"?"Already approved.":"Join request sent. Wait for admin approval.");loadAll();}
+  catch(e){alert(e.message);}
 }
-function updateAccount(){
- const logged=!!state.user;
- $("#loginNav").classList.toggle("hidden",logged);
- $("#signupNav").classList.toggle("hidden",logged);
- $("#logoutBtn").classList.toggle("hidden",!logged);
- $("#accountSection").classList.toggle("hidden",!logged);
- if(logged){
-  $("#welcome").textContent=`Signed in as ${state.user.name} · ${state.user.email}`;
-  $("#rolePill").textContent=state.user.role.toUpperCase();
-  $("#accountTitle").textContent=state.user.role==="admin"?"Admin dashboard":"Student dashboard";
-  $("#adminPanel").classList.toggle("hidden",state.user.role!=="admin");
-  $("#studentPanel").classList.toggle("hidden",state.user.role==="admin");
- }
+async function checkRequest(id){
+  try{const d=await api(`/api/classes/${id}/request-status`);alert("Request status: "+d.status);loadAll();}
+  catch(e){alert(e.message);}
 }
-async function setSession(d){
- state.token=d.token;state.user=d.user;
- localStorage.setItem("cn_token",state.token);
- closeAuth();updateAccount();
- await loadCourses();await loadMyCourses();await loadAdmin();
- toast(`Welcome, ${state.user.name}!`);
+async function createClass(){
+  message("createMessage","");
+  try{await api("/api/admin/classes",{method:"POST",body:JSON.stringify({title:$("classTitle").value,description:$("classDescription").value})});
+    $("classTitle").value="";$("classDescription").value="";message("createMessage","Live class created.","success");loadAll();}
+  catch(e){message("createMessage",e.message);}
 }
-async function restoreSession(){
- if(!state.token)return;
- try{const d=await api("/api/me");state.user=d.user;updateAccount();await loadCourses();await loadMyCourses();await loadAdmin();}
- catch{state.token="";state.user=null;localStorage.removeItem("cn_token");updateAccount();}
+async function setClassStatus(id,status){try{await api(`/api/admin/classes/${id}/status`,{method:"POST",body:JSON.stringify({status})});loadAll();}catch(e){alert(e.message);}}
+async function loadRequests(){
+  try{
+    const d=await api("/api/admin/requests");const root=$("requests");root.innerHTML="";
+    if(!d.requests.length){root.innerHTML='<div class="muted">No pending requests.</div>';return;}
+    d.requests.forEach(r=>{
+      const el=document.createElement("div");el.className="item";
+      el.innerHTML=`<div class="row"><div><strong></strong><div class="muted"></div><small class="muted"></small></div><div class="row"><button onclick="decide(${r.id},'approved')">Approve</button><button class="danger" onclick="decide(${r.id},'rejected')">Reject</button></div></div>`;
+      el.querySelector("strong").textContent=r.studentName+" · "+r.classTitle;
+      el.querySelector(".muted").textContent=r.studentEmail;
+      el.querySelector("small").textContent="Request #"+r.id;
+      root.appendChild(el);
+    });
+  }catch(e){$("requests").textContent=e.message;}
 }
-async function enrollFree(id){
- if(!state.user){openAuth("login");return;}
- try{await api(`/api/courses/${id}/enroll-free`,{method:"POST",body:"{}"});toast("Enrolled successfully — enjoy learning!");await loadMyCourses();}
- catch(e){toast(e.message,true);}
+async function decide(id,decision){try{await api(`/api/admin/requests/${id}/decision`,{method:"POST",body:JSON.stringify({decision})});loadAll();}catch(e){alert(e.message);}}
+async function loadOverview(){
+  try{const d=await api("/api/admin/overview");$("overview").textContent=`Students: ${d.students} · Classes: ${d.classes} · Pending requests: ${d.pending}`;}
+  catch(e){$("overview").textContent=e.message;}
 }
-async function watchCourse(id){
- try{
-  const r=await fetch(`/api/courses/${id}/video`,{headers:{Authorization:"Bearer "+state.token}});
-  if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||"Video unavailable");}
-  const blob=await r.blob();const url=URL.createObjectURL(blob);
-  const slot=$(`#lesson-${id}`);
-  slot.innerHTML=`<video class="video" controls playsinline src="${url}"></video>`;
-  slot.scrollIntoView({behavior:"smooth",block:"center"});
- }catch(e){toast(e.message,true);}
-}
-
-/* LIVE CLASSROOM */
-function addChatLine(container,name,message,system=false){
- const p=document.createElement("p");
- p.textContent=system?message:`${name}: ${message}`;
- if(system)p.style.color="#55d6be";
- container.appendChild(p);
- container.scrollTop=container.scrollHeight;
-}
+async function adminJoin(id){await joinLive(id);}
+async function studentJoin(id){await joinLive(id);}
 async function joinLive(id){
- if(!state.user){openAuth("login");return;}
- if(state.liveRoom){toast("You are already in a live class.",true);return;}
- const c=state.courses.find(x=>String(x.id)===String(id));
- if(!c?.liveRoom){toast("No live room is configured.",true);return;}
-
- let room=null,overlay=null,localVideo=null,chatBox=null;
- try{
-  const d=await api("/api/live/token",{method:"POST",body:JSON.stringify({courseId:id,room:c.liveRoom})});
-  const LK=window.LivekitClient||window.LiveKitClient;
-  if(!LK?.Room)throw Error("LiveKit library could not load. Refresh the page.");
-
-  room=new LK.Room({adaptiveStream:true,dynacast:true});
-  overlay=document.createElement("div");
-  overlay.className="live-overlay";
-  overlay.innerHTML=`
-   <div class="live-window">
-    <div class="live-top">
-     <div><div class="eyebrow">CREATIVENEST LIVE</div><h2 style="margin:3px 0"> ${esc(c.title)}</h2><div class="live-status" id="liveStatus">Connecting…</div></div>
-     <button class="btn danger" id="leaveLive">Leave class</button>
-    </div>
-    <div class="live-videos" id="liveVideos">
-     <div class="live-tile" id="localTile"><strong>You · ${esc(state.user.name)}</strong><div id="localMedia" class="muted" style="padding:20px 0">Camera is off</div></div>
-    </div>
-    <div class="live-controls">
-     <button class="btn green" id="cameraBtn">Turn camera on</button>
-     <button class="btn green" id="micBtn">Turn microphone on</button>
-    </div>
-    <h3>Live class chat</h3>
-    <div class="live-chat" id="liveChat"></div>
-    <form class="chat-form" id="liveChatForm">
-     <input id="liveChatInput" maxlength="500" placeholder="Write a message…" autocomplete="off" required>
-     <button class="btn primary">Send</button>
-    </form>
-    <p class="muted" style="font-size:12px">Your camera and microphone start off. Turn them on when you are ready.</p>
-   </div>`;
-  document.body.appendChild(overlay);
-  state.liveRoom=room;
-  chatBox=overlay.querySelector("#liveChat");
-  const videos=overlay.querySelector("#liveVideos");
-  const status=overlay.querySelector("#liveStatus");
-  localVideo=overlay.querySelector("#localMedia");
-
-  const attachTrack=(track,publication,participant)=>{
-   const identity=participant.identity;
-   let tile=overlay.querySelector(`[data-identity="${CSS.escape(identity)}"]`);
-   if(!tile){
-    tile=document.createElement("div");
-    tile.className="live-tile";
-    tile.dataset.identity=identity;
-    const label=document.createElement("strong");
-    label.textContent=participant.name||identity;
-    tile.appendChild(label);
-    videos.appendChild(tile);
-   }
-   const element=track.attach();
-   if(track.kind==="video"){
-    element.autoplay=true;element.playsInline=true;element.muted=participant===room.localParticipant;
-    tile.appendChild(element);
-   }else{
-    element.autoplay=true;element.style.display="none";
-    tile.appendChild(element);
-   }
-  };
-
-  const attachLocal=()=>{
-   const pubs=room.localParticipant.videoTrackPublications;
-   pubs.forEach(pub=>{if(pub.track)attachTrack(pub.track,p
+  if(room){alert("Leave the current session first.");return;}
+  try{
+    const d=await api("/api/live/token",{method:"POST",body:JSON.stringify({classId:id})});
+    if(!window.LivekitClient)throw new Error("Live video library did not load. Refresh the page.");
+    activeClass=id;chatAfter=0;
+    room=new LivekitClient.Room({adaptiveStream:true,dynacast:true});
+    room.on(LivekitClient.RoomEvent.TrackSubscribed,(track,publication,participant)=>attachTrack(track,participant));
+    room.on(LivekitClient.RoomEvent.TrackUnsubscribed,(track)=>removeTrack(track));
+    room.on(LivekitClient.RoomEvent.ParticipantDisconnected,(participant)=>removeParticipant(participant));
+    room.on(LivekitClient.RoomEvent.Disconnected,()=>{$("liveState").textContent="Disconnected";});
+    await room.connect(d.url,d.token);
+    $("livePanel").classList.remove("hidden");$("liveTitle").textContent="Live class #"+id;
+    $("liveState").textContent="Connected as "+me.name;
+    $("cameraBtn").disabled=false;$("micBtn").disabled=false;
+    await room.localParticipant.setCameraEnabled(true);
+    await room.localParticipant.setMicrophoneEnabled(true);
+    localCamera=true;localMic=true;updateMediaButtons();
+    room.localParticipant.videoTrackPublications.forEach(p=>{if(p.track)attachTrack(p.track,room.localParticipant);});
+    room.localParticipant.audioTrackPublications.forEach(p=>{if(p.track)attachTrack(p.track,room.localParticipant);});
+    startChat();
+  }catch(e){
+    if(room){try{await room.disconnect();}catch{}room=null;}
+    alert("Could not join live session: "+e.message);
+  }
+}
+function attachTrack(track,participant){
+  const id="tile-"+participant.identity.replace(/[^a-z0-9_-]/gi,"");
+  let tile=document.getElementById(id);
+  if(!tile){tile=document.createElement("div");tile.className="video-tile";tile.id=id;$("videos").appendChild(tile);}
+  if(track.kind==="video"){
+    const el=track.attach();el.autoplay=true;el.playsInline=true;tile.querySelector("video")?.remove();tile.appendChild(el);
+  }else if(track.kind==="audio"){
+    const el=track.attach();el.autoplay=true;el.style.display="none";tile.appendChild(el);
+  }
+  let label=tile.querySelector(".video-label");
+  if(!label){label=document.createElement("div");label.className="video-label";tile.appendChild(label);}
+  label.textContent=participant.name||participant.identity;
+}
+function removeTrack(track){track.detach().forEach(el=>el.remove());}
+function removeParticipant(p){const el=document.getElementById("tile-"+p.identity.replace(/[^a-z0-9_-]/gi,""));el?.remove();}
+async function toggleCamera(){
+  if(!room)return;
+  try{localCamera=!localCamera;await room.localParticipant.setCameraEnabled(localCamera);updateMediaButtons();}
+  catch(e){localCamera=!localCamera;alert("Camera: "+e.message);}
+}
+async function toggleMic(){
+  if(!room)return;
+  try{localMic=!localMic;await room.localParticipant.setMicrophoneEnabled(localMic);updateMediaButtons();}
+  catch(e){localMic=!localMic;alert("Microphone: "+e.message);}
+}
+function updateMediaButtons(){
+  $("cameraBtn").textContent=localCamera?"Camera on":"Camera off";
+  $("micBtn").textContent=localMic?"Microphone on":"Microphone off";
+}
+async function leaveLive(){
+  if(chatTimer)clearInterval(chatTimer);chatTimer=null;
+  if(room){try{await room.disconnect();}catch{}room=null;}
+  $("videos").innerHTML="";$("livePanel").classList.add("hidden");
+  $("cameraBtn").disabled=true;$("micBtn").disabled=true;localCamera=false;localMic=false;
+}
+function addChatMessage(m){
+  const el=document.createElement("div");el.className="msg"+(m.userId===me.id?" mine":"");
+  const small=document.createElement("small");small.textContent=(m.name||"User")+" · "+new Date(m.createdAt+"Z").toLocaleTimeString();
+  const body=document.createElement("div");body.textContent=m.message;
+  el.append(small,body);$("chatLog").appendChild(el);$("chatLog").scrollTop=$("chatLog").scrollHeight;
+}
+async function pollChat(){
+  if(!activeClass)return;
+  try{const d=await api(`/api/classes/${activeClass}/messages?after=${chatAfter}`);
+    d.messages.forEach(m=>{addChatMessage(m);chatAfter=Math.max(chatAfter,m.id);});
+  }catch(e){console.warn("Chat refresh:",e.message);}
+}
+function startChat(){
+  $("chatLog").innerHTML="";chatAfter=0;pollChat();chatTimer=setInterval(pollChat,2500);
+}
+async function sendMessage(){
+  const value=$("chatInput").value.trim();if(!value||!activeClass)return;
+  $("chatInput").value="";
+  try{const d=await api(`/api/classes/${activeClass}/messages`,{method:"POST",body:JSON.stringify({message:value})});addChatMessage(d.message);chatAfter=Math.max(chatAfter,d.message.id);}
+  catch(e){alert(e.message);}
+}
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+boot();
+</script>
+</body>
+</html>
