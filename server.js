@@ -926,3 +926,46 @@ app.use((req, res) => {
 
   res.sendFile(
     path.join(__dirname, "index.html"),
+    (error) => {
+      if (error) {
+        res.status(404).send("Page not found.");
+      }
+    }
+  );
+});
+
+// =====================================
+// ERROR HANDLER
+// =====================================
+
+app.use((error, req, res, next) => {
+  console.error("Server error:", error);
+
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  res.status(500).json({
+    error: "Internal server error."
+  });
+});
+
+// =====================================
+// START SERVER
+// =====================================
+
+const server = app.listen(PORT, "0.0.0.0", () => {
+  console.log("================================");
+  console.log("CreativeNest 2 Started");
+  console.log("Port:", PORT);
+  console.log("Database:", DB_PATH);
+  console.log("Uploads:", UPLOAD_DIR);
+  console.log("Payments: Disabled");
+  console.log("LiveKit:", liveEnabled ? "Enabled" : "Disabled");
+  console.log("================================");
+});
+
+server.on("error", (error) => {
+  console.error("Server startup failed:", error);
+  process.exit(1);
+});
