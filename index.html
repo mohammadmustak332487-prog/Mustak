@@ -129,7 +129,8 @@ async function loadAll(){
       const status=c.status==="live"?"LIVE":String(c.status||"scheduled").toUpperCase();let action="";
       if(me.role==="admin")action=`<button onclick="adminJoin(${Number(c.id)})">Join as admin</button><button class="secondary" onclick="setClassStatus(${Number(c.id)},'live')">Go live</button><button class="secondary" onclick="setClassStatus(${Number(c.id)},'ended')">End class</button>`;
       else if(!c.enrolled)action=`<button onclick="enroll(${Number(c.id)})">Enroll free</button>`;
-      else if(c.myRequest==="approved")action=`<button onclick="studentJoin(${Number(c.id)})">Join live session ↗</button>`;
+      else if(c.myRequest==="approved"&&c.status==="live")action=`<button onclick="studentJoin(${Number(c.id)})">Join live session ↗</button>`;
+else if(c.myRequest==="approved")action=`<span class="status pending">Waiting for host to start the live class</span>`;
       else if(c.myRequest==="pending")action=`<span class="status pending">Approval pending</span><button class="secondary" onclick="checkRequest(${Number(c.id)})">Check status</button>`;
       else action=`<button onclick="requestJoin(${Number(c.id)})">Request to join</button>`;
       card.innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${status}</span><span class="muted">CLASS #${Number(c.id)}</span></div><h3></h3><p></p><div class="row actions">${action}</div>`;
