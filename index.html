@@ -1,46 +1,303 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="CreativeNest 2 — free online learning platform"><title>CreativeNest 2 — Learn for Free</title>
-<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js" defer></script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>CreativeNest 2 — Learn for Free</title>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
 <style>
-:root{--bg:#07111f;--panel:#101d30;--panel2:#172840;--line:#263b56;--txt:#f1f6ff;--muted:#9aabc2;--mint:#55d6be;--purple:#8b7cff;--red:#ff7185}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#1d2b50 0,transparent 38%),var(--bg);color:var(--txt);font:15px/1.55 system-ui,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1080px,92%);margin:auto}.nav{position:sticky;top:0;z-index:5;background:#07111fee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.navin,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.navin{min-height:66px}.brand{font-size:21px;font-weight:850}.brand b{color:var(--mint)}.links{display:flex;gap:17px}.links a{color:var(--muted);text-decoration:none}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 14px;border-radius:11px;font-weight:700}.btn.primary{background:linear-gradient(120deg,var(--purple),#6656d9);border:0}.btn.green{background:var(--mint);color:#06201d;border:0}.btn.danger{border-color:#703849;color:#ff9aaa}.btn:disabled{opacity:.5}.hero{padding:65px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--mint)}.muted,.lead{color:var(--muted)}.lead{font-size:17px}.art,.panel,.course{background:linear-gradient(145deg,#14233a,#0e192b);border:1px solid var(--line);border-radius:18px;padding:20px}.art{min-height:235px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#384b80,#111d32 65%)}.art strong{font-size:32px;display:block}.section{padding:28px 0 42px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.section h2{margin:4px 0;font-size:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}.course{display:flex;flex-direction:column;gap:9px}.course h3{margin:0;font-size:19px}.course p{margin:0;color:var(--muted);flex:1}.tag,.pill{font-size:11px;color:var(--mint);font-weight:800;letter-spacing:1px}.coursefoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.price{font-weight:800;color:var(--mint)}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:13px;color:var(--muted)}input,textarea,select{width:100%;padding:11px 12px;background:#091526;border:1px solid var(--line);border-radius:10px;color:var(--txt)}textarea{min-height:90px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}.stat{padding:13px;background:#0a1729;border:1px solid var(--line);border-radius:12px}.stat strong{display:block;font-size:23px}.stat span{color:var(--muted);font-size:12px}.message{padding:12px 0;border-bottom:1px solid var(--line)}.video{width:100%;max-height:430px;background:#000;border-radius:12px;margin-top:12px}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:30;background:#203454;padding:12px 18px;border-radius:12px;max-width:90%;box-shadow:0 10px 40px #0008}.modal{position:fixed;inset:0;background:#020817dd;z-index:20;display:grid;place-items:center;padding:16px}.modal .panel{width:min(430px,100%)}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:42px}.links{display:none}.navin{min-height:60px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead{align-items:start;flex-direction:column}.hero h1{letter-spacing:-1.5px}}
-</style></head><body>
-<header class="nav"><div class="wrap navin"><div class="brand">Creative<b>Nest</b> 2</div><nav class="links"><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div class="actions"><button class="btn" id="loginNav">Login</button><button class="btn primary" id="signupNav">Sign up</button><button class="btn hidden" id="logoutBtn">Logout</button></div></div></header>
-<main><section class="wrap hero"><div><div class="eyebrow">Free online learning</div><h1>Learn skills.<br><span>Build your future.</span></h1><p class="lead">Explore practical courses, learn at your own pace and grow with CreativeNest. Every course is free.</p><div class="actions"><button class="btn primary" id="heroJoin">Get started free</button><a class="btn" href="#courses" style="text-decoration:none">Explore courses</a></div></div><div class="art"><div><div class="eyebrow">Learn · Create · Grow</div><strong>YOUR NEXT<br>CHAPTER STARTS HERE</strong><p class="muted">Knowledge should be accessible to everyone.</p></div></div></section>
-<section class="section wrap" id="courses"><div class="sectionhead"><div><div class="eyebrow">Start learning</div><h2>Featured courses</h2><div class="muted">All courses are completely free.</div></div><button class="btn" id="refreshCourses">Refresh</button></div><div id="coursesGrid" class="grid"><div class="panel">Loading courses…</div></div></section>
-<section class="section wrap hidden" id="accountSection"><div class="sectionhead"><div><div class="eyebrow">Your space</div><h2 id="accountTitle">Dashboard</h2><div class="muted" id="welcome"></div></div><span class="pill" id="rolePill"></span></div><div id="studentPanel" class="panel"><h3>My learning</h3><div id="myCourses" class="grid"></div></div><div id="adminPanel" class="panel hidden"><h3>Admin studio</h3><div class="stats" id="adminStats"></div><h3>Create a free course</h3><form id="courseForm" class="formgrid"><div class="field"><label>Course title</label><input name="title" required minlength="3" maxlength="120"></div><div class="field"><label>Course access</label><input value="Free — no payment" disabled></div><div class="field full"><label>Description</label><textarea name="description" maxlength="4000"></textarea></div><div class="field"><label>Live room name (optional)</label><input name="liveRoom" placeholder="course-live"></div><div class="field" style="align-self:end"><button class="btn primary">Publish free course</button></div></form><h3>Upload lesson video</h3><form id="uploadForm" class="formgrid"><div class="field"><label>Course</label><select name="courseId" id="uploadCourse" required></select></div><div class="field"><label>Video file (MP4 / WebM / MOV)</label><input name="video" type="file" accept="video/mp4,video/webm,video/quicktime" required></div><div class="field full actions"><button class="btn green" type="submit">Upload video</button><button class="btn" id="deleteVideoBtn" type="button">Delete selected course video</button><small class="muted">Uploads depend on available server storage. Deleting a video does not delete its course.</small></div></form><h3>Recent contact messages</h3><div id="adminMessages" class="muted">Loading…</div></div></section>
-<section class="section wrap" id="about"><div class="eyebrow">Why CreativeNest</div><h2>Learning without barriers</h2><div class="grid"><article class="course"><h3>100% free</h3><p>No payment gateway, checkout or hidden course fees.</p></article><article class="course"><h3>Learn at your pace</h3><p>Access your enrolled lessons from your dashboard.</p></article><article class="course"><h3>Live learning</h3><p>Join live classes when a course has a configured live room.</p></article></div></section>
-<section class="section wrap" id="contact"><div class="eyebrow">Get in touch</div><h2>Contact CreativeNest</h2><p class="muted">Questions or feedback? Send us a message.</p><form id="contactForm" class="panel formgrid"><div class="field"><label>Your name</label><input name="name" required minlength="2" maxlength="80"></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field full"><label>Message</label><textarea name="message" required minlength="10" maxlength="3000"></textarea></div><div><button class="btn primary">Send message</button></div></form></section></main>
-<footer class="footer"><div class="wrap row"><span>© <span id="year"></span> CreativeNest 2</span><span>Free learning for everyone.</span></div></footer><div id="toast" class="toast hidden" role="status"></div>
-<div id="authModal" class="modal hidden"><div class="panel"><div class="row"><h2 id="authTitle">Welcome back</h2><button class="btn" id="closeAuth">✕</button></div><p class="muted" id="authSubtitle">Log in to continue.</p><form id="authForm" class="formgrid"><div class="field full hidden" id="nameField"><label>Your name</label><input name="name" minlength="2" maxlength="80"></div><div class="field full"><label>Email</label><input name="email" type="email" required autocomplete="email"></div><div class="field full"><label>Password (minimum 8 characters)</label><input name="password" type="password" required minlength="8"></div><div class="field full"><button class="btn primary" style="width:100%">Continue</button></div></form><button class="btn" id="switchAuth" style="width:100%">Create account</button><div id="authError" style="color:var(--red);margin-top:8px"></div></div></div>
+:root{--bg:#07111f;--panel:#101d30;--panel2:#172840;--line:#263b56;--txt:#f1f6ff;--muted:#9aabc2;--mint:#55d6be;--purple:#8b7cff;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#1d2b50,transparent 38%),var(--bg);color:var(--txt);font:15px/1.55 system-ui,Arial}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.wrap{width:min(1080px,92%);margin:auto}.nav{position:sticky;top:0;z-index:5;background:#07111fee;border-bottom:1px solid var(--line)}
+.navin,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.navin{min-height:64px}
+.brand{font-size:21px;font-weight:850}.brand b{color:var(--mint)}.links{display:flex;gap:17px}.links a{color:var(--muted);text-decoration:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 14px;border-radius:11px;font-weight:700}
+.btn.primary{background:linear-gradient(120deg,var(--purple),#6656d9);border:0}.btn.green{background:var(--mint);color:#06201d;border:0}.btn.danger{border-color:#703849;color:#ff9aaa}
+.btn:disabled{opacity:.5}.hero{padding:60px 0 45px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--mint)}
+.muted,.lead{color:var(--muted)}.lead{font-size:17px}.art,.panel,.course{background:linear-gradient(145deg,#14233a,#0e192b);border:1px solid var(--line);border-radius:18px;padding:20px}
+.art{min-height:230px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#384b80,#111d32 65%)}
+.art strong{font-size:30px;display:block}.section{padding:28px 0 42px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}
+h2{margin:4px 0;font-size:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}
+.course{display:flex;flex-direction:column;gap:9px}.course h3{margin:0;font-size:19px}.course p{margin:0;color:var(--muted);flex:1}
+.tag,.pill{font-size:11px;color:var(--mint);font-weight:800;letter-spacing:1px}.coursefoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price{font-weight:800;color:var(--mint)}.hidden{display:none!important}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
+label{font-size:13px;color:var(--muted)}input,textarea,select{width:100%;padding:11px 12px;background:#091526;border:1px solid var(--line);border-radius:10px;color:var(--txt)}
+textarea{min-height:90px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}
+.stat{padding:13px;background:#0a1729;border:1px solid var(--line);border-radius:12px}.stat strong{display:block;font-size:23px}.stat span{color:var(--muted);font-size:12px}
+.message{padding:12px 0;border-bottom:1px solid var(--line)}.video{width:100%;max-height:430px;background:#000;border-radius:12px;margin-top:12px}
+.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:90;background:#203454;padding:12px 18px;border-radius:12px;max-width:90%;box-shadow:0 10px 40px #0008}
+.modal{position:fixed;inset:0;background:#020817dd;z-index:20;display:grid;place-items:center;padding:16px}.modal .panel{width:min(430px,100%)}
+.live-overlay{position:fixed;inset:0;background:#020817f5;z-index:60;display:flex;align-items:center;justify-content:center;padding:10px}
+.live-window{width:min(1000px,100%);height:95vh;overflow:auto;background:#101d30;border:1px solid #354866;border-radius:18px;padding:14px}
+.live-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.live-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.live-tile{background:#050b14;border:1px solid #354866;border-radius:12px;padding:8px;min-width:0}
+.live-tile video{width:100%;height:220px;object-fit:cover;background:#000;border-radius:9px}
+.live-tile audio{position:absolute;width:1px;height:1px;opacity:.01}
+.live-chat{height:190px;overflow:auto;background:#081426;border:1px solid #354866;border-radius:10px;padding:10px;margin:10px 0}
+.live-chat p{margin:5px 0;padding:6px;border-bottom:1px solid #263b56;overflow-wrap:anywhere}
+.live-controls{display:flex;gap:8px;flex-wrap:wrap}.live-status{color:var(--mint);font-weight:700}
+.chat-form{display:flex;gap:8px}.chat-form input{flex:1;min-width:0}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:38px}.links{display:none}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead{align-items:start;flex-direction:column}.hero h1{letter-spacing:-1.5px}}
+@media(max-width:550px){.live-videos{grid-template-columns:1fr}.live-tile video{height:190px}.live-window{height:97vh;padding:10px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap navin">
+<div class="brand">Creative<b>Nest</b> 2</div>
+<nav class="links"><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="actions">
+<button class="btn" id="loginNav">Login</button>
+<button class="btn primary" id="signupNav">Sign up</button>
+<button class="btn hidden" id="logoutBtn">Logout</button>
+</div></div></header>
+
+<main>
+<section class="wrap hero">
+<div><div class="eyebrow">Free online learning</div>
+<h1>Learn skills.<br><span>Build your future.</span></h1>
+<p class="lead">Explore practical courses, learn at your own pace and grow with CreativeNest. Every course is free.</p>
+<div class="actions"><button class="btn primary" id="heroJoin">Get started free</button><a class="btn" href="#courses" style="text-decoration:none">Explore courses</a></div></div>
+<div class="art"><div><div class="eyebrow">Learn · Create · Grow</div><strong>YOUR NEXT<br>CHAPTER STARTS HERE</strong><p class="muted">Knowledge should be accessible to everyone.</p></div></div>
+</section>
+
+<section class="section wrap" id="courses">
+<div class="sectionhead"><div><div class="eyebrow">Start learning</div><h2>Featured courses</h2><div class="muted">All courses are completely free.</div></div><button class="btn" id="refreshCourses">Refresh</button></div>
+<div id="coursesGrid" class="grid"><div class="panel">Loading courses…</div></div>
+</section>
+
+<section class="section wrap hidden" id="accountSection">
+<div class="sectionhead"><div><div class="eyebrow">Your space</div><h2 id="accountTitle">Dashboard</h2><div class="muted" id="welcome"></div></div><span class="pill" id="rolePill"></span></div>
+<div id="studentPanel" class="panel"><h3>My learning</h3><div id="myCourses" class="grid"></div></div>
+<div id="adminPanel" class="panel hidden">
+<h3>Admin studio</h3><div class="stats" id="adminStats"></div>
+<h3>Create a free course</h3>
+<form id="courseForm" class="formgrid">
+<div class="field"><label>Course title</label><input name="title" required minlength="3" maxlength="120"></div>
+<div class="field"><label>Course access</label><input value="Free — no payment" disabled></div>
+<div class="field full"><label>Description</label><textarea name="description" maxlength="4000"></textarea></div>
+<div class="field"><label>Live room name (optional)</label><input name="liveRoom" placeholder="course-live"></div>
+<div class="field" style="align-self:end"><button class="btn primary">Publish free course</button></div>
+</form>
+<h3>Upload lesson video</h3>
+<form id="uploadForm" class="formgrid">
+<div class="field"><label>Course</label><select name="courseId" id="uploadCourse" required></select></div>
+<div class="field"><label>Video file (MP4 / WebM / MOV)</label><input name="video" type="file" accept="video/mp4,video/webm,video/quicktime" required></div>
+<div class="field full actions"><button class="btn green" type="submit">Upload video</button><button class="btn" id="deleteVideoBtn" type="button">Delete selected course video</button><small class="muted">Video storage requires writable storage. Render temporary storage may be cleared.</small></div>
+</form>
+<h3>Recent contact messages</h3><div id="adminMessages" class="muted">Loading…</div>
+</div></section>
+
+<section class="section wrap" id="about"><div class="eyebrow">Why CreativeNest</div><h2>Learning without barriers</h2>
+<div class="grid"><article class="course"><h3>100% free</h3><p>No payment gateway, checkout or hidden course fees.</p></article><article class="course"><h3>Learn at your pace</h3><p>Access your enrolled lessons from your dashboard.</p></article><article class="course"><h3>Live learning</h3><p>Join live classes when a course has a configured live room.</p></article></div>
+</section>
+
+<section class="section wrap" id="contact"><div class="eyebrow">Get in touch</div><h2>Contact CreativeNest</h2><p class="muted">Questions or feedback? Send us a message.</p>
+<form id="contactForm" class="panel formgrid">
+<div class="field"><label>Your name</label><input name="name" required minlength="2" maxlength="80"></div>
+<div class="field"><label>Email</label><input name="email" type="email" required></div>
+<div class="field full"><label>Message</label><textarea name="message" required minlength="10" maxlength="3000"></textarea></div>
+<div><button class="btn primary">Send message</button></div>
+</form></section>
+</main>
+
+<footer class="footer"><div class="wrap row"><span>© <span id="year"></span> CreativeNest 2</span><span>Free learning for everyone.</span></div></footer>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<div id="authModal" class="modal hidden"><div class="panel">
+<div class="row"><h2 id="authTitle">Welcome back</h2><button class="btn" id="closeAuth">✕</button></div>
+<p class="muted" id="authSubtitle">Log in to continue.</p>
+<form id="authForm" class="formgrid">
+<div class="field full hidden" id="nameField"><label>Your name</label><input name="name" minlength="2" maxlength="80"></div>
+<div class="field full"><label>Email</label><input name="email" type="email" required autocomplete="email"></div>
+<div class="field full"><label>Password (minimum 8 characters)</label><input name="password" type="password" required minlength="8"></div>
+<div class="field full"><button class="btn primary" style="width:100%">Continue</button></div>
+</form>
+<button class="btn" id="switchAuth" style="width:100%">Create account</button>
+<div id="authError" style="color:var(--red);margin-top:8px"></div>
+</div></div>
+
 <script>
-(()=>{'use strict';
-const $=s=>document.querySelector(s);const state={token:localStorage.getItem('cn_token')||'',user:null,courses:[],authMode:'login',liveRoom:null};
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const toast=(m,bad=false)=>{const e=$('#toast');e.textContent=m;e.style.background=bad?'#512536':'#203454';e.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.add('hidden'),3500)};
-async function api(url,opt={}){const h={...(opt.headers||{})};if(state.token)h.Authorization='Bearer '+state.token;if(opt.body&&!(opt.body instanceof FormData))h['Content-Type']='application/json';const r=await fetch(url,{...opt,headers:h});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||`Request failed (${r.status})`);return d}
-function openAuth(mode='login'){state.authMode=mode;$('#authTitle').textContent=mode==='login'?'Welcome back':'Create your account';$('#authSubtitle').textContent=mode==='login'?'Log in to continue learning.':'Join CreativeNest for free.';$('#nameField').classList.toggle('hidden',mode==='login');$('#nameField input').required=mode==='signup';$('#switchAuth').textContent=mode==='login'?'Create an account instead':'I already have an account';$('#authError').textContent='';$('#authModal').classList.remove('hidden')}
-function closeAuth(){$('#authModal').classList.add('hidden')}
-function courseCard(c,enrolled=false){const action=enrolled?`<button class="btn primary" data-watch="${c.id}">Open lessons</button>`:`<button class="btn primary" data-free="${c.id}">Enroll free</button>`;const live=c.liveRoom?`<button class="btn" data-live="${c.id}">Join live</button>`:'';const del=state.user?.role==='admin'?`<button class="btn danger" data-delete="${c.id}">Delete</button>`:'';return `<article class="course"><span class="tag">FREE COURSE</span><h3>${esc(c.title)}</h3><p>${esc(c.description||'A practical learning experience.')}</p><div class="coursefoot"><span class="price">FREE</span><div class="row">${live}${action}${del}</div></div>${enrolled?`<div id="lesson-${c.id}"></div>`:''}</article>`}
-function renderCourses(){$('#coursesGrid').innerHTML=state.courses.length?state.courses.map(c=>courseCard(c)).join(''):'<div class="panel">No courses published yet. Please check again soon.</div>'}
-function fillUploadSelect(){$('#uploadCourse').innerHTML=state.courses.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')}
-async function loadCourses(){try{const d=await api('/api/courses');state.courses=d.courses||[];renderCourses();fillUploadSelect()}catch(e){$('#coursesGrid').textContent='Unable to load courses: '+e.message}}
-async function loadMyCourses(){if(!state.user)return;try{const d=await api('/api/my-courses');$('#myCourses').innerHTML=d.courses.length?d.courses.map(c=>courseCard(c,true)).join(''):'<p class="muted">You have not enrolled in any course yet.</p>'}catch(e){$('#myCourses').textContent=e.message}}
-async function loadAdmin(){if(state.user?.role!=='admin')return;try{const d=await api('/api/admin/overview');$('#adminStats').innerHTML=Object.entries(d.stats).map(([k,v])=>`<div class="stat"><strong>${v}</strong><span>${esc(k)}</span></div>`).join('');$('#adminMessages').innerHTML=d.messages.length?d.messages.map(m=>`<div class="message"><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.email)} · ${esc(m.createdAt)}</span><div>${esc(m.message)}</div></div>`).join(''):'No messages yet.'}catch(e){$('#adminMessages').textContent=e.message}}
-function updateAccount(){const logged=!!state.user;$('#loginNav').classList.toggle('hidden',logged);$('#signupNav').classList.toggle('hidden',logged);$('#logoutBtn').classList.toggle('hidden',!logged);$('#accountSection').classList.toggle('hidden',!logged);if(logged){$('#welcome').textContent=`Signed in as ${state.user.name} · ${state.user.email}`;$('#rolePill').textContent=state.user.role.toUpperCase();$('#accountTitle').textContent=state.user.role==='admin'?'Admin dashboard':'Student dashboard';$('#adminPanel').classList.toggle('hidden',state.user.role!=='admin');$('#studentPanel').classList.toggle('hidden',state.user.role==='admin')}}
-async function setSession(d){state.token=d.token;state.user=d.user;localStorage.setItem('cn_token',state.token);closeAuth();updateAccount();await loadCourses();await loadMyCourses();await loadAdmin();toast(`Welcome, ${state.user.name}!`)}
-async function restoreSession(){if(!state.token)return;try{const d=await api('/api/me');state.user=d.user;updateAccount();await loadMyCourses();await loadAdmin()}catch{state.token='';localStorage.removeItem('cn_token')}}
-async function enrollFree(id){if(!state.user){openAuth('login');return}try{await api(`/api/courses/${id}/enroll-free`,{method:'POST',body:'{}'});toast('Enrolled successfully — enjoy learning!');await loadMyCourses()}catch(e){toast(e.message,true)}}
-async function watchCourse(id){try{const r=await fetch(`/api/courses/${id}/video`,{headers:{Authorization:'Bearer '+state.token}});if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||'Video unavailable')}const blob=await r.blob();const url=URL.createObjectURL(blob);const slot=$(`#lesson-${id}`);slot.innerHTML=`<video class="video" controls playsinline src="${url}"></video>`;slot.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){toast(e.message,true)}}
-async function joinLive(id){if(!state.user){openAuth('login');return}const c=state.courses.find(x=>x.id===id);if(!c?.liveRoom)return toast('No live room is configured.',true);try{const d=await api('/api/live/token',{method:'POST',body:JSON.stringify({courseId:id,room:c.liveRoom})});const LK=window.LivekitClient||window.LiveKitClient;if(!LK?.Room)throw Error('Live video library is unavailable.');const room=new LK.Room();await room.connect(d.url,d.token);state.liveRoom=room;const box=document.createElement('div');box.className='panel';box.id='liveBox';box.innerHTML=`<h3>Live class · ${esc(c.title)}</h3><p class="muted">Connected. Your camera and microphone remain off until enabled.</p><button class="btn" id="leaveLive">Leave class</button>`;document.body.appendChild(box);box.style.cssText='position:fixed;z-index:15;bottom:15px;left:3%;width:94%;max-width:500px;box-shadow:0 20px 60px #000';$('#leaveLive').onclick=async()=>{await room.disconnect();box.remove();state.liveRoom=null};toast('Connected to live class.')}catch(e){toast(e.message,true)}}
-$('#loginNav').onclick=()=>openAuth('login');$('#signupNav').onclick=()=>openAuth('signup');$('#heroJoin').onclick=()=>openAuth('signup');$('#closeAuth').onclick=closeAuth;$('#switchAuth').onclick=()=>openAuth(state.authMode==='login'?'signup':'login');$('#refreshCourses').onclick=loadCourses;
-$('#logoutBtn').onclick=()=>{state.token='';state.user=null;localStorage.removeItem('cn_token');updateAccount();loadCourses();toast('Logged out.')};
-$('#authForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form);const body=Object.fromEntries(f.entries());try{const d=await api(state.authMode==='login'?'/api/auth/login':'/api/auth/signup',{method:'POST',body:JSON.stringify(body)});form.reset();await setSession(d)}catch(err){$('#authError').textContent=err.message}};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.free)enrollFree(b.dataset.free);if(b.dataset.watch)watchCourse(b.dataset.watch);if(b.dataset.live)joinLive(b.dataset.live);if(b.dataset.delete){if(confirm('Delete this course?'))api('/api/courses/'+b.dataset.delete,{method:'DELETE'}).then(()=>{toast('Course deleted.');loadCourses();loadAdmin()}).catch(x=>toast(x.message,true))}});
-$('#courseForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form);const body={title:f.get('title'),description:f.get('description'),price:0,liveRoom:f.get('liveRoom')};try{await api('/api/courses',{method:'POST',body:JSON.stringify(body)});form.reset();toast('Free course published!');await loadCourses();await loadAdmin()}catch(x){toast(x.message,true)}};
-$('#uploadForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form);try{await api('/api/courses/'+f.get('courseId')+'/video',{method:'POST',body:new FormData(form)});toast('Video uploaded successfully.');form.reset()}catch(x){toast(x.message,true)}};
-$('#deleteVideoBtn').onclick=async()=>{const id=$('#uploadCourse').value;if(!id){toast('Please select a course first.',true);return}if(!confirm('Delete the uploaded video for this course? The course and its details will remain.'))return;try{const d=await api('/api/courses/'+id+'/video',{method:'DELETE'});toast(d.message||'Video deleted.')}catch(x){toast(x.message,true)}};
-$('#contactForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const body=Object.fromEntries(new FormData(form).entries());try{const d=await api('/api/contact',{method:'POST',body:JSON.stringify(body)});toast(d.message||'Message sent.');form.reset()}catch(x){toast(x.message,true)}};
-$('#year').textContent=new Date().getFullYear();loadCourses();restoreSession();
-})();
-</script></body></html>
+(()=>{
+"use strict";
+const $=s=>document.querySelector(s);
+const state={token:localStorage.getItem("cn_token")||"",user:null,courses:[],authMode:"login",liveRoom:null};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=(m,bad=false)=>{const e=$("#toast");e.textContent=m;e.style.background=bad?"#512536":"#203454";e.classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.add("hidden"),3500)};
+
+async function api(url,opt={}){
+ const h={...(opt.headers||{})};
+ if(state.token)h.Authorization="Bearer "+state.token;
+ if(opt.body&&!(opt.body instanceof FormData))h["Content-Type"]="application/json";
+ const r=await fetch(url,{...opt,headers:h});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(d.error||`Request failed (${r.status})`);
+ return d;
+}
+
+function openAuth(mode="login"){
+ state.authMode=mode;
+ $("#authTitle").textContent=mode==="login"?"Welcome back":"Create your account";
+ $("#authSubtitle").textContent=mode==="login"?"Log in to continue learning.":"Join CreativeNest for free.";
+ $("#nameField").classList.toggle("hidden",mode==="login");
+ $("#nameField input").required=mode==="signup";
+ $("#switchAuth").textContent=mode==="login"?"Create an account instead":"I already have an account";
+ $("#authError").textContent="";
+ $("#authModal").classList.remove("hidden");
+}
+function closeAuth(){$("#authModal").classList.add("hidden")}
+
+function courseCard(c,enrolled=false){
+ const action=enrolled?`<button class="btn primary" data-watch="${c.id}">Open lessons</button>`:`<button class="btn primary" data-free="${c.id}">Enroll free</button>`;
+ const live=c.liveRoom?`<button class="btn" data-live="${c.id}">Join live</button>`:"";
+ const del=state.user?.role==="admin"?`<button class="btn danger" data-delete="${c.id}">Delete</button>`:"";
+ return `<article class="course"><span class="tag">FREE COURSE</span><h3>${esc(c.title)}</h3><p>${esc(c.description||"A practical learning experience.")}</p><div class="coursefoot"><span class="price">FREE</span><div class="row">${live}${action}${del}</div></div>${enrolled?`<div id="lesson-${c.id}"></div>`:""}</article>`;
+}
+function renderCourses(){
+ $("#coursesGrid").innerHTML=state.courses.length?state.courses.map(c=>courseCard(c)).join(""):'<div class="panel">No courses published yet. Please check again soon.</div>';
+}
+function fillUploadSelect(){
+ $("#uploadCourse").innerHTML=state.courses.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("");
+}
+async function loadCourses(){
+ try{const d=await api("/api/courses");state.courses=d.courses||[];renderCourses();fillUploadSelect();}
+ catch(e){$("#coursesGrid").textContent="Unable to load courses: "+e.message;}
+}
+async function loadMyCourses(){
+ if(!state.user)return;
+ try{const d=await api("/api/my-courses");$("#myCourses").innerHTML=d.courses.length?d.courses.map(c=>courseCard(c,true)).join(""):'<p class="muted">You have not enrolled in any course yet.</p>';}
+ catch(e){$("#myCourses").textContent=e.message;}
+}
+async function loadAdmin(){
+ if(state.user?.role!=="admin")return;
+ try{
+  const d=await api("/api/admin/overview");
+  $("#adminStats").innerHTML=Object.entries(d.stats).map(([k,v])=>`<div class="stat"><strong>${v}</strong><span>${esc(k)}</span></div>`).join("");
+  $("#adminMessages").innerHTML=d.messages.length?d.messages.map(m=>`<div class="message"><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.email)} · ${esc(m.createdAt)}</span><div>${esc(m.message)}</div></div>`).join(""):"No messages yet.";
+ }catch(e){$("#adminMessages").textContent=e.message;}
+}
+function updateAccount(){
+ const logged=!!state.user;
+ $("#loginNav").classList.toggle("hidden",logged);
+ $("#signupNav").classList.toggle("hidden",logged);
+ $("#logoutBtn").classList.toggle("hidden",!logged);
+ $("#accountSection").classList.toggle("hidden",!logged);
+ if(logged){
+  $("#welcome").textContent=`Signed in as ${state.user.name} · ${state.user.email}`;
+  $("#rolePill").textContent=state.user.role.toUpperCase();
+  $("#accountTitle").textContent=state.user.role==="admin"?"Admin dashboard":"Student dashboard";
+  $("#adminPanel").classList.toggle("hidden",state.user.role!=="admin");
+  $("#studentPanel").classList.toggle("hidden",state.user.role==="admin");
+ }
+}
+async function setSession(d){
+ state.token=d.token;state.user=d.user;
+ localStorage.setItem("cn_token",state.token);
+ closeAuth();updateAccount();
+ await loadCourses();await loadMyCourses();await loadAdmin();
+ toast(`Welcome, ${state.user.name}!`);
+}
+async function restoreSession(){
+ if(!state.token)return;
+ try{const d=await api("/api/me");state.user=d.user;updateAccount();await loadCourses();await loadMyCourses();await loadAdmin();}
+ catch{state.token="";state.user=null;localStorage.removeItem("cn_token");updateAccount();}
+}
+async function enrollFree(id){
+ if(!state.user){openAuth("login");return;}
+ try{await api(`/api/courses/${id}/enroll-free`,{method:"POST",body:"{}"});toast("Enrolled successfully — enjoy learning!");await loadMyCourses();}
+ catch(e){toast(e.message,true);}
+}
+async function watchCourse(id){
+ try{
+  const r=await fetch(`/api/courses/${id}/video`,{headers:{Authorization:"Bearer "+state.token}});
+  if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||"Video unavailable");}
+  const blob=await r.blob();const url=URL.createObjectURL(blob);
+  const slot=$(`#lesson-${id}`);
+  slot.innerHTML=`<video class="video" controls playsinline src="${url}"></video>`;
+  slot.scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(e){toast(e.message,true);}
+}
+
+/* LIVE CLASSROOM */
+function addChatLine(container,name,message,system=false){
+ const p=document.createElement("p");
+ p.textContent=system?message:`${name}: ${message}`;
+ if(system)p.style.color="#55d6be";
+ container.appendChild(p);
+ container.scrollTop=container.scrollHeight;
+}
+async function joinLive(id){
+ if(!state.user){openAuth("login");return;}
+ if(state.liveRoom){toast("You are already in a live class.",true);return;}
+ const c=state.courses.find(x=>String(x.id)===String(id));
+ if(!c?.liveRoom){toast("No live room is configured.",true);return;}
+
+ let room=null,overlay=null,localVideo=null,chatBox=null;
+ try{
+  const d=await api("/api/live/token",{method:"POST",body:JSON.stringify({courseId:id,room:c.liveRoom})});
+  const LK=window.LivekitClient||window.LiveKitClient;
+  if(!LK?.Room)throw Error("LiveKit library could not load. Refresh the page.");
+
+  room=new LK.Room({adaptiveStream:true,dynacast:true});
+  overlay=document.createElement("div");
+  overlay.className="live-overlay";
+  overlay.innerHTML=`
+   <div class="live-window">
+    <div class="live-top">
+     <div><div class="eyebrow">CREATIVENEST LIVE</div><h2 style="margin:3px 0"> ${esc(c.title)}</h2><div class="live-status" id="liveStatus">Connecting…</div></div>
+     <button class="btn danger" id="leaveLive">Leave class</button>
+    </div>
+    <div class="live-videos" id="liveVideos">
+     <div class="live-tile" id="localTile"><strong>You · ${esc(state.user.name)}</strong><div id="localMedia" class="muted" style="padding:20px 0">Camera is off</div></div>
+    </div>
+    <div class="live-controls">
+     <button class="btn green" id="cameraBtn">Turn camera on</button>
+     <button class="btn green" id="micBtn">Turn microphone on</button>
+    </div>
+    <h3>Live class chat</h3>
+    <div class="live-chat" id="liveChat"></div>
+    <form class="chat-form" id="liveChatForm">
+     <input id="liveChatInput" maxlength="500" placeholder="Write a message…" autocomplete="off" required>
+     <button class="btn primary">Send</button>
+    </form>
+    <p class="muted" style="font-size:12px">Your camera and microphone start off. Turn them on when you are ready.</p>
+   </div>`;
+  document.body.appendChild(overlay);
+  state.liveRoom=room;
+  chatBox=overlay.querySelector("#liveChat");
+  const videos=overlay.querySelector("#liveVideos");
+  const status=overlay.querySelector("#liveStatus");
+  localVideo=overlay.querySelector("#localMedia");
+
+  const attachTrack=(track,publication,participant)=>{
+   const identity=participant.identity;
+   let tile=overlay.querySelector(`[data-identity="${CSS.escape(identity)}"]`);
+   if(!tile){
+    tile=document.createElement("div");
+    tile.className="live-tile";
+    tile.dataset.identity=identity;
+    const label=document.createElement("strong");
+    label.textContent=participant.name||identity;
+    tile.appendChild(label);
+    videos.appendChild(tile);
+   }
+   const element=track.attach();
+   if(track.kind==="video"){
+    element.autoplay=true;element.playsInline=true;element.muted=participant===room.localParticipant;
+    tile.appendChild(element);
+   }else{
+    element.autoplay=true;element.style.display="none";
+    tile.appendChild(element);
+   }
+  };
+
+  const attachLocal=()=>{
+   const pubs=room.localParticipant.videoTrackPublications;
+   pubs.forEach(pub=>{if(pub.track)attachTrack(pub.track,p
