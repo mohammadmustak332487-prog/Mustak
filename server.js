@@ -905,10 +905,11 @@ app.get(
   auth,
   adminOnly,
   (_req, res) => {
+
     const stats = {
       students: db.prepare(
-        "SELECT COUNT(*) n FROM use
-        .get().n,
+        "SELECT COUNT(*) n FROM users WHERE role='student'"
+      ).get().n,
 
       courses: db.prepare(
         "SELECT COUNT(*) n FROM courses"
