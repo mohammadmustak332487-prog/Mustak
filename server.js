@@ -573,4 +573,4 @@ app.post("/api/contact",
       res.status(201).json({ ok: true, message: "Message sent. Thank you!" });
     } catch (error) {
       console.error(error);
-      fail(res, 500, "Could not send 
+      fail(res, 500, "Could not send message");
