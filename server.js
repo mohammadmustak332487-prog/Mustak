@@ -914,9 +914,10 @@ app.get("/", (_req, res) => {
 });
 
 
-// =====================================
-// 404 HANDLER
-// =====================================
+
+/* =====================================
+   404 HANDLER
+===================================== */
 
 app.use((req, res) => {
   if (req.path.startsWith("/api/")) {
@@ -928,9 +929,10 @@ app.use((req, res) => {
   return res.status(404).send("Page not found.");
 });
 
-// =====================================
-// GLOBAL ERROR HANDLER
-// =====================================
+
+/* =====================================
+   GLOBAL ERROR HANDLER
+===================================== */
 
 app.use((error, req, res, next) => {
   console.error("Server error:", error);
@@ -944,15 +946,19 @@ app.use((error, req, res, next) => {
   });
 });
 
-// =====================================
-// START SERVER
-// =====================================
+
+/* =====================================
+   START SERVER
+===================================== */
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log("=================================");
   console.log("CreativeNest 2 is running");
   console.log("Port:", PORT);
   console.log("Payments: Disabled");
-  console.log("LiveKit:", liveEnabled ? "Enabled" : "Disabled");
+  console.log(
+    "LiveKit:",
+    liveEnabled ? "Enabled" : "Disabled"
+  );
   console.log("=================================");
 });
