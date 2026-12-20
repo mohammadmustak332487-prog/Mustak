@@ -10,7 +10,7 @@ const rateLimit = require("express-rate-limit");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const Database = require("better-sqlite3");
-const { AccessToken } = require("livekit-server-sdk");
+const { AccessToken, RoomServiceClient } = require("livekit-server-sdk");
 const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
@@ -23,6 +23,7 @@ const LIVEKIT_URL = String(process.env.LIVEKIT_URL || "");
 const LIVEKIT_API_KEY = String(process.env.LIVEKIT_API_KEY || "");
 const LIVEKIT_API_SECRET = String(process.env.LIVEKIT_API_SECRET || "");
 const LIVEKIT_READY = Boolean(LIVEKIT_URL && LIVEKIT_API_KEY && LIVEKIT_API_SECRET);
+const roomService = LIVEKIT_READY ? new RoomServiceClient(LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET) : null;
 const DB_PATH = process.env.DB_PATH || path.join(process.env.RENDER_DISK_PATH || "/tmp", "creativenest.db");
 
 if (JWT_SECRET.length < 32) throw new Error("Set JWT_SECRET to at least 32 characters in Render.");
@@ -67,6 +68,11 @@ CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT,class_i
 CREATE INDEX IF NOT EXISTS idx_requests_status ON join_requests(status);
 CREATE INDEX IF NOT EXISTS idx_messages_class_id ON messages(class_id,id);
 `);
+// Safe schema migration: existing student accounts and data are preserved.
+const userColumns = db.prepare("PRAGMA table_info(users)").all().map(c => c.name);
+if (!userColumns.includes("banned")) db.exec("ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0");
+// Repair stale roles: only the configured ADMIN_EMAIL remains an administrator.
+db.prepare("UPDATE users SET role=CASE WHEN lower(email)=? THEN 'admin' ELSE 'student' END").run(ADMIN_EMAIL);
 const clean = v => String(v ?? "").trim();
 const fail = (res, code, error) => res.status(code).json({ error });
 const validEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
@@ -74,27 +80,39 @@ const safeUser = u => ({ id: u.id, name: u.name, email: u.email, role: u.role })
 const signToken = u => jwt.sign({ sub: u.id }, JWT_SECRET, { expiresIn: "7d", issuer: "creativenest2" });
 
 function auth(req, res, next) {
-  const token = clean(req.headers.authorization).replace(/^Bearer\s+/i, "");
+  const token = clean(req.headers.authorization).replace(/^Bearer\\s+/i, "");
   if (!token) return fail(res, 401, "Please log in.");
   try {
     const p = jwt.verify(token, JWT_SECRET, { issuer: "creativenest2" });
-    const user = db.prepare("SELECT id,name,email,role FROM users WHERE id=?").get(p.sub);
+    const user = db.prepare("SELECT id,name,email,role,banned FROM users WHERE id=?").get(p.sub);
     if (!user) return fail(res, 401, "Account not found.");
+    if (user.banned) return fail(res, 403, "Your account has been suspended by the admin.");
+    // Only the configured ADMIN_EMAIL can ever have admin permissions.
+    const role = user.email.toLowerCase() === ADMIN_EMAIL ? "admin" : "student";
+    if (user.role !== role) db.prepare("UPDATE users SET role=? WHERE id=?").run(role, user.id);
+    user.role = role;
     req.user = user; next();
   } catch { return fail(res, 401, "Session expired. Please log in again."); }
 }
 function adminOnly(req, res, next) {
-  if (req.user.role === "admin") return next();
+  if (req.user.role === "admin" && req.user.email.toLowerCase() === ADMIN_EMAIL) return next();
   return fail(res, 403, "Admin access required.");
 }
 function classAccess(req, res, next) {
   const id = Number(req.params.id || req.body.classId);
   if (!Number.isInteger(id) || id < 1) return fail(res, 400, "Invalid class ID.");
   const cls = db.prepare("SELECT * FROM classes WHERE id=?").get(id);
-  
+  if (!cls) return fail(res, 404, "Class not found.");
   if (req.user.role !== "admin" && !db.prepare("SELECT 1 FROM enrollments WHERE user_id=? AND class_id=?").get(req.user.id,id))
     return fail(res, 403, "Enroll in this class first.");
   req.classInfo = cls; next();
+}
+function approvedLiveStudent(req, res, next) {
+  if (req.user.role === "admin") return next();
+  if (req.classInfo.status !== "live") return fail(res, 409, "Host has not started this live class yet.");
+  if (!db.prepare("SELECT 1 FROM join_requests WHERE user_id=? AND class_id=? AND status='approved'").get(req.user.id,req.classInfo.id))
+    return fail(res, 403, "Admin approval is required.");
+  next();
 }
 
 app.get("/", (_req,res) => res.sendFile(path.join(__dirname,"index.html")));
@@ -120,7 +138,9 @@ app.post("/api/auth/login", rateLimit({windowMs:15*60*1000,limit:12}), async (re
     if(!validEmail(email)||!password) return fail(res,400,"Enter email and password.");
     const user=db.prepare("SELECT * FROM users WHERE email=?").get(email);
     if(!user||!(await bcrypt.compare(password,user.password_hash))) return fail(res,401,"Email or password is incorrect.");
-    if(email===ADMIN_EMAIL&&user.role!=="admin"){ db.prepare("UPDATE users SET role='admin' WHERE id=?").run(user.id); user.role="admin"; }
+    if(user.banned) return fail(res,403,"Your account has been suspended by the admin.");
+    const role=email===ADMIN_EMAIL?"admin":"student";
+    if(user.role!==role){db.prepare("UPDATE users SET role=? WHERE id=?").run(role,user.id);user.role=role;}
     res.json({token:signToken(user),user:safeUser(user)});
   } catch(e) { console.error("Login:",e); fail(res,500,"Login failed."); }
 });
@@ -146,12 +166,28 @@ app.post("/api/classes/:id/enroll",auth,(req,res)=>{
   db.prepare("INSERT OR IGNORE INTO enrollments(user_id,class_id) VALUES(?,?)").run(req.user.id,id);
   res.json({ok:true,message:"You are enrolled."});
 });
-app.post("/api/admin/classes/:id/status",auth,adminOnly,(req,res)=>{
+app.post("/api/admin/classes/:id/status",auth,adminOnly,async(req,res)=>{
   const status=clean(req.body.status);
   if(!["scheduled","live","ended"].includes(status)) return fail(res,400,"Invalid class status.");
-  const r=db.prepare("UPDATE classes SET status=? WHERE id=?").run(status,Number(req.params.id));
-  if(!r.changes) return fail(res,404,"Class not found.");
-  res.json({ok:true,status});
+  const id=Number(req.params.id);
+  const cls=db.prepare("SELECT id,status,room FROM classes WHERE id=?").get(id);
+  if(!cls) return fail(res,404,"Class not found.");
+  const update=db.transaction(()=>{
+    if(status==="live" && cls.status!=="live") db.prepare("DELETE FROM messages WHERE class_id=?").run(id);
+    db.prepare("UPDATE classes SET status=? WHERE id=?").run(status,id);
+  });
+  update();
+  // Ending a session also disconnects everyone already inside the LiveKit room.
+  if(status!=="live" && cls.status==="live" && roomService){
+    try{
+      const roomName=cls.room;
+      const participants=await roomService.listParticipants(roomName);
+      for(const participant of participants){
+        try{await roomService.removeParticipant(roomName,participant.identity);}catch(e){console.warn("End class participant removal:",e.message);}
+      }
+    }catch(e){console.warn("End class cleanup:",e.message);}
+  }
+  res.json({ok:true,status,chatReset:status==="live" && cls.status!=="live"});
 });
 app.get("/api/admin/requests",auth,adminOnly,(_req,res)=>{
   const requests=db.prepare(`SELECT jr.id,jr.status,jr.created_at AS createdAt,u.id AS userId,u.name AS studentName,u.email AS studentEmail,c.id AS classId,c.title AS classTitle,c.room
@@ -195,18 +231,69 @@ app.post("/api/live/token",auth,async(req,res)=>{
     res.json({url:LIVEKIT_URL,token:await at.toJwt()});
   }catch(e){console.error("LiveKit token:",e);fail(res,500,"Could not create live session token.");}
 });
-app.get("/api/classes/:id/messages",auth,classAccess,(req,res)=>{
+
+app.get("/api/classes/:id/messages",auth,classAccess,approvedLiveStudent,(req,res)=>{
   const after=Math.max(0,Number(req.query.after||0));
   const messages=db.prepare(`SELECT m.id,m.message,m.created_at AS createdAt,u.id AS userId,u.name,u.role FROM messages m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND m.id>? ORDER BY m.id ASC LIMIT 100`).all(req.classInfo.id,after);
   res.json({messages});
 });
-app.post("/api/classes/:id/messages",auth,classAccess,(req,res)=>{
+app.post("/api/classes/:id/messages",auth,classAccess,approvedLiveStudent,(req,res)=>{
   const message=clean(req.body.message);
   if(!message||message.length>1000) return fail(res,400,"Message must be 1 to 1000 characters.");
   const r=db.prepare("INSERT INTO messages(class_id,user_id,message) VALUES(?,?,?)").run(req.classInfo.id,req.user.id,message);
   const saved=db.prepare(`SELECT m.id,m.message,m.created_at AS createdAt,u.id AS userId,u.name,u.role FROM messages m JOIN users u ON u.id=m.user_id WHERE m.id=?`).get(r.lastInsertRowid);
   res.status(201).json({message:saved});
 });
+// Admin student management: kick removes a participant from the current room;
+// ban suspends their account and removes them from all currently-live rooms.
+app.get("/api/admin/students",auth,adminOnly,(_req,res)=>{
+  const students=db.prepare("SELECT id,name,email,banned,created_at AS createdAt FROM users WHERE role='student' ORDER BY name COLLATE NOCASE").all();
+  res.json({students});
+});
+app.post("/api/admin/students/:id/ban",auth,adminOnly,async(req,res)=>{
+  const id=Number(req.params.id);
+  const student=db.prepare("SELECT id FROM users WHERE id=? AND role='student'").get(id);
+  if(!student) return fail(res,404,"Student not found.");
+  db.prepare("UPDATE users SET banned=1 WHERE id=?").run(id);
+  db.prepare("UPDATE join_requests SET status='rejected',decided_at=CURRENT_TIMESTAMP,decided_by=? WHERE user_id=? AND status IN ('pending','approved')").run(req.user.id,id);
+  if(roomService){
+    const liveClasses=db.prepare("SELECT room FROM classes WHERE status='live'").all();
+    for(const cls of liveClasses){try{await roomService.removeParticipant(cls.room,`cn-user-${id}`);}catch(e){console.warn("Ban room removal:",e.message);}}
+  }
+  res.json({ok:true,banned:true});
+});
+app.post("/api/admin/students/:id/unban",auth,adminOnly,(req,res)=>{
+  const id=Number(req.params.id);
+  const r=db.prepare("UPDATE users SET banned=0 WHERE id=? AND role='student'").run(id);
+  if(!r.changes) return fail(res,404,"Student not found.");
+  res.json({ok:true,banned:false});
+});
+app.post("/api/admin/classes/:id/kick",auth,adminOnly,async(req,res)=>{
+  if(!LIVEKIT_READY) return fail(res,503,"LiveKit is not configured.");
+  const classId=Number(req.params.id),userId=Number(req.body.userId);
+  const cls=db.prepare("SELECT * FROM classes WHERE id=? AND status='live'").get(classId);
+  const student=db.prepare("SELECT id FROM users WHERE id=? AND role='student'").get(userId);
+  if(!cls) return fail(res,409,"This class is not live.");
+  if(!student) return fail(res,404,"Student not found.");
+  try{await roomService.removeParticipant(cls.room,`cn-user-${userId}`);}
+  catch(e){return fail(res,409,"Student is not currently connected to this live class.");}
+  db.prepare("UPDATE join_requests SET status='rejected',decided_at=CURRENT_TIMESTAMP,decided_by=? WHERE user_id=? AND class_id=?").run(req.user.id,userId,classId);
+  res.json({ok:true,message:"Student removed from the live class. They must request approval again."});
+});
+app.get("/api/admin/messages",auth,adminOnly,(req,res)=>{
+  const classId=Number(req.query.classId);
+  if(!Number.isInteger(classId)||classId<1) return fail(res,400,"Select a class.");
+  const messages=db.prepare(`SELECT m.id,m.message,m.created_at AS createdAt,u.id AS userId,u.name,u.email
+    FROM messages m JOIN users u ON u.id=m.user_id WHERE m.class_id=? ORDER BY m.id DESC LIMIT 100`).all(classId);
+  res.json({messages:messages.reverse()});
+});
+app.delete("/api/admin/classes/:id/messages",auth,adminOnly,(req,res)=>{
+  const id=Number(req.params.id);
+  if(!db.prepare("SELECT id FROM classes WHERE id=?").get(id)) return fail(res,404,"Class not found.");
+  const result=db.prepare("DELETE FROM messages WHERE class_id=?").run(id);
+  res.json({ok:true,deleted:result.changes});
+});
+
 app.get("/api/admin/overview",auth,adminOnly,(_req,res)=>{
   res.json({
     students:db.prepare("SELECT COUNT(*) n FROM users WHERE role='student'").get().n,
