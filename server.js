@@ -226,10 +226,37 @@ app.post("/api/live/token",auth,async(req,res)=>{
     if(!db.prepare("SELECT 1 FROM join_requests WHERE user_id=? AND class_id=? AND status='approved'").get(req.user.id,id)) return fail(res,403,"Admin approval is required before joining.");
   }
   try{
+    const admin=db.prepare("SELECT id FROM users WHERE lower(email)=? AND role='admin'").get(ADMIN_EMAIL);
+    if(!admin) return fail(res,503,"Host account is not configured.");
+    const hostIdentity=`cn-user-${admin.id}`;
+    // Students can receive a room token only while the real Host is connected.
+    if(req.user.role!=="admin"){
+      let participants=[];
+      try{participants=await roomService.listParticipants(cls.room);}catch{}
+      if(!participants.some(p=>p.identity===hostIdentity)) return fail(res,409,"Host is not connected yet. Please wait for the host to go live.");
+    }
     const at=new AccessToken(LIVEKIT_API_KEY,LIVEKIT_API_SECRET,{identity:`cn-user-${req.user.id}`,name:req.user.name,ttl:"2h"});
     at.addGrant({roomJoin:true,room:cls.room,canPublish:true,canSubscribe:true,canPublishData:true});
-    res.json({url:LIVEKIT_URL,token:await at.toJwt()});
+    res.json({url:LIVEKIT_URL,token:await at.toJwt(),hostIdentity});
   }catch(e){console.error("LiveKit token:",e);fail(res,500,"Could not create live session token.");}
+});
+
+// Students are checked repeatedly so they are removed if the Host disconnects.
+app.get("/api/live/status",auth,async(req,res)=>{
+  const id=Number(req.query.classId),cls=db.prepare("SELECT * FROM classes WHERE id=?").get(id);
+  if(!cls) return fail(res,404,"Class not found.");
+  if(req.user.role!=="admin"){
+    if(!db.prepare("SELECT 1 FROM enrollments WHERE user_id=? AND class_id=?").get(req.user.id,id)) return fail(res,403,"Enroll in this class first.");
+    if(!db.prepare("SELECT 1 FROM join_requests WHERE user_id=? AND class_id=? AND status='approved'").get(req.user.id,id)) return fail(res,403,"Admin approval is required.");
+  }
+  const admin=db.prepare("SELECT id FROM users WHERE lower(email)=? AND role='admin'").get(ADMIN_EMAIL);
+  const hostIdentity=admin?`cn-user-${admin.id}`:"";
+  if(req.user.role==="admin") return res.json({hostOnline:true});
+  let participants=[];
+  try{if(LIVEKIT_READY)participants=await roomService.listParticipants(cls.room);}catch{}
+  const hostOnline=cls.status==="live" && participants.some(p=>p.identity===hostIdentity);
+  if(!hostOnline && roomService){try{await roomService.removeParticipant(cls.room,`cn-user-${req.user.id}`);}catch{}}
+  res.json({hostOnline});
 });
 
 app.get("/api/classes/:id/messages",auth,classAccess,approvedLiveStudent,(req,res)=>{
