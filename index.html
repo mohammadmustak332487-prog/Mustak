@@ -145,13 +145,13 @@ async function submitAuth(){
   try{
     const data=await api(signupMode?"/api/auth/signup":"/api/auth/login",{method:"POST",body:JSON.stringify(body)});
     if(!data.token||!data.user)throw new Error("Server response incomplete. Please contact admin.");
-    token=data.token;localStorage.setItem("cn_token",token);me=data.user;showApp();notify("Welcome to CreativeNest, "+me.name+"!");
+    token=data.token;localStorage.setItem("cn_token",token);me=data.user;location.href=me.role==="admin"?"admin-dashboard.html":"student-dashboard.html";
   }catch(e){message("authError",e.message);}
   finally{btn.disabled=false;btn.textContent=signupMode?"Create free account":"Login to account";}
 }
 function logout(){leaveLive();token="";me=null;localStorage.removeItem("cn_token");$("appView").classList.add("hidden");$("authView").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("who").textContent="";notify("You have been logged out.");window.scrollTo({top:0,behavior:"smooth"});}
-async function boot(){if(!token)return;try{const d=await api("/api/me");me=d.user;showApp();}catch{token="";localStorage.removeItem("cn_token");}}
-function toggleCNMenu(){
+async function boot(){if(!token)return;try{const d=await api("/api/me");me=d.user;location.href=me.role==="admin"?"admin-dashboard.html":"student-dashboard.html";}catch{token="";localStorage.removeItem("cn_token");}}
+  function toggleCNMenu(){
     $("cnMenu").classList.toggle("hidden");
 }
 
