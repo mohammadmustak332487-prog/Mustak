@@ -76,4 +76,25 @@ async function toggleCamera(){if(!liveRoom)return toast('Join a live class first
 async function kickStudent(identity){const m=String(identity).match(/^cn-user-(\d+)$/);if(!m)return toast('Student ID could not be identified');if(!confirm('Remove this student from the live room?'))return;try{await api('/api/admin/classes/'+activeClass+'/kick',{method:'POST',body:JSON.stringify({userId:Number(m[1])})});toast('Student removed');setTimeout(refreshParticipants,700)}catch(e){toast(e.message)}}
 async function loadChat(){if(!activeClass)return;try{const d=await api('/api/admin/messages?classId='+encodeURIComponent(activeClass));const msgs=d.messages||[];const box=$('chatBox');msgs.forEach(m=>{const key=String(m.id||m.createdAt||'')+String(m.message||'');if(chatSeen.has(key))return;chatSeen.add(key);const line=document.createElement('div');line.className='chatline';const b=document.createElement('b');b.textContent=(m.name||m.senderName||'User')+': ';const span=document.createElement('span');span.textContent=m.message||'';line.append(b,span);box.append(line)});box.scrollTop=box.scrollHeight}catch(e){$('chatBox').innerHTML='<div class="muted">Chat load: '+e.message+'</div>'}}
 async function sendChat(){const msg=$('chatMessage').value.trim();if(!msg||!activeClass)return;try{await api('/api/classes/'+activeClass+'/messages',{method:'POST',body:JSON.stringify({message:msg})});$('chatMessage').value='';await loadChat()}catch(e){toast('Chat: '+e.message)}}$('chatMessage').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
-async function endLive(changeStatus=true){if(chatTimer){clearInterval(chatTimer);chatTimer=null}if(liveRoom){try{await liveRoom.disconnect()}catch{}liveRoom=null}activeClass
+
+async function endLive(changeStatus=true){
+  if(chatTimer){
+    clearInterval(chatTimer);
+    chatTimer=null;
+  }
+  if(liveRoom){
+    try{
+      await liveRoom.disconnect();
+    }catch{}
+    liveRoom=null;
+  }
+  activeClass=null;
+  $('videoGrid').innerHTML='<div class="empty">Live room ended. Start another class from Go Live / Classes.</div>';
+  $('participantList').innerHTML='<div class="empty">No active participants.</div>';
+  $('liveCount').textContent='(0 participants)';
+  $('liveState').textContent='Disconnected';
+  if(changeStatus)toast('You left the live room');
+}
+
+start();
+</script></body></html>
