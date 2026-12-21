@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | CreativeNest 2</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#0b1220;color:#eef4ff;
+ line-height:1.6;
+}
+header{
+ background:#121d30;padding:20px;
+ border-bottom:1px solid #293750;
+}
+nav{
+ max-width:1000px;margin:auto;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+}
+nav a{color:#aabfff;text-decoration:none;margin-left:15px}
+.logo{font-size:22px;font-weight:bold;color:white}
+.logo span{color:#8eabff}
+.container{max-width:900px;margin:auto;padding:35px 20px}
+h1{color:#91adff;text-align:center;font-size:38px}
+.card{
+ background:#17243a;padding:25px;
+ border-radius:15px;margin-bottom:20px;
+ border:1px solid #293750;
+}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0 16px;
+ border:1px solid #394967;border-radius:8px;
+ background:#0b1220;color:white;
+ font-size:15px;
+}
+textarea{height:130px;resize:vertical}
+button{
+ background:#91adff;color:#0b1220;
+ border:0;padding:13px 25px;
+ border-radius:8px;font-weight:bold;
+ cursor:pointer;font-size:15px;
+}
+button:hover{background:#b5c6ff}
+a.email{color:#aabfff;overflow-wrap:anywhere}
+footer{
+ text-align:center;padding:25px;
+ color:#aab8ce;border-top:1px solid #293750;
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">CreativeNest <span>2</span></div>
+<div>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+</div>
+</nav>
+</header>
+
+<div class="container">
+
+<h1>Contact Us</h1>
+<p style="text-align:center">
+We would love to hear from you!
+</p>
+
+<div class="card">
+<h2>Get In Touch</h2>
+<p>
+Have questions about CreativeNest 2?
+Need help with your account or live classes?
+Contact us.
+</p>
+
+<p><b>Email:</b>
+<a class="email" href="mailto:mohammadmustak332487@gmail.com">
+mohammadmustak332487@gmail.com
+</a>
+</p>
+</div>
+
+<div class="card">
+<h2>Send Us a Message</h2>
+
+<form id="contactForm">
+
+<label>Your Name</label>
+<input id="name" type="text" required placeholder="Enter your name">
+
+<label>Your Email</label>
+<input id="email" type="email" required placeholder="Enter your email">
+
+<label>Subject</label>
+<input id="subject" type="text" required placeholder="Enter subject">
+
+<label>Message</label>
+<textarea id="message" required placeholder="Write your message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+<p id="status"></p>
+</div>
+
+</div>
+
+<footer>
+© 2026 CreativeNest 2 | Learn Beyond Limits
+</footer>
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim();
+const subject=document.getElementById("subject").value.trim();
+const message=document.getElementById("message").value.trim();
+
+const receiver="mohammadmustak332487@gmail.com";
+
+const body=
+"Name: "+name+
+"\nEmail: "+email+
+"\n\nMessage:\n"+message;
+
+const link=
+"mailto:"+receiver+
+"?subject="+encodeURIComponent(subject)+
+"&body="+encodeURIComponent(body);
+
+document.getElementById("status").textContent=
+"Opening your email application...";
+
+window.location.href=link;
+
+});
+</script>
+
+</body>
+</html>
