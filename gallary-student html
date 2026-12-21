@@ -1,0 +1,8 @@
+<!-- Add this section inside <main id="appView">, after the Live classrooms section -->
+<section id="studentGallerySection" class="card" style="margin-top:16px">
+  <div class="section-head">
+    <div><h2>Gallery</h2><p>Photos and videos shared by CreativeNest Admin.</p></div>
+    <button class="secondary" type="button" onclick="openStudentGallery()">Refresh</button>
+  </div>
+  <div id="studentGalleryList"><div class="muted">Gallery will load here.</div></div>
+</section>
