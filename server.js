@@ -13,13 +13,7 @@ const Database = require("better-sqlite3");
 const { AccessToken, RoomServiceClient } = require("livekit-server-sdk");
 const path = require("path");
 
-app.get("/about.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "about.html"));
-});
 
-app.get("/contact.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "contact.html"));
-});
 const fs = require("fs");
 const crypto = require("crypto");
 
