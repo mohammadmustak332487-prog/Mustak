@@ -1,314 +1,11 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b18">
-<title>About Us | CreativeNest 2</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg:#070b18;
-  --panel:#111a31;
-  --text:#f3f6ff;
-  --muted:#9aa8c5;
-  --blue:#7c9cff;
-  --cyan:#6be7ed;
-  --purple:#a78bfa;
-  --line:rgba(150,177,255,.16);
-}
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body {
-  font-family:'DM Sans',sans-serif;
-  background:
-    radial-gradient(circle at 15% 10%,#19264b 0,transparent 35%),
-    radial-gradient(circle at 90% 30%,#241744 0,transparent 30%),
-    var(--bg);
-  color:var(--text);
-  line-height:1.7;
-}
-
-a { text-decoration:none; color:inherit; }
-
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(7,11,24,.88);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--line);
-  padding:17px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.brand {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:22px;
-  font-weight:700;
-}
-
-.brand span { color:var(--cyan); }
-
-nav {
-  display:flex;
-  gap:22px;
-  flex-wrap:wrap;
-}
-
-nav a {
-  color:var(--muted);
-  font-size:14px;
-  font-weight:600;
-}
-
-nav a:hover { color:var(--cyan); }
-
-.container {
-  width:min(1100px,90%);
-  margin:auto;
-}
-
-.hero {
-  text-align:center;
-  padding:85px 15px 65px;
-}
-
-.tag {
-  display:inline-block;
-  padding:7px 16px;
-  border:1px solid var(--line);
-  border-radius:30px;
-  color:var(--cyan);
-  background:#111a31;
-  font-size:13px;
-  margin-bottom:20px;
-}
-
-h1,h2,h3 {
-  font-family:'Space Grotesk',sans-serif;
-  line-height:1.25;
-}
-
-.hero h1 {
-  font-size:clamp(36px,6vw,65px);
-  margin-bottom:20px;
-}
-
-.gradient {
-  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple));
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.hero p {
-  max-width:720px;
-  margin:auto;
-  color:var(--muted);
-  font-size:17px;
-}
-
-.section {
-  padding:35px 0 55px;
-}
-
-.section-title {
-  text-align:center;
-  font-size:32px;
-  margin-bottom:30px;
-}
-
-.card {
-  background:rgba(17,26,49,.78);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:30px;
-  box-shadow:0 20px 60px #0003;
-}
-
-.card h3 {
-  font-size:22px;
-  margin-bottom:13px;
-}
-
-.card p {
-  color:var(--muted);
-}
-
-.host {
-  display:grid;
-  grid-template-columns:260px 1fr;
-  gap:30px;
-  align-items:center;
-}
-
-.host-photo {
-  min-height:250px;
-  border-radius:20px;
-  background:linear-gradient(135deg,#243d72,#38245e);
-  border:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:20px;
-  color:#dce8ff;
-}
-
-.host-photo span {
-  font-size:65px;
-  display:block;
-}
-
-.host h2 {
-  font-size:30px;
-  margin-bottom:5px;
-}
-
-.role {
-  color:var(--cyan);
-  font-weight:700;
-  margin-bottom:18px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-
-.feature-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-.feature {
-  padding:24px;
-  background:rgba(17,26,49,.78);
-  border:1px solid var(--line);
-  border-radius:18px;
-}
-
-.feature .emoji {
-  font-size:30px;
-  margin-bottom:12px;
-}
-
-.feature h3 {
-  margin-bottom:8px;
-  font-size:18px;
-}
-
-.feature p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-.quote {
-  text-align:center;
-  padding:42px 25px;
-  background:linear-gradient(120deg,#18294d,#241c45);
-  border:1px solid var(--line);
-  border-radius:22px;
-}
-
-.quote p {
-  font-size:21px;
-  font-family:'Space Grotesk',sans-serif;
-  margin-bottom:15px;
-}
-
-.quote span { color:var(--cyan); }
-
-footer {
-  border-top:1px solid var(--line);
-  text-align:center;
-  padding:28px 15px;
-  color:var(--muted);
-  font-size:13px;
-  margin-top:50px;
-}
-
-@media(max-width:700px) {
-  header {
-    flex-direction:column;
-  }
-  nav {
-    justify-content:center;
-    gap:16px;
-  }
-  .host {
-    grid-template-columns:1fr;
-  }
-  .host-photo {
-    min-height:180px;
-  }
-  .grid,.feature-grid {
-    grid-template-columns:1fr;
-  }
-  .hero { padding-top:60px; }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="brand">Creative<span>Nest</span> 2</div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-  </nav>
-</header>
-
-<main>
-
-<section class="hero">
-  <div class="tag">WELCOME TO OUR COMMUNITY</div>
-  <h1>Learn Beyond <span class="gradient">Limits.</span></h1>
-  <p>
-    A place where knowledge meets creativity, students connect,
-    ideas grow, and learning becomes an exciting journey.
-  </p>
-</section>
-
-<div class="container">
-
 <section class="section">
-  <div class="card">
-    <h2 class="section-title">Who We Are</h2>
-    <p>
-      CreativeNest 2 is an online learning platform built to bring
-      students together in a modern digital learning environment.
-      We aim to make education more interactive, accessible and
-      engaging through technology, live learning and collaboration.
-    </p>
-    <br>
-    <p>
-      Our platform is designed to encourage curiosity, creativity,
-      knowledge sharing and continuous improvement. We believe
-      every student deserves a space to explore their potential.
-    </p>
-  </div>
-</section>
-
-<section class="section">
-  <h2 class="section-title">Meet the <span class="gradient">Founder & Host</span></h2>
+  <h2 class="section-title">
+    Meet the <span class="gradient">Host</span>
+  </h2>
 
   <div class="card host">
+
     <div class="host-photo">
       <div>
         <span>👨‍💻</span>
@@ -319,156 +16,52 @@ footer {
 
     <div>
       <h2>Mohammad Mustak Ansari</h2>
-      <div class="role">Founder & Host – CreativeNest 2</div>
+
+      <div class="role">
+        Founder & Host – CreativeNest 2
+      </div>
 
       <p>
-        Hello! I'm Mohammad Mustak Ansari, the founder and host
-        of CreativeNest 2.
+        Hello! I'm Mohammad Mustak Ansari, the founder of
+        CreativeNest 2. I am currently pursuing a Diploma
+        in Electronics Engineering (2nd Year) at Jamia.
+        I completed my Class 10 education from Kendriya Vidyalaya.
       </p>
+
       <br>
+
       <p>
-        I started this platform with a vision to create a digital
-        space where students can learn, connect, share ideas and
+        I started CreativeNest 2 with a vision to create
+        a digital learning platform where students can
+        connect, share knowledge, develop skills, and
         grow together.
       </p>
+
       <br>
+
       <p>
-        I believe that technology can make learning more accessible
-        and meaningful. My aim is to build a learning community
-        where students feel encouraged to explore new opportunities,
-        develop skills and move forward with confidence.
+        I believe in continuous learning, creativity,
+        and using technology to make education more
+        accessible and engaging.
       </p>
+
       <br>
-      <p>
-        CreativeNest 2 is more than a website; it is an initiative
-        to bring learning and people together.
+
+      <div class="card" style="padding:18px;margin-top:15px;">
+        <h3>My Message to Students</h3>
+        <p>
+          "Keep learning, keep exploring, and believe
+          in your potential. Every step forward matters."
+        </p>
+      </div>
+
+      <br>
+
+      <p style="color:var(--cyan);font-weight:700;">
+        — Mohammad Mustak Ansari
       </p>
+      <p>Founder & Host, CreativeNest 2</p>
+
     </div>
   </div>
 </section>
-
-<section class="section">
-  <h2 class="section-title">Our Mission & Vision</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>🎯 Our Mission</h3>
-      <p>
-        To make learning accessible, interactive and engaging
-        through technology, live classes and a supportive
-        student community.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>🚀 Our Vision</h3>
-      <p>
-        To build a digital learning community where knowledge
-        has no boundaries and every learner gets opportunities
-        to discover and develop their abilities.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <h2 class="section-title">What We <span class="gradient">Offer</span></h2>
-
-  <div class="feature-grid">
-    <div class="feature">
-      <div class="emoji">🎥</div>
-      <h3>Live Classes</h3>
-      <p>Interactive online learning sessions in a digital classroom.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">👥</div>
-      <h3>Student Community</h3>
-      <p>Connect, participate and learn together with other students.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">💬</div>
-      <h3>Live Interaction</h3>
-      <p>Communicate and exchange ideas during learning sessions.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">💡</div>
-      <h3>Creative Learning</h3>
-      <p>Explore new ideas and develop a curious mindset.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">🌱</div>
-      <h3>Skill Development</h3>
-      <p>Keep learning and work towards personal growth.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">🌐</div>
-      <h3>Digital Access</h3>
-      <p>A convenient online platform to support learning.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <h2 class="section-title">Our Core Values</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>📚 Knowledge</h3>
-      <p>We believe learning is a lifelong journey.</p>
-    </div>
-    <div class="card">
-      <h3>🤝 Collaboration</h3>
-      <p>We believe people grow when they learn together.</p>
-    </div>
-    <div class="card">
-      <h3>✨ Creativity</h3>
-      <p>We encourage new ideas, curiosity and innovation.</p>
-    </div>
-    <div class="card">
-      <h3>🌟 Growth</h3>
-      <p>We value progress, effort and continuous improvement.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="quote">
-    <p>
-      "Never stop learning, never stop exploring,
-      and never stop believing in your potential."
-    </p>
-    <span>— Mohammad Mustak Ansari</span>
-  </div>
-</section>
-
-<section class="section">
-  <div class="card" style="text-align:center">
-    <h2 class="section-title">Let's Learn Together</h2>
-    <p>
-      Be a part of a community that believes in knowledge,
-      creativity and growth. Your learning journey starts here.
-    </p>
-    <br>
-    <a href="index.html"
-       style="display:inline-block;padding:13px 25px;border-radius:30px;background:linear-gradient(90deg,#7c9cff,#6be7ed);color:#07101e;font-weight:700">
-       Explore CreativeNest 2 →
-    </a>
-  </div>
-</section>
-
-</div>
-</main>
-
-<footer>
-  © 2026 CreativeNest 2. All Rights Reserved.
-  <br>
-  Learn Beyond Limits.
-</footer>
-
-</body>
-</html>
