@@ -1,0 +1,14 @@
+<!-- Add this button inside .admin-tabs -->
+<button class="admin-tab" onclick="openAdminGallery(this)">Gallery</button>
+
+<!-- Add this section alongside the other adminTab-* sections -->
+<section id="adminTab-gallery" class="admin-tab-panel hidden">
+  <h3>Gallery management</h3>
+  <p class="note">Upload photos and videos. Students can view these items in their Gallery.</p>
+  <div class="gallery-upload">
+    <input id="galleryFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/ogg,video/quicktime">
+    <button id="galleryUploadBtn" type="button" onclick="uploadGalleryMedia()">Upload</button>
+  </div>
+  <div id="galleryUploadStatus" class="note" aria-live="polite"></div>
+  <div id="adminGalleryList"><div class="muted">Open Gallery to load media.</div></div>
+</section>
