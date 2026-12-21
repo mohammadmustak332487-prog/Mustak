@@ -4,357 +4,357 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b18">
-<meta name="description" content="CreativeNest 2 - Learn Beyond Limits">
-<title>CreativeNest 2 | Home</title>
+<meta name="theme-color" content="#080d1d">
+<meta name="description" content="CreativeNest 2 - Learn Beyond Limits. Explore online learning and live classes.">
+<title>CreativeNest 2 | Learn Beyond Limits</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root{
---bg:#070b18;
---panel:#111b32;
---blue:#91aaff;
---cyan:#6be7ed;
---purple:#a78bfa;
---text:#f3f6ff;
---muted:#9aa8c5;
---line:rgba(150,177,255,.17);
-}
-*{box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-margin:0;
-font-family:'DM Sans',sans-serif;
-background:
-radial-gradient(ellipse at 10% 0%,#182754,transparent 45%),
-radial-gradient(ellipse at 90% 15%,#252052,transparent 40%),
-var(--bg);
-color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ background:#080d1d;color:#f5f7ff;
+ line-height:1.6;overflow-x:hidden
 }
 a{text-decoration:none;color:inherit}
-.wrap{width:min(1150px,92%);margin:auto}
+button{font:inherit}
+.container{width:min(1150px,90%);margin:auto}
 
 /* NAVBAR */
 header{
-height:82px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:100;
+ background:rgba(8,13,29,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(255,255,255,.08)
 }
-.brand{
-font:700 25px 'Space Grotesk';
-letter-spacing:-1px;
+.nav{
+ height:76px;display:flex;align-items:center;
+ justify-content:space-between
 }
-.brand span{color:var(--blue)}
-.logo{
-display:inline-grid;
-place-items:center;
-width:40px;height:40px;
-border-radius:13px;
-background:linear-gradient(135deg,var(--blue),var(--purple),var(--cyan));
-color:#07101e;
-margin-right:8px;
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#8b7bff}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:14px;color:#c4c9dc;transition:.3s}
+.nav-links a:hover{color:#a99aff}
+.login-btn,.primary-btn{
+ background:linear-gradient(110deg,#7165ff,#a34bff);
+ color:white;padding:12px 23px;border-radius:12px;
+ font-weight:700;display:inline-block;
+ box-shadow:0 8px 28px rgba(123,89,255,.25);
+ transition:.3s
 }
-nav{display:flex;align-items:center;gap:23px}
-nav a{font-size:14px;color:#cbd6f0;font-weight:700}
-nav a:hover{color:var(--cyan)}
-.menu{display:none}
-
-/* BUTTONS */
-.btn{
-display:inline-block;
-padding:13px 22px;
-border-radius:12px;
-font-weight:800;
-background:linear-gradient(110deg,var(--blue),var(--cyan));
-color:#07101e;
-border:0;
-cursor:pointer;
-transition:.2s;
-}
-.btn:hover{transform:translateY(-3px)}
-.btn2{
-display:inline-block;
-padding:12px 21px;
-border-radius:12px;
-border:1px solid var(--line);
-color:white;
-font-weight:700;
-background:#182541;
-}
-.btn2:hover{background:#26375d}
+.login-btn:hover,.primary-btn:hover{transform:translateY(-3px)}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:27px;cursor:pointer}
 
 /* HERO */
 .hero{
-min-height:570px;
-display:grid;
-grid-template-columns:1.1fr .9fr;
-align-items:center;
-gap:30px;
-padding:50px 0;
+ min-height:650px;display:flex;align-items:center;
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 80% 35%,rgba(116,75,255,.22),transparent 40%),
+ radial-gradient(ellipse at 15% 80%,rgba(0,207,255,.10),transparent 40%)
 }
-.badge{
-display:inline-block;
-padding:9px 14px;
-border-radius:30px;
-background:#718cff15;
-border:1px solid #8daaff44;
-color:#c8d6ff;
-font-size:12px;
-font-weight:800;
-letter-spacing:1px;
+.hero-content{max-width:760px;padding:100px 0;position:relative;z-index:2}
+.tag{
+ display:inline-block;padding:8px 15px;border-radius:30px;
+ color:#c8c0ff;background:rgba(132,103,255,.13);
+ border:1px solid rgba(166,145,255,.28);
+ font-size:12px;font-weight:700;letter-spacing:1px
 }
-h1{
-font:700 clamp(45px,6vw,75px)/1.05 'Space Grotesk';
-letter-spacing:-3px;
-margin:22px 0;
+.hero h1{
+ font-size:clamp(42px,7vw,76px);
+ line-height:1.08;letter-spacing:-3px;
+ margin:25px 0
 }
-h1 span{
-background:linear-gradient(90deg,#a8bbff,#b7a2ff,#73e8e9);
-background-clip:text;
--webkit-background-clip:text;
-color:transparent;
+.gradient{
+ background:linear-gradient(90deg,#9d8aff,#48d9ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent
 }
-.hero p{
-color:var(--muted);
-font-size:17px;
-line-height:1.8;
-max-width:550px;
+.hero p{max-width:620px;color:#aeb8d0;font-size:17px;margin-bottom:32px}
+.hero-actions{display:flex;gap:15px;flex-wrap:wrap}
+.secondary-btn{
+ padding:12px 23px;border:1px solid #414b68;
+ border-radius:12px;color:#e2e7f5;font-weight:700
 }
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:27px}
-
-/* VISUAL */
-.scene{
-height:340px;
-display:grid;
-place-items:center;
-position:relative;
-}
-.orb{
-width:220px;height:220px;
-border-radius:50%;
-background:radial-gradient(circle at 30% 25%,white,#a9c3ff 10%,#6579d8 35%,#4b3a9d 65%,#141a43 80%);
-box-shadow:0 0 80px #7776ff66,0 0 150px #5c7dff30;
-animation:float 5s infinite ease-in-out;
-}
-.float{
-position:absolute;
-background:#111c36ed;
-border:1px solid #a7bbff55;
-padding:15px;
-border-radius:14px;
-font-size:13px;
-font-weight:800;
-box-shadow:0 15px 40px #0006;
-}
-.float b{display:block;color:var(--cyan);font-size:16px;margin-top:5px}
-.f1{top:45px;left:0}
-.f2{bottom:45px;right:0}
-@keyframes float{
-50%{transform:translateY(-17px)}
+.secondary-btn:hover{border-color:#9c8aff}
+.hero-glow{
+ position:absolute;width:400px;height:400px;border-radius:50%;
+ right:8%;top:20%;background:#7857ff;
+ filter:blur(150px);opacity:.17
 }
 
-/* FEATURES */
-.features{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:17px;
-padding:20px 0 65px;
+/* SECTIONS */
+section{padding:90px 0}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 45px}
+.section-heading .small{color:#9d8aff;font-size:12px;font-weight:800;letter-spacing:2px}
+.section-heading h2{font-size:clamp(30px,4vw,43px);margin:12px 0}
+.section-heading p{color:#aeb8d0}
+.features-grid,.course-grid,.stream-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px
 }
-.feature{
-padding:25px;
-background:linear-gradient(145deg,#16223fdd,#0c1326);
-border:1px solid var(--line);
-border-radius:20px;
+.card{
+ background:linear-gradient(145deg,#141d35,#10172a);
+ border:1px solid rgba(255,255,255,.08);
+ border-radius:20px;padding:28px;transition:.3s
 }
-.feature .symbol{font-size:28px;color:var(--cyan)}
-.feature h3{font:700 19px 'Space Grotesk'}
-.feature p{font-size:13px;color:var(--muted);line-height:1.7}
+.card:hover{transform:translateY(-7px);border-color:#7465df}
+.card-icon{
+ width:52px;height:52px;border-radius:15px;
+ display:grid;place-items:center;font-size:25px;
+ background:rgba(130,108,255,.16);margin-bottom:20px
+}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:14px;color:#aeb8d0}
 
 /* ABOUT */
-.about{
-padding:65px 20px;
-text-align:center;
-border-top:1px solid var(--line);
+.about-box{
+ display:grid;grid-template-columns:1fr 1fr;gap:50px;
+ align-items:center;background:#111a30;
+ border:1px solid rgba(255,255,255,.08);
+ padding:45px;border-radius:25px
 }
-.about h2,.explore h2{
-font:700 34px 'Space Grotesk';
+.about-art{
+ min-height:290px;border-radius:20px;
+ display:grid;place-items:center;text-align:center;
+ background:
+ radial-gradient(circle at 50% 50%,rgba(135,107,255,.3),transparent 60%),
+ linear-gradient(135deg,#1a2850,#15162f);
+ font-size:65px
 }
-.about p{
-max-width:700px;
-margin:15px auto;
-color:var(--muted);
-line-height:1.8;
-}
+.about-text h2{font-size:35px;line-height:1.2;margin:15px 0}
+.about-text p{color:#aeb8d0;margin-bottom:22px}
+.check{color:#9d8aff;margin:12px 0;font-size:14px}
 
-/* EXPLORE */
-.explore{
-padding:45px 0 70px;
-text-align:center;
+/* STREAMING */
+.stream-card{
+ padding:30px;border-radius:20px;
+ background:#141d35;border:1px solid rgba(255,255,255,.09)
 }
-.explore p{color:var(--muted);line-height:1.7}
+.stream-card h3{margin-bottom:10px}
+.stream-card p{color:#aeb8d0;font-size:14px;margin-bottom:20px}
+.stream-link{
+ display:inline-block;color:#b5a8ff;font-weight:700;font-size:14px
+}
+.stream-link:hover{color:white}
 
 /* CTA */
 .cta{
-padding:45px 25px;
-text-align:center;
-border:1px solid var(--line);
-border-radius:23px;
-background:linear-gradient(120deg,#192b50,#211b49);
-margin-bottom:60px;
+ text-align:center;padding:65px 25px;border-radius:25px;
+ background:linear-gradient(120deg,#28215b,#25204a,#12364d);
+ border:1px solid rgba(255,255,255,.12)
 }
-.cta h2{font:700 30px 'Space Grotesk'}
-.cta p{color:var(--muted);line-height:1.7}
+.cta h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+.cta p{color:#d0d4e5;margin-bottom:25px}
 
 /* FOOTER */
 footer{
-border-top:1px solid var(--line);
-padding:30px 0;
-text-align:center;
-color:var(--muted);
-font-size:13px;
+ border-top:1px solid rgba(255,255,255,.08);
+ padding:35px 0;color:#9da8c0
 }
-.footer-links{
-display:flex;
-justify-content:center;
-gap:22px;
-flex-wrap:wrap;
-margin-bottom:15px;
+.footer-inner{
+ display:flex;justify-content:space-between;
+ gap:20px;flex-wrap:wrap;align-items:center
 }
-.footer-links a:hover{color:var(--cyan)}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:13px}
+.footer-links a:hover{color:white}
+.copyright{font-size:12px;margin-top:22px;text-align:center}
 
-@media(max-width:750px){
-header{height:70px}
-nav{gap:12px}
-nav a{font-size:12px}
-.hero{grid-template-columns:1fr;padding-top:35px}
-.scene{height:260px;order:-1}
-.orb{width:170px;height:170px}
-h1{letter-spacing:-2px}
-.features{grid-template-columns:1fr}
-.float{font-size:11px;padding:10px}
-.f1{left:0;top:20px}
-.f2{right:0;bottom:20px}
-}
-@media(max-width:430px){
-nav a:nth-child(2),nav a:nth-child(3){display:none}
+/* MOBILE */
+@media(max-width:800px){
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;width:100%;
+  background:#10172a;padding:25px;
+  flex-direction:column;align-items:stretch;gap:20px;
+  border-bottom:1px solid #303956
+ }
+ .nav-links.active{display:flex}
+ .nav-links .login-btn{text-align:center}
+ .features-grid,.course-grid,.stream-grid{grid-template-columns:1fr}
+ .about-box{grid-template-columns:1fr;padding:25px}
+ .hero{min-height:570px}
+ .hero h1{letter-spacing:-2px}
+ section{padding:65px 0}
 }
 </style>
 </head>
 
 <body>
-<div class="wrap">
 
 <header>
-<div class="brand">
-<span class="logo">C</span>Creative<span>Nest</span> 2
-</div>
+ <div class="container nav">
+  <a href="home.html" class="logo">Creative<span>Nest</span> 2</a>
 
-<nav>
-<a href="home.html">Home</a>
-<a href="about.html">About Us</a>
-<a href="contact.html">Contact Us</a>
-<a href="index.html" class="btn">Login</a>
-</nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="home.html">Home</a>
+   <a href="#features">Features</a>
+   <a href="#about">About Us</a>
+   <a href="#streams">Live Streaming</a>
+   <a href="contact.html">Contact Us</a>
+   <a href="index.html" class="login-btn">Login →</a>
+  </nav>
+ </div>
 </header>
+
+<main>
 
 <!-- HERO -->
 <section class="hero">
-<div>
-<div class="badge">✦ YOUR NEXT CHAPTER STARTS HERE</div>
-
-<h1>Learn Beyond<br><span>Limits.</span></h1>
-
-<p>
-Welcome to CreativeNest 2 — a smarter online learning
-space where you can explore new skills, attend live
-classes, connect with instructors and grow together.
-</p>
-
-<div class="actions">
-<a href="index.html" class="btn">Start Learning ↗</a>
-<a href="#features" class="btn2">Explore More</a>
-</div>
-</div>
-
-<div class="scene">
-<div class="orb"></div>
-<div class="float f1">
-LIVE LEARNING
-<b>Real-time classes</b>
-</div>
-<div class="float f2">
-YOUR FUTURE
-<b>Learn. Create. Grow.</b>
-</div>
-</div>
+ <div class="hero-glow"></div>
+ <div class="container">
+  <div class="hero-content">
+   <span class="tag">WELCOME TO CREATIVENEST 2</span>
+   <h1>Learn Beyond<br><span class="gradient">Your Limits.</span></h1>
+   <p>
+    Discover a smarter way to learn. Join an online learning
+    community, explore live classes and build skills for your future.
+   </p>
+   <div class="hero-actions">
+    <a href="index.html" class="primary-btn">Start Learning →</a>
+    <a href="#about" class="secondary-btn">Explore More</a>
+   </div>
+  </div>
+ </div>
 </section>
 
 <!-- FEATURES -->
-<section id="features" class="features">
+<section id="features">
+ <div class="container">
+  <div class="section-heading">
+   <span class="small">WHY CREATIVENEST?</span>
+   <h2>Learning Made <span class="gradient">Better</span></h2>
+   <p>Everything you need to make your online learning experience more useful and engaging.</p>
+  </div>
 
-<div class="feature">
-<div class="symbol">✦</div>
-<h3>Learn Together</h3>
-<p>Join online classrooms and learn with instructors and other students.</p>
-</div>
-
-<div class="feature">
-<div class="symbol">◈</div>
-<h3>Live Interaction</h3>
-<p>Connect with your class through live video sessions and classroom chat.</p>
-</div>
-
-<div class="feature">
-<div class="symbol">⌁</div>
-<h3>Grow Your Skills</h3>
-<p>Explore learning opportunities and take another step towards your goals.</p>
-</div>
-
+  <div class="features-grid">
+   <div class="card">
+    <div class="card-icon">🎥</div>
+    <h3>Live Learning</h3>
+    <p>Connect with live learning sessions and learn in an interactive environment.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">👨‍🎓</div>
+    <h3>Student Community</h3>
+    <p>Be part of a learning community and grow your knowledge together.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">🚀</div>
+    <h3>Skill Development</h3>
+    <p>Explore new ideas, improve your skills and move towards your goals.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
 <!-- ABOUT -->
-<section class="about">
-<h2>About CreativeNest 2</h2>
-<p>
-CreativeNest 2 is an online learning platform designed
-to bring students and instructors together.
-Our goal is to make online learning simple, interactive
-and accessible.
-</p>
-<a href="about.html" class="btn2">Know More About Us</a>
+<section id="about">
+ <div class="container">
+  <div class="about-box">
+   <div class="about-art">🌐<br><span style="font-size:19px;font-weight:800">LEARN • CREATE • GROW</span></div>
+   <div class="about-text">
+    <span class="small" style="color:#9d8aff;font-weight:800;letter-spacing:2px">ABOUT US</span>
+    <h2>A Place Where <span class="gradient">Learning</span> Meets Opportunity</h2>
+    <p>
+     CreativeNest 2 is an online learning platform designed
+     to make learning accessible, engaging and convenient.
+     Our goal is to bring learners together through digital learning.
+    </p>
+    <div class="check">✦ Flexible online learning</div>
+    <div class="check">✦ Interactive live sessions</div>
+    <div class="check">✦ A growing learning community</div>
+    <a href="about.html" class="primary-btn" style="margin-top:15px">Discover More →</a>
+   </div>
+  </div>
+ </div>
 </section>
 
-<!-- EXPLORE -->
-<section class="explore">
-<h2>Explore Live Learning</h2>
-<p>
-Discover online learning opportunities and join
-interactive classrooms.
-</p>
-<a href="index.html" class="btn">Explore Live Classes ↗</a>
+<!-- LIVE STREAMING -->
+<section id="streams">
+ <div class="container">
+  <div class="section-heading">
+   <span class="small">EXPLORE MORE</span>
+   <h2>Live Streaming <span class="gradient">Platforms</span></h2>
+   <p>Explore additional live streaming platforms and learning experiences.</p>
+  </div>
+
+  <div class="stream-grid">
+   <div class="stream-card">
+    <div class="card-icon">📡</div>
+    <h3>Live Platform 01</h3>
+    <p>Add your first live streaming website here.</p>
+    <a href="#" class="stream-link">Visit Platform →</a>
+   </div>
+   <div class="stream-card">
+    <div class="card-icon">▶️</div>
+    <h3>Live Platform 02</h3>
+    <p>Add your second live streaming website here.</p>
+    <a href="#" class="stream-link">Visit Platform →</a>
+   </div>
+   <div class="stream-card">
+    <div class="card-icon">✨</div>
+    <h3>CreativeNest Live</h3>
+    <p>Join the CreativeNest learning experience.</p>
+    <a href="index.html" class="stream-link">Explore Now →</a>
+   </div>
+  </div>
+ </div>
 </section>
 
 <!-- CTA -->
-<section class="cta">
-<h2>Ready to Start Learning?</h2>
-<p>Your learning journey starts with one step.</p>
-<a href="index.html" class="btn">Join CreativeNest 2</a>
+<section>
+ <div class="container">
+  <div class="cta">
+   <h2>Your Learning Journey <span class="gradient">Starts Here.</span></h2>
+   <p>Take the next step and become a part of CreativeNest 2.</p>
+   <a href="index.html" class="primary-btn">Join CreativeNest →</a>
+  </div>
+ </div>
 </section>
 
-</div>
+</main>
 
+<!-- FOOTER -->
 <footer>
-<div class="footer-links">
-<a href="home.html">Home</a>
-<a href="about.html">About Us</a>
-<a href="contact.html">Contact Us</a>
-<a href="index.html">Login</a>
-</div>
-© 2026 CreativeNest 2 · Learn together, build your future.
+ <div class="container">
+  <div class="footer-inner">
+   <a href="home.html" class="logo">Creative<span>Nest</span> 2</a>
+   <div class="footer-links">
+    <a href="home.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="index.html">Login</a>
+   </div>
+  </div>
+  <div class="copyright">
+   © <span id="year"></span> CreativeNest 2. All Rights Reserved.
+   <br>Learn Beyond Limits.
+  </div>
+ </div>
 </footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+ navLinks.classList.toggle("active");
+ menuBtn.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+ link.addEventListener("click", () => {
+  navLinks.classList.remove("active");
+  menuBtn.textContent = "☰";
+ });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
