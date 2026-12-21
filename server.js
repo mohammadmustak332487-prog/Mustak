@@ -12,7 +12,6 @@ const jwt = require("jsonwebtoken");
 const Database = require("better-sqlite3");
 const { AccessToken, RoomServiceClient } = require("livekit-server-sdk");
 const path = require("path");
-const path = require("path");
 
 app.get("/about.html", (req, res) => {
   res.sendFile(path.join(__dirname, "about.html"));
