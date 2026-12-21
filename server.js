@@ -124,7 +124,7 @@ function approvedLiveStudent(req, res, next) {
   next();
 }
 
-app.get("home.html", (_req,res) => res.sendFile(path.join(__dirname,"home.html")));
+app.get("/", (_req,res) => res.sendFile(path.join(__dirname,"home.html")));
 app.get("/api/health", (_req,res) => res.json({ ok:true, app:"CreativeNest 2", livekitConfigured:LIVEKIT_READY, payments:false }));
 
 app.post("/api/auth/signup", rateLimit({windowMs:15*60*1000,limit:8}), async (req,res) => {
