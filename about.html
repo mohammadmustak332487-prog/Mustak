@@ -1,67 +1,266 @@
 
-<section class="section">
-  <h2 class="section-title">
-    Meet the <span class="gradient">Host</span>
-  </h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>About Us | CreativeNest 2</title>
 
-  <div class="card host">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <div class="host-photo">
-      <div>
-        <span>👨‍💻</span>
-        <strong>Founder & Host</strong>
-        <p>CreativeNest 2</p>
-      </div>
-    </div>
+<style>
+:root {
+--bg:#070b18;
+--panel:#111a31;
+--text:#f3f6ff;
+--muted:#9aa8c5;
+--blue:#7c9cff;
+--cyan:#6be7ed;
+--purple:#a78bfa;
+--line:rgba(150,177,255,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'DM Sans',sans-serif;
+background:radial-gradient(circle at 15% 10%,#19264b,transparent 35%),
+radial-gradient(circle at 90% 30%,#241744,transparent 30%),var(--bg);
+color:var(--text);line-height:1.7;
+}
+header{
+position:sticky;top:0;z-index:10;
+background:rgba(7,11,24,.9);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--line);
+padding:16px 7%;display:flex;
+justify-content:space-between;align-items:center;
+}
+.brand{font:700 22px 'Space Grotesk'}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:20px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.container{width:min(1050px,90%);margin:auto}
+.hero{text-align:center;padding:65px 10px}
+.hero h1{font:700 clamp(36px,6vw,58px) 'Space Grotesk';margin:15px 0}
+.gradient{
+background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple));
+-webkit-background-clip:text;color:transparent;
+}
+.hero p,.card p,.feature p{color:var(--muted)}
+.tag{
+display:inline-block;padding:6px 15px;border:1px solid var(--line);
+border-radius:30px;color:var(--cyan);font-size:13px;
+}
+.section{padding:25px 0 35px}
+.section-title{
+font:700 29px 'Space Grotesk';
+text-align:center;margin-bottom:25px;
+}
+.card{
+background:rgba(17,26,49,.8);
+border:1px solid var(--line);
+border-radius:20px;padding:25px;
+}
+.host{display:grid;grid-template-columns:220px 1fr;gap:25px;align-items:center}
+.host-photo{
+min-height:220px;border-radius:18px;
+background:linear-gradient(135deg,#243d72,#38245e);
+display:flex;align-items:center;justify-content:center;
+text-align:center;padding:20px;
+}
+.host-photo span{font-size:55px;display:block}
+.role{color:var(--cyan);font-weight:700;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{
+background:rgba(17,26,49,.8);
+border:1px solid var(--line);
+border-radius:17px;padding:20px;
+}
+.feature h3{font-size:17px;margin:8px 0}
+.emoji{font-size:28px}
+.btn{
+display:inline-block;margin-top:15px;padding:10px 20px;
+border-radius:25px;background:linear-gradient(90deg,#7c9cff,#6be7ed);
+color:#07101e;text-decoration:none;font-weight:700;
+}
+.quote{
+text-align:center;padding:30px;
+background:linear-gradient(120deg,#18294d,#241c45);
+border:1px solid var(--line);border-radius:20px;
+}
+.quote p{font:19px 'Space Grotesk'}
+footer{
+text-align:center;padding:25px;
+border-top:1px solid var(--line);
+color:var(--muted);font-size:13px;margin-top:35px;
+}
+@media(max-width:700px){
+header{flex-direction:column;gap:12px}
+nav{gap:15px;justify-content:center}
+.host{grid-template-columns:1fr}
+.host-photo{min-height:160px}
+.grid,.features{grid-template-columns:1fr}
+}
+</style>
+</head>
 
-    <div>
-      <h2>Mohammad Mustak Ansari</h2>
+<body>
+<header>
+<div class="brand">Creative<span>Nest</span> 2</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+</nav>
+</header>
 
-      <div class="role">
-        Founder & Host – CreativeNest 2
-      </div>
-
-      <p>
-        Hello! I'm Mohammad Mustak Ansari, the founder of
-        CreativeNest 2. I am currently pursuing a Diploma
-        in Electronics Engineering (2nd Year) at Jamia.
-        I completed my Class 10 education from Kendriya Vidyalaya.
-      </p>
-
-      <br>
-
-      <p>
-        I started CreativeNest 2 with a vision to create
-        a digital learning platform where students can
-        connect, share knowledge, develop skills, and
-        grow together.
-      </p>
-
-      <br>
-
-      <p>
-        I believe in continuous learning, creativity,
-        and using technology to make education more
-        accessible and engaging.
-      </p>
-
-      <br>
-
-      <div class="card" style="padding:18px;margin-top:15px;">
-        <h3>My Message to Students</h3>
-        <p>
-          "Keep learning, keep exploring, and believe
-          in your potential. Every step forward matters."
-        </p>
-      </div>
-
-      <br>
-
-      <p style="color:var(--cyan);font-weight:700;">
-        — Mohammad Mustak Ansari
-      </p>
-      <p>Founder & Host, CreativeNest 2</p>
-
-    </div>
-  </div>
+<main>
+<section class="hero">
+<div class="tag">WELCOME TO OUR COMMUNITY</div>
+<h1>About <span class="gradient">CreativeNest 2</span></h1>
+<p>Learn, connect, create and grow together. Learning beyond limits.</p>
 </section>
+
+<div class="container">
+
+<!-- 1. Who We Are -->
+<section class="section">
+<div class="card">
+<h2>Who We Are</h2>
+<p>CreativeNest 2 is an online learning platform designed to connect students through technology, live learning and collaboration.</p>
+</div>
+</section>
+
+<!-- 2. Meet the Host -->
+<section class="section">
+<h2 class="section-title">Meet the <span class="gradient">Host</span></h2>
+<div class="card host">
+<div class="host-photo">
+<div><span>👨‍💻</span><strong>Founder & Host</strong><p>CreativeNest 2</p></div>
+</div>
+<div>
+<h2>Mohammad Mustak Ansari</h2>
+<div class="role">Founder & Host – CreativeNest 2</div>
+<p>I am pursuing a Diploma in Electronics Engineering (2nd Year) at Jamia. I completed Class 10 from Kendriya Vidyalaya.</p>
+<br>
+<p>I started CreativeNest 2 to create a digital space where students can connect, share knowledge and grow together.</p>
+</div>
+</div>
+</section>
+
+<!-- 3. Education -->
+<section class="section">
+<h2 class="section-title">My <span class="gradient">Education</span></h2>
+<div class="grid">
+<div class="card"><h3>🎓 Current Studies</h3><p>Diploma in Electronics Engineering – 2nd Year, Jamia.</p></div>
+<div class="card"><h3>📚 School Education</h3><p>Class 10 – Kendriya Vidyalaya.</p></div>
+</div>
+</section>
+
+<!-- 4. Journey -->
+<section class="section">
+<h2 class="section-title">My <span class="gradient">Journey</span></h2>
+<div class="card">
+<p>My interest in technology and learning inspired me to create CreativeNest 2. Building this platform is also a journey of learning, creativity and new ideas.</p>
+</div>
+</section>
+
+<!-- 5. Philosophy -->
+<section class="section">
+<h2 class="section-title">My <span class="gradient">Philosophy</span></h2>
+<div class="features">
+<div class="feature"><div class="emoji">📚</div><h3>Keep Learning</h3><p>Every day brings something new to learn.</p></div>
+<div class="feature"><div class="emoji">💡</div><h3>Think Creatively</h3><p>Ideas can create meaningful opportunities.</p></div>
+<div class="feature"><div class="emoji">🤝</div><h3>Grow Together</h3><p>Learning becomes better when shared.</p></div>
+</div>
+</section>
+
+<!-- 6. Goals -->
+<section class="section">
+<h2 class="section-title">My <span class="gradient">Goals</span></h2>
+<div class="card">
+<p>My goal is to improve CreativeNest 2 and make it a useful digital learning space where students can explore interests, develop skills and exchange ideas.</p>
+</div>
+</section>
+
+<!-- 7. Mission & Vision -->
+<section class="section">
+<h2 class="section-title">Mission & <span class="gradient">Vision</span></h2>
+<div class="grid">
+<div class="card"><h3>🎯 Mission</h3><p>Make learning accessible, interactive and engaging for students.</p></div>
+<div class="card"><h3>🚀 Vision</h3><p>Build a learning community without boundaries.</p></div>
+</div>
+</section>
+
+<!-- 8. What We Offer -->
+<section class="section">
+<h2 class="section-title">What We <span class="gradient">Offer</span></h2>
+<div class="features">
+<div class="feature"><div class="emoji">🎥</div><h3>Live Classes</h3><p>Interactive online sessions.</p></div>
+<div class="feature"><div class="emoji">👥</div><h3>Community</h3><p>Connect and learn together.</p></div>
+<div class="feature"><div class="emoji">💬</div><h3>Interaction</h3><p>Share ideas and communicate.</p></div>
+</div>
+</section>
+
+<!-- 9. Core Values -->
+<section class="section">
+<h2 class="section-title">Core <span class="gradient">Values</span></h2>
+<div class="grid">
+<div class="card"><h3>📖 Knowledge</h3><p>Learning is a lifelong journey.</p></div>
+<div class="card"><h3>🤝 Collaboration</h3><p>Growing by helping each other.</p></div>
+<div class="card"><h3>✨ Creativity</h3><p>Encouraging new ideas.</p></div>
+<div class="card"><h3>🌱 Growth</h3><p>Improving every day.</p></div>
+</div>
+</section>
+
+<!-- 10. Other Projects -->
+<section class="section">
+<h2 class="section-title">My Other <span class="gradient">Projects</span></h2>
+<p style="text-align:center;color:var(--muted);margin-bottom:20px">Explore my other live streaming platforms.</p>
+<div class="grid">
+<div class="card">
+<div class="emoji">🎥</div>
+<h3>Live Streaming Platform 1</h3>
+<p>An online platform for live streaming and digital interaction.</p>
+<a class="btn" href="https://creativelivestream.odoo.com/live" target="_blank" rel="noopener noreferrer">Visit Website →</a>
+</div>
+<div class="card">
+<div class="emoji">🌐</div>
+<h3>Live Streaming Platform 2</h3>
+<p>A digital project exploring online streaming and connectivity.</p>
+<a class="btn" href="https://creative-nest-live.onrender.com" target="_blank" rel="noopener noreferrer">Visit Website →</a>
+</div>
+</div>
+</section>
+
+<!-- 11. Message -->
+<section class="section">
+<div class="quote">
+<h2>My Message to Students</h2>
+<br>
+<p>"Keep learning, keep exploring, and believe in your potential. Every step forward matters."</p>
+<br>
+<strong class="gradient">— Mohammad Mustak Ansari</strong>
+</div>
+</section>
+
+<!-- 12. Let's Learn Together -->
+<section class="section">
+<div class="card" style="text-align:center">
+<h2>Let's Learn Together</h2>
+<p>Be part of our learning community and explore new opportunities.</p>
+<a class="btn" href="index.html">Explore CreativeNest 2 →</a>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+© 2026 CreativeNest 2. All Rights Reserved.<br>
+Learn Beyond Limits.
+</footer>
+</body>
+</html>
