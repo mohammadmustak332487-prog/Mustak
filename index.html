@@ -210,29 +210,53 @@ function showApp(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+
 function openCNSection(name){
+
+  if(me.role !== "admin" &&
+     name !== "classes"){
+    return;
+  }
+
   $("adminPanel").classList.add("hidden");
   $("classes").classList.add("hidden");
   $("livePanel").classList.add("hidden");
 
-  if(name==="create" || name==="ban" || name==="enroll" || name==="live"){
-    if(me.role!=="admin") return;
+  if(name === "live"){
+    $("classes").classList.remove("hidden");
+    loadAll();
+    $("classes").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  if(name === "create"){
     $("adminPanel").classList.remove("hidden");
-
-    if(name==="create") showAdminTab("overview");
-    if(name==="ban") showAdminTab("students");
-    if(name==="enroll") showAdminTab("approvals");
-    if(name==="live") showAdminTab("overview");
-
+    showAdminTab("overview");
     $("adminPanel").scrollIntoView({behavior:"smooth"});
     return;
   }
 
-  if(name==="classes"){
+  if(name === "ban"){
+    $("adminPanel").classList.remove("hidden");
+    showAdminTab("students");
+    $("adminPanel").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  if(name === "enroll"){
+    $("adminPanel").classList.remove("hidden");
+    showAdminTab("approvals");
+    $("adminPanel").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  if(name === "classes"){
     $("classes").classList.remove("hidden");
+    loadAll();
     $("classes").scrollIntoView({behavior:"smooth"});
   }
 }
+
 
 async function loadAll(){
   try{
