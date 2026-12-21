@@ -1,0 +1,9 @@
+/* Gallery styles — add inside existing <style> */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
+.gallery-card{min-width:0;padding:10px;border:1px solid var(--line);border-radius:15px;background:#0c1529}
+.gallery-media{display:block;width:100%;height:155px;object-fit:cover;border-radius:10px;background:#03070e}
+.gallery-name{font-size:12px;color:#cbd7f0;overflow-wrap:anywhere;margin:9px 2px}
+.gallery-delete{width:100%;padding:8px 10px;font-size:12px;margin-top:3px}
+.gallery-upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.gallery-upload input{max-width:100%;color:var(--muted);background:#080f20;border:1px solid #354466;border-radius:10px;padding:9px}
+@media(max-width:520px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery-media{height:115px}.gallery-card{padding:7px}}
