@@ -73,65 +73,36 @@
 
 <main id="appView" class="hidden">
   
-<!-- CREATIVENEST HOME PAGE -->
-<section id="cnHome" class="card" style="margin-bottom:18px;padding:22px">
-  <div style="display:flex;justify-content:space-between;align-items:center">
+
+<!-- CREATIVENEST ROLE DASHBOARD -->
+<section id="cnHome" class="card" style="margin:20px 0;padding:22px">
+  <div class="row" style="justify-content:space-between">
     <div>
-      <div class="eyebrow">WELCOME TO CREATIVENEST 2</div>
-      <h1 style="margin:12px 0">Learn Beyond Limits</h1>
-      <p class="muted">Learn, create and grow together.</p>
+      <div class="eyebrow">CREATIVENEST 2</div>
+      <h1 style="margin:12px 0">Welcome, <span id="cnHomeName">User</span></h1>
+      <p class="muted" id="cnHomeRole">Dashboard</p>
     </div>
-    <button class="secondary" onclick="toggleCNMenu()">☰</button>
+    <button class="danger" onclick="logout()">Logout</button>
   </div>
 
-  <div id="cnMenu" class="hidden" style="display:grid;gap:9px;margin-top:15px">
-    <button class="secondary" onclick="cnGo('cnHome')">Home</button>
-    <a class="secondary" href="about.html">About Us</a>
-    <a class="secondary" href="contact.html">Contact Us</a>
-    <button class="secondary" onclick="cnGo('classes')">Live Classes</button>
-    <a class="secondary" href="media.html">Gallery</a>
-    <button class="secondary" onclick="cnGo('adminPanel')" id="cnAdminLink">Admin Dashboard</button>
-    <button class="secondary" onclick="cnGo('classes')">Student Dashboard</button>
-    <button class="secondary" onclick="logout()">Logout</button>
+  <div id="adminDashboard" class="grid" style="margin-top:22px">
+    <button onclick="openCNSection('live')">📡 Go Live</button>
+    <button onclick="openCNSection('create')">＋ Create Live Class</button>
+    <button onclick="openCNSection('ban')">🚫 Ban Student</button>
+    <button onclick="openCNSection('enroll')">👨‍🎓 Enroll Student</button>
+    <a class="card" href="about.html">About Us</a>
+    <a class="card" href="contact.html">Contact Us</a>
+    <a class="card" href="gallary-admin.html">Gallery Upload</a>
   </div>
 
-  <div style="margin-top:22px">
-    <h2>Welcome to your learning space</h2>
-    <p class="muted">Explore live classes, discover new skills and learn with CreativeNest.</p>
-    <button onclick="cnGo('classes')">Explore Live Classes</button>
+  <div id="studentDashboard" class="grid hidden" style="margin-top:22px">
+    <a class="card" href="media.html">🖼️ Gallery</a>
+    <button onclick="openCNSection('classes')">📡 Join Live</button>
+    <a class="card" href="about.html">About Us</a>
+    <a class="card" href="contact.html">Contact Us</a>
   </div>
 </section>
 
-  <div class="dashboard-head"><div><div class="eyebrow"><i class="dot"></i> Learning space</div><h1>Welcome, <span id="welcomeName">learner</span></h1><div class="muted">Your courses, live classes and messages in one place.</div></div><span id="roleBadge" class="pill"></span></div>
-  <section id="adminPanel" class="card admin-panel hidden">
-    <div class="section-head"><div><h2>Admin Studio</h2><p>Manage each task from its own workspace.</p></div><span class="pill">CONTROL CENTER</span></div>
-    <nav class="admin-tabs" aria-label="Admin management sections">
-      <button class="admin-tab active" onclick="showAdminTab('overview',this)">Overview</button>
-      <button class="admin-tab" onclick="showAdminTab('approvals',this)">Approvals <span id="pendingBadge" class="tab-count">0</span></button>
-      <button class="admin-tab" onclick="showAdminTab('students',this)">Students</button>
-      <button class="admin-tab" onclick="showAdminTab('banned',this)">Banned</button>
-      <button class="admin-tab" onclick="showAdminTab('chat',this)">Chat history</button>
-    </nav>
-    <section id="adminTab-overview" class="admin-tab-panel">
-      <div class="grid">
-        <div><h3>Create a live class</h3><div class="field"><label>Class title</label><input id="classTitle" placeholder="Example: Mathematics — Live Doubt Class"></div><div class="field"><label>Description</label><textarea id="classDescription" placeholder="What will students learn?"></textarea></div><button onclick="createClass()">Create class</button><div id="createMessage" class="success"></div></div>
-        <div><h3>Platform overview</h3><div id="overview" class="muted">Loading overview…</div><p class="note">Students must enroll and receive approval before joining a live room.</p></div>
-      </div>
-    </section>
-    <section id="adminTab-approvals" class="admin-tab-panel hidden"><h3>Join approval requests</h3><p class="note">Only requests waiting for your decision appear here.</p><div id="requests" class="list"><div class="muted">No requests loaded.</div></div></section>
-    <section id="adminTab-students" class="admin-tab-panel hidden"><h3>Active student management</h3><p class="note">Manage active accounts and remove a student from a live class when needed.</p><div id="students" class="list"><div class="muted">Loading students…</div></div></section>
-    <section id="adminTab-banned" class="admin-tab-panel hidden"><h3>Banned students</h3><p class="note">Accounts listed here cannot log in or join classes. Unban them here.</p><div id="bannedStudents" class="list"><div class="muted">Loading banned students…</div></div></section>
-    <section id="adminTab-chat" class="admin-tab-panel hidden"><h3>Class chat history</h3><div class="row"><select id="adminChatClass" class="chat-input" style="flex:1;min-width:180px" aria-label="Choose class"></select><button class="secondary" onclick="loadAdminMessages()">Refresh messages</button><button class="danger" onclick="clearAdminMessages()">Clear history</button></div><div id="adminMessages" class="chatlog" style="margin-top:10px"><div class="muted">Select a class to view its messages.</div></div></section>
-  </section>
-  <div class="section-head"><div><h2>Live classrooms</h2><p>Choose a class and continue learning.</p></div><button class="secondary" onclick="loadAll()">↻ Refresh</button></div>
-  <div id="classes" class="grid"><div class="muted">Loading classes…</div></div>
-  <section id="livePanel" class="card live-compact hidden" style="margin-top:14px">
-<div class="row" style="justify-content:space-between"><div><h2 id="liveTitle">Live session</h2><div id="liveState" class="muted">Not connected</div></div><button class="danger" onclick="leaveLive()">Leave session</button></div>
-    <p class="note">Your camera and microphone start after you join and grant browser permission. You can switch them off anytime.</p>
-    <div class="row"><button id="cameraBtn" class="secondary" onclick="toggleCamera()" disabled>Camera off</button><button id="micBtn" class="secondary" onclick="toggleMic()" disabled>Microphone off</button></div>
-    <div id="videos" class="video-grid"></div>
-    <div style="margin-top:20px"><h3>Class chat</h3><div id="chatLog" class="chatlog"></div><div class="row" style="margin-top:9px"><input id="chatInput" class="chat-input" placeholder="Write a message…" style="flex:1;min-width:150px" maxlength="1000"><button onclick="sendMessage()">Send</button></div><div class="note">Messages are visible to enrolled students and the class admin.</div></div>
-  </section>
 </main>
 <footer>CreativeNest 2 · Learn together, build your future.</footer>
 </div>
@@ -181,7 +152,7 @@ async function submitAuth(){
 function logout(){leaveLive();token="";me=null;localStorage.removeItem("cn_token");$("appView").classList.add("hidden");$("authView").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("who").textContent="";notify("You have been logged out.");window.scrollTo({top:0,behavior:"smooth"});}
 async function boot(){if(!token)return;try{const d=await api("/api/me");me=d.user;showApp();}catch{token="";localStorage.removeItem("cn_token");}}
 function toggleCNMenu(){
-  $("cnMenu").classList.toggle("hidden");
+    $("cnMenu").classList.toggle("hidden");
 }
 
 function openCNSection(name){
@@ -215,6 +186,8 @@ function openCNSection(name){
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
+
 function showApp(){
   $("authView").classList.add("hidden");
   $("appView").classList.remove("hidden");
@@ -224,28 +197,43 @@ function showApp(){
   $("roleBadge").textContent=me.role.toUpperCase();
 
   $("cnHomeName").textContent=me.name.split(" ")[0];
-  $("cnHomeRole").textContent=me.role.toUpperCase();
+  $("cnHomeRole").textContent=me.role.toUpperCase()+" DASHBOARD";
 
-  $("adminMenuItem").classList.toggle("hidden",me.role!=="admin");
-  $("adminPanel").classList.toggle("hidden",me.role!=="admin");
-
+  const isAdmin=me.role==="admin";
+  $("adminDashboard").classList.toggle("hidden",!isAdmin);
+  $("studentDashboard").classList.toggle("hidden",isAdmin);
+  $("adminPanel").classList.add("hidden");
+  $("classes").classList.add("hidden");
   document.querySelector(".dashboard-head").classList.add("hidden");
-  $("cnHome").classList.remove("hidden");
 
   loadAll();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-  function toggleCNMenu(){
-  const menu = document.getElementById("cnMenu");
-  menu.classList.toggle("hidden");
+
+function openCNSection(name){
+  $("adminPanel").classList.add("hidden");
+  $("classes").classList.add("hidden");
+  $("livePanel").classList.add("hidden");
+
+  if(name==="create" || name==="ban" || name==="enroll" || name==="live"){
+    if(me.role!=="admin") return;
+    $("adminPanel").classList.remove("hidden");
+
+    if(name==="create") showAdminTab("overview");
+    if(name==="ban") showAdminTab("students");
+    if(name==="enroll") showAdminTab("approvals");
+    if(name==="live") showAdminTab("overview");
+
+    $("adminPanel").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  if(name==="classes"){
+    $("classes").classList.remove("hidden");
+    $("classes").scrollIntoView({behavior:"smooth"});
+  }
 }
 
-function cnGo(id){
-  const section = document.getElementById(id);
-  if(!section) return;
-  section.scrollIntoView({behavior:"smooth",block:"start"});
-  document.getElementById("cnMenu").classList.add("hidden");
-}
 async function loadAll(){
   try{
     const d=await api("/api/classes"),root=$("classes");root.innerHTML="";
@@ -279,7 +267,7 @@ async function loadStudents(){
   const root=$("students");root.innerHTML="";
   try{
     const [d,classesData]=await Promise.all([api("/api/admin/students"),api("/api/classes")]);
-    const liveClasses=classesData.classes.filter(c=>c.status==="live");
+const liveClasses=classesData.classes.filter(c=>c.status==="live");
     const activeStudents=d.students.filter(student=>!student.banned);
     if(!activeStudents.length){root.textContent="No active student accounts yet.";return;}
     activeStudents.forEach(student=>{
@@ -295,7 +283,7 @@ async function loadStudents(){
       const ban=document.createElement("button");ban.className="danger";ban.textContent="Ban account";ban.style.marginTop="9px";ban.onclick=()=>banStudent(student.id);item.append(ban);
       if(liveClasses.length&&!student.banned){
         const kickRow=document.createElement("div");kickRow.className="row";kickRow.style.marginTop="9px";
-liveClasses.forEach(cls=>{const kick=document.createElement("button");kick.className="secondary";kick.textContent="Kick from "+cls.title;kick.onclick=()=>kickStudent(student.id,cls.id);kickRow.append(kick);});
+        liveClasses.forEach(cls=>{const kick=document.createElement("button");kick.className="secondary";kick.textContent="Kick from "+cls.title;kick.onclick=()=>kickStudent(student.id,cls.id);kickRow.append(kick);});
         item.append(kickRow);
       }
       root.append(item);
@@ -399,4 +387,5 @@ $("password").addEventListener("keydown",e=>{if(e.key==="Enter")submitAuth();});
 $("email").addEventListener("keydown",e=>{if(e.key==="Enter")$("password").focus();});
 boot();
 </script>
-</body></html
+</body></html>
+  
