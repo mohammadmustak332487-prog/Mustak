@@ -145,6 +145,13 @@ async function initDatabase() {
       uploaded_by BIGINT REFERENCES users(id),
       created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+    CREATE TABLE IF NOT EXISTS user_locations(
+      user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      latitude DOUBLE PRECISION NOT NULL CHECK(latitude >= -90 AND latitude <= 90),
+      longitude DOUBLE PRECISION NOT NULL CHECK(longitude >= -180 AND longitude <= 180),
+      accuracy DOUBLE PRECISION,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
     CREATE INDEX IF NOT EXISTS idx_requests_status ON join_requests(status);
     CREATE INDEX IF NOT EXISTS idx_messages_class_id ON messages(class_id,id);
     CREATE INDEX IF NOT EXISTS idx_media_created ON media_files(id DESC);
@@ -471,7 +478,7 @@ app.post("/api/admin/students/:id/unban",auth,adminOnly,async(req,res)=>{
 app.post("/api/admin/classes/:id/kick",auth,adminOnly,async(req,res)=>{
   if(!LIVEKIT_READY) return fail(res,503,"LiveKit is not configured.");
   const classId=Number(req.params.id),userId=Number(req.body.userId);
-  try {
+try {
     const [c,s]=await Promise.all([
       pool.query("SELECT * FROM classes WHERE id=$1 AND status='live'",[classId]),
       pool.query("SELECT id FROM users WHERE id=$1 AND role='student'",[userId])
@@ -503,6 +510,46 @@ app.delete("/api/admin/classes/:id/messages",auth,adminOnly,async(req,res)=>{
     res.json({ok:true,deleted:r.rowCount});
   } catch(e){console.error(e);fail(res,500,"Could not clear messages.");}
 });
+/* LOCATION — saved only after the student explicitly grants browser permission */
+app.post("/api/location",auth,async(req,res)=>{
+  if(req.user.role!=="student") return fail(res,403,"Only student accounts can share location.");
+  const latitude=Number(req.body.latitude),longitude=Number(req.body.longitude);
+  const accuracy=req.body.accuracy==null?null:Number(req.body.accuracy);
+  if(!Number.isFinite(latitude)||latitude < -90||latitude > 90||
+     !Number.isFinite(longitude)||longitude < -180||longitude > 180)
+    return fail(res,400,"Invalid location coordinates.");
+  if(accuracy!==null&&(!Number.isFinite(accuracy)||accuracy<0||accuracy>100000))
+    return fail(res,400,"Invalid location accuracy.");
+  try{
+    await pool.query(
+      `INSERT INTO user_locations(user_id,latitude,longitude,accuracy,updated_at)
+       VALUES($1,$2,$3,$4,CURRENT_TIMESTAMP)
+       ON CONFLICT(user_id) DO UPDATE SET latitude=EXCLUDED.latitude,
+       longitude=EXCLUDED.longitude,accuracy=EXCLUDED.accuracy,updated_at=CURRENT_TIMESTAMP`,
+      [req.user.id,latitude,longitude,accuracy]
+    );
+    res.json({ok:true,message:"Location shared successfully."});
+  }catch(e){console.error("Save student location:",e);fail(res,500,"Could not save location.");}
+});
+app.delete("/api/location",auth,async(req,res)=>{
+  if(req.user.role!=="student") return fail(res,403,"Only student accounts can remove a shared location.");
+  try{
+    await pool.query("DELETE FROM user_locations WHERE user_id=$1",[req.user.id]);
+    res.json({ok:true,message:"Shared location removed."});
+  }catch(e){console.error("Delete student location:",e);fail(res,500,"Could not remove location.");}
+});
+app.get("/api/admin/locations",auth,adminOnly,async(_req,res)=>{
+  try{
+    const r=await pool.query(
+      `SELECT u.id,u.name,u.email,l.latitude,l.longitude,l.accuracy,
+       l.updated_at AS "updatedAt"
+       FROM users u LEFT JOIN user_locations l ON l.user_id=u.id
+       WHERE u.role='student' ORDER BY lower(u.name)`
+    );
+    res.json({locations:r.rows});
+  }catch(e){console.error("Load student locations:",e);fail(res,500,"Could not load student locations.");}
+});
+
 app.get("/api/admin/overview",auth,adminOnly,async(_req,res)=>{
   try {
     const r=await pool.query(`SELECT
@@ -512,7 +559,6 @@ app.get("/api/admin/overview",auth,adminOnly,async(_req,res)=>{
     res.json(r.rows[0]);
   } catch(e){console.error(e);fail(res,500,"Could not load admin overview.");}
 });
-
 app.use((err,_req,res,_next)=>{console.error("Unhandled error:",err);if(!res.headersSent)res.status(500).json({error:"Internal server error."});});
 
 async function start() {
@@ -520,3 +566,4 @@ async function start() {
   app.listen(PORT,"0.0.0.0",()=>console.log(`CreativeNest 2 listening on ${PORT}; PostgreSQL connected; LiveKit configured: ${LIVEKIT_READY}; Cloudinary configured: ${CLOUDINARY_READY}`));
 }
 start().catch(err=>{console.error("Startup failed:",err);process.exit(1);});
+
