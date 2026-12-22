@@ -1,177 +1,42 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CreativeNest Admin Dashboard</title><style>
-*{box-sizing:border-box}body{margin:0;background:#080d1d;color:#f5f7ff;font:15px Arial,sans-serif}.wrap{width:min(1150px,95%);margin:auto}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top{padding:16px 0;border-bottom:1px solid #263653}.brand{font-size:22px;font-weight:900}.brand span{color:#9d8aff}.card{background:linear-gradient(145deg,#172440,#10182b);border:1px solid #344363;border-radius:17px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.muted{color:#aeb8d0}.hidden{display:none!important}button{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(110deg,#91aaff,#6be7ed);color:#07101e;font-weight:800;cursor:pointer;margin:3px}button.secondary{background:#263653;color:#fff}button.danger{background:#75344c;color:#fff}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #405071;background:#091326;color:white;margin:6px 0 12px}textarea{min-height:75px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.section{display:none}.section.active{display:block}.item{padding:12px;border:1px solid #344363;border-radius:12px;background:#0d172b;margin:9px 0}.list{display:grid;gap:8px}.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.media img,.media video{width:100%;height:150px;object-fit:cover;border-radius:10px}
-.media-card{position:relative;min-width:0;padding:8px;border:1px solid #344363;border-radius:12px;background:#0d172b;overflow:hidden}
-.media-card img,.media-card video{display:block;width:100%;height:150px;object-fit:cover;border-radius:8px;cursor:zoom-in;background:#020711}
-.media-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:7px}
-.media-name{font-size:12px;color:#aeb8d0;overflow-wrap:anywhere;min-width:0}
-.media-viewer{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.97);display:flex;align-items:center;justify-content:center;padding:18px}
-.media-viewer.hidden{display:none!important}
-.viewer-content{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.viewer-content img,.viewer-content video{max-width:96vw;max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:10px}
-.viewer-close{position:absolute;top:12px;right:14px;z-index:2;background:#263653;color:#fff;font-size:28px;line-height:1;padding:8px 14px}
-.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#1c2e50;padding:12px 18px;border-radius:10px;z-index:10}.livegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.tile{background:#071326;border:1px solid #344363;border-radius:12px;padding:8px;min-width:0}.tile video{width:100%;height:190px;object-fit:cover;background:#020711;border-radius:8px}.tile .who{font-weight:bold;padding:7px 2px}.chatbox{height:220px;overflow:auto;background:#071326;border:1px solid #344363;border-radius:10px;padding:10px}.chatline{padding:7px 0;border-bottom:1px solid #263653;overflow-wrap:anywhere}.chatline b{color:#9dcbff}.chatinput{display:flex;gap:6px}.chatinput input{margin:0;flex:1}.pill{font-size:12px;color:#6be7bd}.empty{padding:18px;color:#aeb8d0;text-align:center}
-
-/* Compact icon-dashboard layout */
-.wrap{width:min(1150px,96%)}
-.top{padding:17px 0 20px;min-height:76px}
-.brand{font-size:clamp(19px,4vw,27px)}
-.dashboard-home{padding:20px 16px 18px;margin-top:16px;border-radius:23px;background:linear-gradient(145deg,#15213b,#10192d);border:1px solid #344363}
-.dashboard-kicker{margin:2px 0 8px;font-size:12px;letter-spacing:1.5px;color:#aeb8d0}
-.dashboard-home h1{font-size:clamp(25px,5vw,38px);margin:8px 0 18px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0}
-.tabs button{margin:0;min-width:0;min-height:112px;padding:12px 5px 10px;border:1px solid #344363;border-radius:18px;background:linear-gradient(145deg,#1d2b49,#17233c);color:#f5f7ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:12px;line-height:1.25;white-space:normal}
-.tabs button .nav-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#8aa9ff,#65e2ed);color:#07101e;font-size:25px;font-weight:900;box-shadow:0 5px 14px #0003}
-.tabs button:nth-child(2) .nav-icon{background:linear-gradient(135deg,#ff879f,#ffc06d)}
-.tabs button:nth-child(3) .nav-icon{background:linear-gradient(135deg,#b18aff,#7d9cff)}
-.tabs button:nth-child(4) .nav-icon{background:linear-gradient(135deg,#ffd36e,#ffad69)}
-.tabs button:nth-child(5) .nav-icon{background:linear-gradient(135deg,#6ce3d0,#71c9f5)}
-.tabs button:nth-child(6) .nav-icon{background:linear-gradient(135deg,#77e6c0,#58d8c9)}
-.tabs button:nth-child(7) .nav-icon{background:linear-gradient(135deg,#8bcaff,#9c8cff)}
-.tabs button:nth-child(8) .nav-icon,.tabs button:nth-child(9) .nav-icon{background:linear-gradient(135deg,#c9d5ec,#8799bb)}
-.tabs button.active{outline:2px solid #70dce8;background:#263b5b}
-#overview{margin-top:18px}
-#overview .grid{grid-template-columns:1fr;gap:12px}
-#overview .grid .card{margin:0;min-height:102px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#overview .grid .card h3{margin:0;font-size:18px}
-#overview .grid .card h2{margin:0;color:#6be7ed;font-size:27px}
-.section.card{margin-top:18px}
-@media(min-width:700px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-home{padding:26px}.tabs button{min-height:125px;font-size:14px}.tabs button .nav-icon{width:54px;height:54px}}
+*{box-sizing:border-box}body{margin:0;background:#080d1d;color:#f5f7ff;font:15px Arial,sans-serif}.wrap{width:min(1150px,95%);margin:auto}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top{padding:16px 0;border-bottom:1px solid #263653}.brand{font-size:22px;font-weight:900}.brand span{color:#9d8aff}.card{background:linear-gradient(145deg,#172440,#10182b);border:1px solid #344363;border-radius:17px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.muted{color:#aeb8d0}.hidden{display:none!important}button{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(110deg,#91aaff,#6be7ed);color:#07101e;font-weight:800;cursor:pointer;margin:3px}button.secondary{background:#263653;color:#fff}button.danger{background:#75344c;color:#fff}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #405071;background:#091326;color:white;margin:6px 0 12px}textarea{min-height:75px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.section{display:none}.section.active{display:block}.item{padding:12px;border:1px solid #344363;border-radius:12px;background:#0d172b;margin:9px 0}.list{display:grid;gap:8px}.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.media img,.media video{width:100%;height:150px;object-fit:cover;border-radius:10px}.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#1c2e50;padding:12px 18px;border-radius:10px;z-index:10}.livegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.tile{background:#071326;border:1px solid #344363;border-radius:12px;padding:8px;min-width:0}.tile video{width:100%;height:190px;object-fit:cover;background:#020711;border-radius:8px}.tile .who{font-weight:bold;padding:7px 2px}.chatbox{height:220px;overflow:auto;background:#071326;border:1px solid #344363;border-radius:10px;padding:10px}.chatline{padding:7px 0;border-bottom:1px solid #263653;overflow-wrap:anywhere}.chatline b{color:#9dcbff}.chatinput{display:flex;gap:6px}.chatinput input{margin:0;flex:1}.pill{font-size:12px;color:#6be7bd}.empty{padding:18px;color:#aeb8d0;text-align:center}
 </style></head><body><div class="wrap"><header class="top"><div class="brand">Creative<span>Nest</span> 2 <small class="muted">/ Admin</small></div><div><span id="who"></span><button class="secondary" onclick="logout()">Logout</button></div></header>
-<section class="dashboard-home"><p class="dashboard-kicker">ADMIN CONTROL CENTER</p><h1>Welcome, <span id="name">Admin</span></h1><div class="tabs"><button onclick="tab('overview',this)"><span class="nav-icon">▦</span><span>Overview</span></button><button onclick="tab('classes',this)"><span class="nav-icon">▣</span><span>Go Live / Classes</span></button><button onclick="tab('create',this)"><span class="nav-icon">▣</span><span>Create Live Class</span></button><button onclick="tab('requests',this)"><span class="nav-icon">♙</span><span>Enroll Requests</span></button><button onclick="tab('students',this)"><span class="nav-icon">♧</span><span>Students / Ban</span></button><button onclick="tab('locations',this)"><span class="nav-icon">⌖</span><span>Student Locations</span></button><button onclick="tab('gallery',this)"><span class="nav-icon">↥</span><span>Gallery Upload</span></button><button class="secondary" onclick="location.href='about.html'"><span class="nav-icon">ⓘ</span><span>About Us</span></button><button class="secondary" onclick="location.href='contact.html'"><span class="nav-icon">✉</span><span>Contact</span></button></div></section>
+<section class="card"><p class="muted">ADMIN CONTROL CENTER</p><h1>Welcome, <span id="name">Admin</span></h1><div class="tabs"><button onclick="tab('overview',this)">Overview</button><button onclick="tab('classes',this)">Go Live / Classes</button><button onclick="tab('create',this)">Create Live Class</button><button onclick="tab('requests',this)">Enroll Requests</button><button onclick="tab('students',this)">Students / Ban</button><button onclick="tab('privateMessages',this)">Student Messages</button><button onclick="tab('gallery',this)">Gallery Upload</button><button class="secondary" onclick="location.href='about.html'">About Us</button><button class="secondary" onclick="location.href='contact.html'">Contact</button></div></section>
 <section id="overview" class="section active"><div class="grid"><div class="card"><h3>Total Students</h3><h2 id="statStudents">—</h2></div><div class="card"><h3>Total Classes</h3><h2 id="statClasses">—</h2></div><div class="card"><h3>Pending Requests</h3><h2 id="statPending">—</h2></div></div><div class="card"><button onclick="tab('create')">＋ Create Live Class</button><button onclick="tab('classes')">📡 Go Live</button><button onclick="tab('students')">🚫 Ban Student</button></div></section>
 <section id="classes" class="section card"><div class="row"><h2>Live Classes</h2><button class="secondary" onclick="loadClasses()">Refresh</button></div><div id="classList" class="list"></div></section>
 <section id="create" class="section card"><h2>Create Live Class</h2><label>Class title</label><input id="title" placeholder="Enter class title"><label>Description</label><textarea id="description" placeholder="Class details"></textarea><button onclick="createClass()">Create Class</button><p id="createMsg" class="muted"></p></section>
 <section id="requests" class="section card"><div class="row"><h2>Enrollment / Join Requests</h2><button class="secondary" onclick="loadRequests()">Refresh</button></div><div id="requestList" class="list"></div></section>
 <section id="students" class="section card"><div class="row"><h2>Student Accounts</h2><button class="secondary" onclick="loadStudents()">Refresh</button></div><div id="studentList" class="list"></div><h3>Banned Students</h3><div id="bannedList" class="list"></div></section>
-<section id="locations" class="section card">
-  <div class="row"><h2>Student Locations</h2><button class="secondary" onclick="loadLocations()">Refresh</button></div>
-  <p class="muted">Only students who have chosen to share their location appear with coordinates. Students who deny permission remain listed as not shared.</p>
-  <div id="locationList" class="list"><div class="empty">Open this section and press Refresh.</div></div>
-</section>
 <section id="gallery" class="section card"><h2>Upload Gallery Media</h2><input id="mediaFile" type="file" accept="image/*,video/*"><button onclick="uploadMedia()">Upload</button><p id="uploadMsg" class="muted"></p><div id="galleryList" class="media"></div></section>
 <section id="live" class="section card"><div class="row"><div><p class="pill">● HOST LIVE CONTROL</p><h2 id="liveTitle">Live Room</h2><span class="muted" id="liveState">Connecting…</span></div><div><button id="camBtn" onclick="toggleCamera()">Camera On</button><button id="micBtn" onclick="toggleMic()">Mic On</button><button class="danger" onclick="endLive()">End Live</button></div></div><h3>Live Video <small class="muted" id="liveCount">(0 participants)</small></h3><div id="videoGrid" class="livegrid"><div class="empty">Waiting for video participants…</div></div><h3>Connected Students</h3><div id="participantList" class="list"><div class="empty">No students connected yet.</div></div><h3>Live Chat</h3><div id="chatBox" class="chatbox"></div><div class="chatinput" style="margin-top:8px"><input id="chatMessage" placeholder="Write a message…" maxlength="2000"><button onclick="sendChat()">Send</button></div></section>
-<div id="mediaViewer" class="media-viewer hidden" onclick="closeMediaViewer(event)">
-  <button type="button" class="viewer-close" aria-label="Close preview" onclick="closeMediaViewer(event)">×</button>
-  <div id="mediaViewerContent" class="viewer-content"></div>
-</div><div id="toast" class="toast hidden"></div><p class="muted" style="text-align:center;padding:20px">CreativeNest 2 · Admin Dashboard</p></div>
-<script>
+<section id="privateMessages" class="section card"><div class="row"><div><h2>Student Messages</h2><p class="muted">Private conversations between students and admin.</p></div><button class="secondary" onclick="loadConversations()">Refresh</button></div><div class="grid" style="grid-template-columns:minmax(190px,0.8fr) minmax(260px,1.5fr);align-items:start"><div><h3>Conversations</h3><div id="conversationList" class="list"><div class="empty">Loading conversations…</div></div></div><div><h3 id="threadTitle">Select a student</h3><div id="adminThread" class="chatbox" style="height:300px"><p class="muted">Choose a student to view messages.</p></div><div class="chatinput" style="margin-top:8px"><input id="adminReply" placeholder="Write a private reply…" maxlength="2000"><button onclick="sendAdminReply()">Send</button></div></div></div></section><div id="toast" class="toast hidden"></div><p class="muted" style="text-align:center;padding:20px">CreativeNest 2 · Admin Dashboard</p></div>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script><script>
 const $=id=>document.getElementById(id);let token=localStorage.getItem('cn_token'),me=null,liveRoom=null,activeClass=null,chatTimer=null,chatSeen=new Set(),camOn=true,micOn=true;
 async function api(url,opt={}){const r=await fetch(url,{...opt,headers:{...(opt.body instanceof FormData?{}:{'Content-Type':'application/json'}),Authorization:'Bearer '+token,...(opt.headers||{})}});let d;try{d=await r.json()}catch{throw Error('Server response invalid')}if(!r.ok)throw Error(d.error||'Request failed');return d}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}function logout(){if(liveRoom)liveRoom.disconnect();localStorage.removeItem('cn_token');location.href='index.html'}
-function tab(id,b){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');if(id==='classes')loadClasses();if(id==='requests')loadRequests();if(id==='students')loadStudents();if(id==='locations')loadLocations();if(id==='gallery')loadGallery()}
+function tab(id,b){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');if(id==='classes')loadClasses();if(id==='requests')loadRequests();if(id==='students')loadStudents();if(id==='gallery')loadGallery();if(id==='privateMessages')loadConversations()}
+let selectedMessageStudent=null,selectedMessageName='',messageRefreshTimer=null;
+function safeText(v){return String(v==null?'':v)}
+async function loadConversations(){try{const d=await api('/api/admin/conversations');const box=$('conversationList');box.innerHTML='';if(!d.conversations||!d.conversations.length){box.textContent='No student messages yet.';return}d.conversations.forEach(c=>{const b=document.createElement('button');b.className='secondary';b.style='display:block;width:100%;text-align:left;margin:4px 0';const name=safeText(c.studentName||'Student');b.textContent=name+(Number(c.unreadCount)>0?' · '+c.unreadCount+' new':'')+'\n'+safeText(c.lastMessage||'');b.onclick=()=>openAdminConversation(c.studentId,name);box.append(b)})}catch(e){$('conversationList').textContent=e.message}}
+async function openAdminConversation(id,name){selectedMessageStudent=id;selectedMessageName=name;$('threadTitle').textContent=name;await loadAdminThread();if(messageRefreshTimer)clearInterval(messageRefreshTimer);messageRefreshTimer=setInterval(()=>{if(selectedMessageStudent&&$('privateMessages').classList.contains('active'))loadAdminThread()},4000)}
+async function loadAdminThread(){if(!selectedMessageStudent)return;try{const d=await api('/api/admin/conversations/'+selectedMessageStudent+'/messages');const box=$('adminThread');box.innerHTML='';(d.messages||[]).forEach(m=>{const p=document.createElement('p');p.className='chatline';const b=document.createElement('b');b.textContent=m.senderRole==='admin'?'You: ':'Student: ';p.append(b,document.createTextNode(safeText(m.message)));box.append(p)});box.scrollTop=box.scrollHeight}catch(e){toast(e.message)}}
+async function sendAdminReply(){const input=$('adminReply'),message=input.value.trim();if(!selectedMessageStudent)return toast('Select a student first.');if(!message)return;try{await api('/api/admin/conversations/'+selectedMessageStudent+'/messages',{method:'POST',body:JSON.stringify({message})});input.value='';await loadAdminThread();await loadConversations()}catch(e){toast(e.message)}}
 async function start(){if(!token)return logout();try{me=(await api('/api/me')).user;if(me.role!=='admin')return logout();$('who').textContent=me.email;$('name').textContent=me.name;const d=await api('/api/admin/overview');$('statStudents').textContent=d.students;$('statClasses').textContent=d.classes;$('statPending').textContent=d.pending;loadClasses()}catch(e){toast(e.message);logout()}}
 async function loadClasses(){try{const d=await api('/api/classes');$('classList').innerHTML='';if(!d.classes.length)$('classList').textContent='No classes created yet.';d.classes.forEach(c=>{const el=document.createElement('div');el.className='item';const h=document.createElement('b');h.textContent=c.title+' · '+String(c.status).toUpperCase();const p=document.createElement('p');p.className='muted';p.textContent=c.description||'No description';el.append(h,p);[['Go Live','live'],['End Class','ended']].forEach(([label,s])=>{const b=document.createElement('button');b.textContent=label;b.className=s==='ended'?'danger':'';b.onclick=()=>setStatus(c.id,s);el.append(b)});const j=document.createElement('button');j.textContent='Join as Host';j.className='secondary';j.onclick=()=>joinLive(c.id,c.title);el.append(j);$('classList').append(el)})}catch(e){$('classList').textContent=e.message}}
 async function createClass(){try{await api('/api/admin/classes',{method:'POST',body:JSON.stringify({title:$('title').value,description:$('description').value})});$('createMsg').textContent='Class created successfully.';$('title').value='';$('description').value='';toast('Class created');loadClasses()}catch(e){$('createMsg').textContent=e.message}}
 async function setStatus(id,status){try{await api('/api/admin/classes/'+id+'/status',{method:'POST',body:JSON.stringify({status})});toast('Class status updated');loadClasses()}catch(e){toast(e.message)}}
 async function loadRequests(){try{const d=await api('/api/admin/requests');$('requestList').innerHTML='';if(!d.requests.length)$('requestList').textContent='No pending requests.';d.requests.forEach(r=>{const el=document.createElement('div');el.className='item';const p=document.createElement('p');p.textContent=r.studentName+' ('+r.studentEmail+') — '+r.classTitle;el.append(p);['approved','rejected'].forEach(s=>{const b=document.createElement('button');b.textContent=s==='approved'?'Approve':'Reject';b.className=s==='rejected'?'danger':'';b.onclick=async()=>{try{await api('/api/admin/requests/'+r.id+'/decision',{method:'POST',body:JSON.stringify({decision:s})});loadRequests();toast('Request '+s)}catch(e){toast(e.message)}};el.append(b)});$('requestList').append(el)})}catch(e){$('requestList').textContent=e.message}}
-async function loadLocations(){
-  const list=$('locationList');
-  list.textContent='Loading student locations…';
-  try{
-    const d=await api('/api/admin/locations');
-    list.innerHTML='';
-    if(!d.locations||!d.locations.length){list.textContent='No student accounts found.';return}
-    d.locations.forEach(s=>{
-      const el=document.createElement('div');el.className='item';
-      const name=document.createElement('b');name.textContent=s.name+' · '+s.email;el.append(name);
-      if(s.latitude!==null&&s.longitude!==null&&s.latitude!==undefined&&s.longitude!==undefined){
-        const coords=document.createElement('p');coords.className='muted';
-        coords.textContent='Latitude: '+Number(s.latitude).toFixed(6)+' · Longitude: '+Number(s.longitude).toFixed(6);
-        el.append(coords);
-        if(s.accuracy!==null&&s.accuracy!==undefined){
-          const accuracy=document.createElement('p');accuracy.className='muted';
-          accuracy.textContent='Reported accuracy: about '+Math.round(Number(s.accuracy))+' metres';el.append(accuracy);
-        }
-        const updated=document.createElement('p');updated.className='muted';
-        updated.textContent='Shared at: '+(s.updatedAt?new Date(s.updatedAt).toLocaleString():'Unknown');el.append(updated);
-        const link=document.createElement('a');
-        link.href='https://www.google.com/maps?q='+encodeURIComponent(s.latitude+','+s.longitude);
-        link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open location in Maps';
-        link.style.color='#9dcbff';link.style.fontWeight='bold';el.append(link);
-      }else{
-        const status=document.createElement('p');status.className='muted';
-        status.textContent='Location not shared';el.append(status);
-      }
-      list.append(el);
-    });
-  }catch(e){list.textContent=e.message;toast(e.message)}
-}
 async function loadStudents(){try{const d=await api('/api/admin/students');$('studentList').innerHTML='';$('bannedList').innerHTML='';d.students.forEach(s=>{const el=document.createElement('div');el.className='item row';const info=document.createElement('span');info.textContent=s.name+' · '+s.email;const b=document.createElement('button');b.textContent=s.banned?'Unban':'Ban Student';b.className=s.banned?'secondary':'danger';b.onclick=async()=>{try{await api('/api/admin/students/'+s.id+'/'+(s.banned?'unban':'ban'),{method:'POST',body:'{}'});loadStudents();toast(s.banned?'Student unbanned':'Student banned')}catch(e){toast(e.message)}};el.append(info,b);(s.banned?$('bannedList'):$('studentList')).append(el)});if(!d.students.length)$('studentList').textContent='No student accounts yet.'}catch(e){$('studentList').textContent=e.message}}
 async function uploadMedia(){const f=$('mediaFile').files[0];if(!f){$('uploadMsg').textContent='Choose a photo or video first.';return}const form=new FormData();form.append('media',f);$('uploadMsg').textContent='Uploading…';try{await api('/api/admin/media',{method:'POST',body:form});$('uploadMsg').textContent='Upload successful';$('mediaFile').value='';loadGallery()}catch(e){$('uploadMsg').textContent=e.message}}
-async function loadGallery(){
- try{
-  const d=await api('/api/media');
-  const list=$('galleryList');list.innerHTML='';
-  if(!d.media||!d.media.length){list.textContent='No media uploaded yet.';return}
-  d.media.forEach(m=>{
-   const card=document.createElement('div');card.className='media-card';
-   const el=document.createElement(m.type==='video'?'video':'img');
-   el.src=m.url;el.alt=m.name||'Gallery media';
-   if(m.type==='video'){el.muted=true;el.playsInline=true;el.loop=true;el.autoplay=true;el.preload='metadata'}
-   el.addEventListener('click',()=>openMediaViewer(m.url,m.type));
-   card.append(el);
-   const actions=document.createElement('div');actions.className='media-actions';
-   const name=document.createElement('span');name.className='media-name';name.textContent=m.name|| (m.type==='video'?'Video':'Photo');
-   const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='Delete';
-   del.onclick=async()=>{if(!confirm('Delete this photo/video from the gallery?'))return;try{await api('/api/admin/media/'+encodeURIComponent(m.id),{method:'DELETE'});toast('Media deleted');await loadGallery()}catch(e){toast(e.message)}};
-   actions.append(name,del);card.append(actions);list.append(card);
-  });
- }catch(e){$('galleryList').textContent=e.message}
-}
-function openMediaViewer(url,type){
- const box=$('mediaViewerContent');box.innerHTML='';
- const el=document.createElement(type==='video'?'video':'img');
- el.src=url;el.alt='Gallery media preview';
- if(type==='video'){el.controls=true;el.playsInline=true;el.autoplay=true;el.preload='metadata'}
- box.append(el);$('mediaViewer').classList.remove('hidden');document.body.style.overflow='hidden';
-}
-function closeMediaViewer(e){
- if(e&&e.target!==$('mediaViewer')&&!e.target.closest('.viewer-close'))return;
- const box=$('mediaViewerContent');const v=box.querySelector('video');if(v)v.pause();
- $('mediaViewer').classList.add('hidden');box.innerHTML='';document.body.style.overflow='';
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mediaViewer').classList.contains('hidden'))closeMediaViewer()});
+async function loadGallery(){try{const d=await api('/api/media');$('galleryList').innerHTML='';d.media.forEach(m=>{const el=document.createElement(m.type==='video'?'video':'img');el.src=m.url;if(m.type==='video')el.controls=true;$('galleryList').append(el)})}catch(e){$('galleryList').textContent=e.message}}
 function attachTrack(track,participant){const id='track-'+track.sid;if($(id))return;const tile=document.createElement('div');tile.className='tile';tile.id=id;const label=document.createElement('div');label.className='who';label.textContent=participant.name||participant.identity;tile.append(label);if(track.kind==='video'){const el=track.attach();el.autoplay=true;el.playsInline=true;tile.append(el)}else{const el=track.attach();el.autoplay=true;el.style.display='none';tile.append(el);document.body.append(el)}$('videoGrid').append(tile)}
 function removeTrack(track){const el=$('track-'+track.sid);if(el){track.detach().forEach(n=>n.remove());el.remove()}}
 function refreshParticipants(){if(!liveRoom)return;const ps=Array.from(liveRoom.remoteParticipants.values());$('liveCount').textContent='('+ps.length+' students connected)';$('participantList').innerHTML='';if(!ps.length)$('participantList').innerHTML='<div class="empty">Abhi koi approved student live room mein connected nahi hai.</div>';ps.forEach(p=>{const el=document.createElement('div');el.className='item row';const n=document.createElement('span');n.textContent=(p.name||p.identity)+' · Connected';const b=document.createElement('button');b.textContent='Remove';b.className='danger';b.onclick=()=>kickStudent(p.identity);el.append(n,b);$('participantList').append(el)})}
-let liveKitLoadPromise=null;
-function loadLiveKit(){
-  if(window.LivekitClient)return Promise.resolve(window.LivekitClient);
-  if(liveKitLoadPromise)return liveKitLoadPromise;
-  liveKitLoadPromise=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js';
-    script.async=true;
-    script.onload=()=>window.LivekitClient?resolve(window.LivekitClient):reject(new Error('LiveKit library loaded but its client was not found.'));
-    script.onerror=()=>{liveKitLoadPromise=null;reject(new Error('LiveKit library could not load. Check your internet connection and try again.'));};
-    document.head.appendChild(script);
-  });
-  return liveKitLoadPromise;
-}
-async function joinLive(id,title){try{await loadLiveKit();if(liveRoom)await endLive(false);activeClass=id;chatSeen.clear();$('liveTitle').textContent=title||'Live Room';tab('live');$('liveState').textContent='Connecting to live room…';$('videoGrid').innerHTML='';const d=await api('/api/live/token',{method:'POST',body:JSON.stringify({classId:id})});liveRoom=new LivekitClient.Room({adaptiveStream:true,dynacast:true});liveRoom.on(LivekitClient.RoomEvent.TrackSubscribed,(track,p)=>{attachTrack(track,p);refreshParticipants()});liveRoom.on(LivekitClient.RoomEvent.TrackUnsubscribed,(track)=>{removeTrack(track);refreshParticipants()});liveRoom.on(LivekitClient.RoomEvent.ParticipantConnected,refreshParticipants);liveRoom.on(LivekitClient.RoomEvent.ParticipantDisconnected,refreshParticipants);liveRoom.on(LivekitClient.RoomEvent.Disconnected,()=>{$('liveState').textContent='Disconnected'});await liveRoom.connect(d.url,d.token);await liveRoom.localParticipant.setCameraEnabled(true);await liveRoom.localParticipant.setMicrophoneEnabled(true);camOn=true;micOn=true;$('camBtn').textContent='Camera On';$('micBtn').textContent='Mic On';const local=liveRoom.localParticipant;local.videoTrackPublications.forEach(pub=>{if(pub.track)attachTrack(pub.track,local)});liveRoom.remoteParticipants.forEach(p=>p.trackPublications.forEach(pub=>{if(pub.track)attachTrack(pub.track,p)}));$('liveState').textContent='Connected — students can join now';refreshParticipants();await loadChat();if(chatTimer)clearInterval(chatTimer);chatTimer=setInterval(loadChat,3000);toast('Host connected successfully')}catch(e){$('liveState').textContent='Connection failed: '+e.message;toast('Live connection: '+e.message)}}
+async function joinLive(id,title){try{if(!window.LivekitClient)throw Error('LiveKit library did not load. Refresh the page.');if(liveRoom)await endLive(false);activeClass=id;chatSeen.clear();$('liveTitle').textContent=title||'Live Room';tab('live');$('liveState').textContent='Connecting to live room…';$('videoGrid').innerHTML='';const d=await api('/api/live/token',{method:'POST',body:JSON.stringify({classId:id})});liveRoom=new LivekitClient.Room({adaptiveStream:true,dynacast:true});liveRoom.on(LivekitClient.RoomEvent.TrackSubscribed,(track,p)=>{attachTrack(track,p);refreshParticipants()});liveRoom.on(LivekitClient.RoomEvent.TrackUnsubscribed,(track)=>{removeTrack(track);refreshParticipants()});liveRoom.on(LivekitClient.RoomEvent.ParticipantConnected,refreshParticipants);liveRoom.on(LivekitClient.RoomEvent.ParticipantDisconnected,refreshParticipants);liveRoom.on(LivekitClient.RoomEvent.Disconnected,()=>{$('liveState').textContent='Disconnected'});await liveRoom.connect(d.url,d.token);await liveRoom.localParticipant.setCameraEnabled(true);await liveRoom.localParticipant.setMicrophoneEnabled(true);camOn=true;micOn=true;$('camBtn').textContent='Camera On';$('micBtn').textContent='Mic On';const local=liveRoom.localParticipant;local.videoTrackPublications.forEach(pub=>{if(pub.track)attachTrack(pub.track,local)});liveRoom.remoteParticipants.forEach(p=>p.trackPublications.forEach(pub=>{if(pub.track)attachTrack(pub.track,p)}));$('liveState').textContent='Connected — students can join now';refreshParticipants();await loadChat();if(chatTimer)clearInterval(chatTimer);chatTimer=setInterval(loadChat,3000);toast('Host connected successfully')}catch(e){$('liveState').textContent='Connection failed: '+e.message;toast('Live connection: '+e.message)}}
 async function toggleCamera(){if(!liveRoom)return toast('Join a live class first');try{camOn=!camOn;await liveRoom.localParticipant.setCameraEnabled(camOn);$('camBtn').textContent=camOn?'Camera On':'Camera Off'}catch(e){toast(e.message)}}async function toggleMic(){if(!liveRoom)return toast('Join a live class first');try{micOn=!micOn;await liveRoom.localParticipant.setMicrophoneEnabled(micOn);$('micBtn').textContent=micOn?'Mic On':'Mic Off'}catch(e){toast(e.message)}}
 async function kickStudent(identity){const m=String(identity).match(/^cn-user-(\d+)$/);if(!m)return toast('Student ID could not be identified');if(!confirm('Remove this student from the live room?'))return;try{await api('/api/admin/classes/'+activeClass+'/kick',{method:'POST',body:JSON.stringify({userId:Number(m[1])})});toast('Student removed');setTimeout(refreshParticipants,700)}catch(e){toast(e.message)}}
 async function loadChat(){if(!activeClass)return;try{const d=await api('/api/admin/messages?classId='+encodeURIComponent(activeClass));const msgs=d.messages||[];const box=$('chatBox');msgs.forEach(m=>{const key=String(m.id||m.createdAt||'')+String(m.message||'');if(chatSeen.has(key))return;chatSeen.add(key);const line=document.createElement('div');line.className='chatline';const b=document.createElement('b');b.textContent=(m.name||m.senderName||'User')+': ';const span=document.createElement('span');span.textContent=m.message||'';line.append(b,span);box.append(line)});box.scrollTop=box.scrollHeight}catch(e){$('chatBox').innerHTML='<div class="muted">Chat load: '+e.message+'</div>'}}
 async function sendChat(){const msg=$('chatMessage').value.trim();if(!msg||!activeClass)return;try{await api('/api/classes/'+activeClass+'/messages',{method:'POST',body:JSON.stringify({message:msg})});$('chatMessage').value='';await loadChat()}catch(e){toast('Chat: '+e.message)}}$('chatMessage').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
-
-async function endLive(changeStatus=true){
-  if(chatTimer){
-    clearInterval(chatTimer);
-    chatTimer=null;
-  }
-  if(liveRoom){
-    try{
-      await liveRoom.disconnect();
-    }catch{}
-    liveRoom=null;
-  }
-  activeClass=null;
-  $('videoGrid').innerHTML='<div class="empty">Live room ended. Start another class from Go Live / Classes.</div>';
-  $('participantList').innerHTML='<div class="empty">No active participants.</div>';
-  $('liveCount').textContent='(0 participants)';
-  $('liveState').textContent='Disconnected';
-  if(changeStatus)toast('You left the live room');
-}
-
-start();
+async function endLive(changeStatus=true){if(chatTimer){clearInterval(chatTimer);chatTimer=null}if(liveRoom){try{await liveRoom.disconnect()}catch{}liveRoom=null}activeClass=null;$('videoGrid').innerHTML='<div class="empty">Live room ended. Start another class from Go Live / Classes.</div>';$('participantList').innerHTML='<div class="empty">No active participants.</div>';$('liveCount').textContent='(0 participants)';$('liveState').textContent='Disconnected';if(changeStatus)toast('You left the live room')}
+$('adminReply').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendAdminReply()}});start();
 </script></body></html>
