@@ -2,6 +2,15 @@
 *{box-sizing:border-box}body{margin:0;background:#080d1d;color:#f5f7ff;font:15px Arial,sans-serif}.wrap{width:min(1050px,94%);margin:auto}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top{padding:18px 0;border-bottom:1px solid #263653}.brand{font-size:22px;font-weight:900}.brand span{color:#9d8aff}.card{background:linear-gradient(145deg,#172440,#10182b);border:1px solid #344363;border-radius:17px;padding:18px;margin:16px 0}.muted{color:#aeb8d0}.hidden{display:none!important}button{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(110deg,#91aaff,#6be7ed);color:#07101e;font-weight:800;cursor:pointer;margin:3px}button.secondary{background:#263653;color:white}button.danger{background:#75344c;color:white}input{width:100%;padding:12px;border-radius:9px;border:1px solid #405071;background:#091326;color:white;margin:6px 0 12px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.section{display:none}.section.active{display:block}.item{padding:12px;border:1px solid #344363;border-radius:12px;background:#0d172b;margin:9px 0}.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.media img,.media video{width:100%;height:160px;object-fit:cover;border-radius:10px}.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#1c2e50;padding:12px 18px;border-radius:10px}.video{width:100%;max-height:55vh;background:#03070e;border-radius:12px}.private-thread{height:300px;overflow:auto;background:#091326;border:1px solid #344363;border-radius:12px;padding:12px}.private-msg{padding:9px 11px;margin:8px 0;border-radius:10px;background:#172440;overflow-wrap:anywhere}.private-msg.mine{background:#263b5b;margin-left:12%}.private-msg.theirs{margin-right:12%}.private-compose{display:flex;gap:8px;align-items:center}.private-compose input{flex:1;margin:6px 0}
 </style><script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script></head><body><div class="wrap"><header class="top"><div class="brand">Creative<span>Nest</span> 2 <small class="muted">/ Student</small></div><div><span id="who"></span><button class="secondary" onclick="logout()">Logout</button></div></header>
 <section class="card"><p class="muted">YOUR LEARNING SPACE</p><h1>Welcome, <span id="name">Student</span></h1><p class="muted">Explore classes, join approved live sessions and view shared media.</p><div class="tabs"><button onclick="tab('classes',this)" class="active">Live Classes</button><button onclick="tab('gallery',this)">Gallery</button><button onclick="tab('privateMessages',this)">Message Admin</button><button class="secondary" onclick="location.href='about.html'">About Us</button><button class="secondary" onclick="location.href='contact.html'">Contact</button></div></section>
+<section class="card" id="locationCard">
+  <h3>Share Your Location (Optional)</h3>
+  <p class="muted">If you choose to share, the Admin can see your current location once. Your location is not collected unless you press the button and allow the browser permission request.</p>
+  <div class="row">
+    <button type="button" onclick="shareMyLocation()">Share My Location</button>
+    <button type="button" class="secondary" onclick="removeMyLocation()">Remove Shared Location</button>
+  </div>
+  <p id="locationStatus" class="muted" aria-live="polite">Location has not been shared from this page.</p>
+</section>
 <section id="classes" class="section active card"><div class="row"><h2>Available Classes</h2><button class="secondary" onclick="loadClasses()">Refresh</button></div><div id="classList"></div></section><section id="gallery" class="section card"><div class="row"><h2>Gallery</h2><button class="secondary" onclick="loadGallery()">Refresh</button></div><div id="galleryList" class="media"></div></section>
 <section id="privateMessages" class="section card"><div class="row"><div><h2>Message Admin</h2><p class="muted">Your private conversation with the admin. Only you and admin can see these messages.</p></div><button class="secondary" onclick="loadPrivateMessages()">Refresh</button></div><div id="privateThread" class="private-thread"><p class="muted">Loading messages…</p></div><div class="private-compose"><input id="privateInput" maxlength="2000" placeholder="Write a message to admin…"><button onclick="sendPrivateMessage()">Send</button></div></section><section id="live" class="card hidden"><div class="row"><h2 id="liveTitle">Live Class</h2><button class="danger" onclick="leaveLive()">Leave</button></div><p id="liveStatus" class="muted"></p><div id="videos"></div><div class="row"><button onclick="toggleCamera()">Camera On/Off</button><button onclick="toggleMic()">Mic On/Off</button></div><h3>Live Chat</h3><div id="chatLog" class="item" style="min-height:90px;max-height:180px;overflow:auto"></div><div class="row"><input id="chatInput" placeholder="Write a message…"><button onclick="sendMessage()">Send</button></div></section><div id="toast" class="toast hidden"></div><p class="muted" style="text-align:center;padding:25px">CreativeNest 2 · Student Dashboard</p></div>
 <script>
@@ -12,6 +21,32 @@ let privateRefreshTimer=null;
 async function loadPrivateMessages(){try{const d=await api('/api/messages');const box=$('privateThread');box.innerHTML='';if(!d.messages||!d.messages.length){const p=document.createElement('p');p.className='muted';p.textContent='No messages yet. Send your first message to admin.';box.append(p);return}(d.messages||[]).forEach(m=>{const el=document.createElement('div');el.className='private-msg '+(m.senderRole==='student'?'mine':'theirs');const who=document.createElement('b');who.textContent=m.senderRole==='student'?'You':'Admin';const body=document.createElement('div');body.textContent=m.message;const when=document.createElement('small');when.className='muted';when.textContent=m.createdAt?new Date(m.createdAt).toLocaleString():'';el.append(who,body,when);box.append(el)});box.scrollTop=box.scrollHeight}catch(e){$('privateThread').textContent=e.message}}
 function startPrivateRefresh(){if(privateRefreshTimer)clearInterval(privateRefreshTimer);privateRefreshTimer=setInterval(()=>{if($('privateMessages').classList.contains('active'))loadPrivateMessages()},5000)}
 async function sendPrivateMessage(){const input=$('privateInput'),message=input.value.trim();if(!message)return;try{await api('/api/messages',{method:'POST',body:JSON.stringify({message})});input.value='';await loadPrivateMessages()}catch(e){toast(e.message)}}
+async function shareMyLocation(){
+  const status=$('locationStatus');
+  if(!navigator.geolocation){status.textContent='Location is not supported by this browser.';return}
+  status.textContent='Requesting your permission…';
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{
+      await api('/api/location',{method:'POST',body:JSON.stringify({
+        latitude:pos.coords.latitude,
+        longitude:pos.coords.longitude,
+        accuracy:Number.isFinite(pos.coords.accuracy)?pos.coords.accuracy:null
+      })});
+      status.textContent='Your location was shared with the Admin. You can remove it any time.';
+      toast('Location shared');
+    }catch(e){status.textContent=e.message;toast(e.message)}
+  },err=>{
+    const messages={1:'Permission denied. Nothing was shared.',2:'Location is unavailable. Try again later.',3:'Location request timed out. Try again.'};
+    status.textContent=messages[err.code]||'Could not get your location.';
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+async function removeMyLocation(){
+  try{
+    await api('/api/location',{method:'DELETE'});
+    $('locationStatus').textContent='Your previously shared location has been removed.';
+    toast('Shared location removed');
+  }catch(e){$('locationStatus').textContent=e.message;toast(e.message)}
+}
 async function start(){if(!token)return logout();try{me=(await api('/api/me')).user;if(me.role!=='student')return logout();$('who').textContent=me.email;$('name').textContent=me.name;loadClasses()}catch(e){toast(e.message);logout()}}
 async function loadClasses(){try{const d=await api('/api/classes');$('classList').innerHTML='';if(!d.classes.length)$('classList').textContent='No classes are available yet.';d.classes.forEach(c=>{const el=document.createElement('div');el.className='item';const title=document.createElement('b');title.textContent=c.title+' · '+String(c.status).toUpperCase();const desc=document.createElement('p');desc.className='muted';desc.textContent=c.description||'Live learning session';el.append(title,desc);const b=document.createElement('button');if(!c.enrolled){b.textContent='Enroll';b.onclick=()=>enroll(c.id)}else if(c.myRequest==='approved'&&c.status==='live'){b.textContent='Join Live';b.onclick=()=>joinLive(c.id)}else if(c.myRequest==='pending'){b.textContent='Waiting for Approval';b.disabled=true}else if(c.myRequest==='approved'){b.textContent='Waiting for Host';b.disabled=true}else{b.textContent='Request to Join';b.onclick=()=>requestJoin(c.id)}el.append(b);$('classList').append(el)})}catch(e){$('classList').textContent=e.message}}
 async function enroll(id){try{await api('/api/classes/'+id+'/enroll',{method:'POST',body:'{}'});toast('Enrolled successfully');loadClasses()}catch(e){toast(e.message)}}async function requestJoin(id){try{const d=await api('/api/classes/'+id+'/request-join',{method:'POST',body:'{}'});toast(d.status==='approved'?'Already approved':'Join request sent');loadClasses()}catch(e){toast(e.message)}}
