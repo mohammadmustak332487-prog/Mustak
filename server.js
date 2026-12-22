@@ -363,7 +363,7 @@ app.post("/api/admin/classes/:id/status", auth, adminOnly, async (req, res) => {
 });
 app.get("/api/admin/requests", auth, adminOnly, async (_req, res) => {
   try {
-    const r = await pool.query(`SELECT jr.id,jr.status,jr.created_at AS "createdAt",u.id AS "userId",u.name AS "studentName",u.email AS "studentEmail",c.id AS "classId",c.title AS "classTitle",c.room
+     const r = await pool.query(`SELECT jr.id,jr.status,jr.created_at AS "createdAt",u.id AS "userId",u.name AS "studentName",u.email AS "studentEmail",c.id AS "classId",c.title AS "classTitle",c.room
       FROM join_requests jr JOIN users u ON u.id=jr.user_id JOIN classes c ON c.id=jr.class_id WHERE jr.status='pending' ORDER BY jr.id ASC`);
     res.json({ requests: r.rows });
   } catch (e) { console.error(e); fail(res, 500, "Could not load join requests."); }
@@ -438,7 +438,8 @@ app.get("/api/live/status", auth, async (req, res) => {
     if (req.user.role !== "admin") {
       const [enrolled, approved] = await Promise.all([
         pool.query("SELECT 1 FROM enrollments WHERE user_id=$1 AND class_id=$2", [req.user.id, id]),
-]);
+        pool.query("SELECT 1 FROM join_requests WHERE user_id=$1 AND class_id=$2 AND status='approved'", [req.user.id, id])
+      ]);
       if (!enrolled.rowCount) return fail(res, 403, "Enroll in this class first.");
       if (!approved.rowCount) return fail(res, 403, "Admin approval is required.");
     }
@@ -468,7 +469,7 @@ app.post("/api/classes/:id/messages", auth, classAccess, approvedLiveStudent, as
   const message = clean(req.body.message);
   if (!message || message.length > 1000) return fail(res, 400, "Message must be 1 to 1000 characters.");
   try {
-    const r = await pool.query("INSERT INTO messages(class_id,user_id,message) VALUES($1,$2,$3) RETURNING id", [req.classInfo.id, req.user.id, message]);
+const r = await pool.query("INSERT INTO messages(class_id,user_id,message) VALUES($1,$2,$3) RETURNING id", [req.classInfo.id, req.user.id, message]);
     const saved = await pool.query(`SELECT m.id,m.message,m.created_at AS "createdAt",u.id AS "userId",u.name,u.role
       FROM messages m JOIN users u ON u.id=m.user_id WHERE m.id=$1`, [r.rows[0].id]);
     res.status(201).json({ message: saved.rows[0] });
@@ -514,12 +515,10 @@ app.get("/api/admin/conversations", auth, adminOnly, async (_req, res) => {
          WHERE unread.student_id=u.id AND unread.sender_role='student' AND unread.read_at IS NULL) AS "unreadCount"
       FROM users u
       LEFT JOIN LATERAL (
-  SELECT message,sender_role,created_at
-  FROM private_messages p
-  WHERE p.student_id=u.id
-  ORDER BY p.id DESC
-  LIMIT 1
-) last ON TRUE 
+        SELECT message,sender_role,created_at
+        FROM private_messages p WHERE p.student_id=u.id
+        ORDER BY p.id DESC LIMIT 1
+      ) last ON TRUE
       WHERE u.role='student'
       ORDER BY COALESCE(last.created_at,u.created_at) DESC, lower(u.name)
     `);
@@ -531,7 +530,7 @@ app.get("/api/admin/conversations/:studentId/messages", auth, adminOnly, async (
   if (!Number.isSafeInteger(studentId) || studentId < 1) return fail(res, 400, "Invalid student ID.");
   try {
     const student = await pool.query("SELECT id FROM users WHERE id=$1 AND role='student'", [studentId]);
-if (!student.rowCount) return fail(res, 404, "Student not found.");
+    if (!student.rowCount) return fail(res, 404, "Student not found.");
     await pool.query(
       "UPDATE private_messages SET read_at=CURRENT_TIMESTAMP WHERE student_id=$1 AND sender_role='student' AND read_at IS NULL",
       [studentId]
@@ -563,7 +562,7 @@ app.post("/api/admin/conversations/:studentId/messages", auth, adminOnly, async 
 
 /* ADMIN STUDENTS */
 app.get("/api/admin/students", auth, adminOnly, async (_req, res) => {
-  try {
+try {
     const r = await pool.query('SELECT id,name,email,banned,created_at AS "createdAt" FROM users WHERE role=\'student\' ORDER BY lower(name)');
     res.json({ students: r.rows });
   } catch (e) { console.error(e); fail(res, 500, "Could not load students."); }
@@ -616,7 +615,7 @@ app.get("/api/admin/messages", auth, adminOnly, async (req, res) => {
   try {
     const r = await pool.query(`SELECT m.id,m.message,m.created_at AS "createdAt",u.id AS "userId",u.name,u.email
       FROM messages m JOIN users u ON u.id=m.user_id WHERE m.class_id=$1 ORDER BY m.id DESC LIMIT 100`, [classId]);
-res.json({ messages: r.rows.reverse() });
+    res.json({ messages: r.rows.reverse() });
   } catch (e) { console.error(e); fail(res, 500, "Could not load admin messages."); }
 });
 app.delete("/api/admin/classes/:id/messages", auth, adminOnly, async (req, res) => {
@@ -644,7 +643,7 @@ app.post("/api/location", auth, async (req, res) => {
       `INSERT INTO user_locations(user_id,latitude,longitude,accuracy,updated_at)
        VALUES($1,$2,$3,$4,CURRENT_TIMESTAMP)
        ON CONFLICT(user_id) DO UPDATE SET latitude=EXCLUDED.latitude,
-       longitude=EXCLUDED.longitude,accuracy=EXCLUDED.accuracy,updated_at=CURRENT_TIMESTAMP`,
+longitude=EXCLUDED.longitude,accuracy=EXCLUDED.accuracy,updated_at=CURRENT_TIMESTAMP`,
       [req.user.id, latitude, longitude, accuracy]
     );
     res.json({ ok: true, message: "Location shared successfully." });
