@@ -513,13 +513,15 @@ app.get("/api/admin/conversations", auth, adminOnly, async (_req, res) => {
         (SELECT COUNT(*)::int FROM private_messages unread
          WHERE unread.student_id=u.id AND unread.sender_role='student' AND unread.read_at IS NULL) AS "unreadCount"
       FROM users u
-      JOIN LATERAL (
-        SELECT message,sender_role,created_at
-        FROM private_messages p WHERE p.student_id=u.id
-        ORDER BY p.id DESC LIMIT 1
-      ) last ON TRUE
+      LEFT JOIN LATERAL (
+  SELECT message,sender_role,created_at
+  FROM private_messages p
+  WHERE p.student_id=u.id
+  ORDER BY p.id DESC
+  LIMIT 1
+) last ON TRUE 
       WHERE u.role='student'
-      ORDER BY last.created_at DESC
+      ORDER BY COALESCE(last.created_at,u.created_at) DESC, lower(u.name)
     `);
     res.json({ conversations: r.rows });
   } catch (e) { console.error("Admin conversation list:", e); fail(res, 500, "Could not load conversations."); }
